@@ -1,5 +1,5 @@
 {
-  "_comment": "Admin-published connectors that Microsoft documents on Microsoft Learn. They are merged into the catalog in the browser: an entry is added when the Graph catalog has no plugin with the same name, and otherwise only its docsUrl is attached. Edit this file when the Learn pages change.",
+  "_comment": "Fallback copy of the admin-published connectors that Microsoft documents on Microsoft Learn. The nightly sync now reads them from Learn and writes them into the catalog (scripts/lib/learn-connectors.mjs); this file only fills in when that read fails. In the browser, an entry is added when the catalog has no plugin with the same name, and otherwise only its docsUrl is attached.",
   "plugins": [
     {
       "id": "learn-servicenow",

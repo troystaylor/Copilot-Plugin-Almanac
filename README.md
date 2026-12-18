@@ -33,7 +33,7 @@ commit to public/data  ──▶  GitHub Actions builds the site  ──▶  Git
 ```
 
 - `src/` is a Vite, React and Fluent UI app that reads `public/data/catalog.json` and the logos in `public/data/icons/`.
-- `scripts/sync-graph.mjs` pulls the catalog from Microsoft Graph, and `scripts/lib/icons.mjs` adds logos and publisher links from the public Copilot Plugin Catalog.
+- `scripts/sync-graph.mjs` pulls the catalog from Microsoft Graph, `scripts/lib/icons.mjs` adds logos and publisher links from the public Copilot Plugin Catalog, and `scripts/lib/learn-connectors.mjs` adds the admin-published connectors (Salesforce, ServiceNow, Benchling and Snowflake) that Microsoft documents on Microsoft Learn. Graph only lists those when the tenant has published them.
 - `scripts/refresh.mjs` runs the sync, checks the result and commits only the files that changed.
 - `scripts/deploy-schedule.ps1` builds the sync job's image and creates or updates the Azure job.
 

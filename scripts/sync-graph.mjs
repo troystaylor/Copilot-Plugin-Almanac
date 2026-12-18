@@ -1,7 +1,7 @@
 // Syncs the tenant's Copilot plugin catalog from Microsoft Graph into the Almanac data file.
 //
 //   node scripts/sync-graph.mjs [--env-file <path>] [--out <dir>] [--concurrency 6] [--limit N]
-//                               [--include-private] [--no-icons]
+//                               [--include-private] [--no-icons] [--no-learn]
 //
 // Reads TENANT_ID, CLIENT_ID and CLIENT_SECRET from the environment (or --env-file). With --managed-identity
 // (or MANAGED_IDENTITY=1) it signs in as the managed identity of the Azure job it runs in instead. The identity
@@ -14,6 +14,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { addPublicDetails } from "./lib/icons.mjs";
 import { addSkillSources } from "./lib/skill-sources.mjs";
+import { fetchAdminPublishedConnectors, mergeAdminPublished } from "./lib/learn-connectors.mjs";
 import { getManagedIdentityToken } from "./lib/azure-auth.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -268,6 +269,18 @@ async function main() {
   console.log("Reading published skill files...");
   const sources = await addSkillSources(plugins, concurrency);
   console.log(`  ${sources.withFiles} of ${sources.total} skills have published files (${sources.files} files)`);
+
+  if (args["no-learn"] !== true) {
+    console.log("Reading the admin-published connectors from Microsoft Learn...");
+    try {
+      const learn = await fetchAdminPublishedConnectors();
+      const merged = mergeAdminPublished(plugins, learn);
+      console.log(`  ${learn.length} connectors documented: ${merged.added} added, ${merged.linked} already in the catalog`);
+    } catch (e) {
+      // The site keeps a curated copy of these entries, so a failed read only makes them stale for a night.
+      console.warn(`  Learn connectors skipped: ${e.message}`);
+    }
+  }
 
   if (args["no-icons"] !== true) {
     console.log("Adding logos and publisher links...");
