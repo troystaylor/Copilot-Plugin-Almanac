@@ -277,22 +277,26 @@ export function App() {
 
         {catalog && (
           <footer>
-            <Caption1 as="p">
-              Data last generated {new Date(catalog.generatedAt).toLocaleString()}, synced nightly from the Microsoft
-              Copilot plugin catalog. An unofficial community reference, not affiliated with or endorsed by Microsoft.
-            </Caption1>
-            <Caption1 as="p">
-              Skill files and logos belong to their publishers and link back to their source. Publishers who want
-              content changed or removed can{" "}
-              <Link href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
-                open an issue
-              </Link>{" "}
-              or email <Link href="mailto:troy@troystaylor.com">troy@troystaylor.com</Link>.{" "}
-              <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                Source on GitHub
-              </Link>
-              . This site uses no cookies or analytics.
-            </Caption1>
+            <p>
+              <Caption1>
+                Data last generated {new Date(catalog.generatedAt).toLocaleString()}, synced nightly from the Microsoft
+                Copilot plugin catalog. An unofficial community reference, not affiliated with or endorsed by Microsoft.
+              </Caption1>
+            </p>
+            <p>
+              <Caption1>
+                Skill files and logos belong to their publishers and link back to their source. Publishers who want
+                content changed or removed can{" "}
+                <Link href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
+                  open an issue
+                </Link>{" "}
+                or email <Link href="mailto:troy@troystaylor.com">troy@troystaylor.com</Link>.{" "}
+                <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                  Source on GitHub
+                </Link>
+                . This site uses no cookies or analytics.
+              </Caption1>
+            </p>
           </footer>
         )}
       </div>
