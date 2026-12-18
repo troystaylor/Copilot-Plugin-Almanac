@@ -19,7 +19,7 @@ The catalog is refreshed nightly. The footer shows when the data was last genera
 
 ## Content and takedown
 
-Skill files, logos and descriptions belong to their publishers. They are shown with links back to the source and to the publisher's terms and privacy policy. If you publish a plugin and want something changed or removed, [open an issue](../../issues/new) and I'll review it.
+Skill files, logos and descriptions belong to their publishers. They are shown with links back to the source and to the publisher's terms and privacy policy. If you publish a plugin and want something changed or removed, [open an issue](../../issues/new) or email [troy@troystaylor.com](mailto:troy@troystaylor.com) and I'll review it.
 
 The site sets no cookies and has no analytics.
 

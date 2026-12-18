@@ -286,9 +286,12 @@ export function App() {
               content changed or removed can{" "}
               <Link href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
                 open an issue
+              </Link>{" "}
+              or email <Link href="mailto:troy@troystaylor.com">troy@troystaylor.com</Link>.{" "}
+              <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                Source on GitHub
               </Link>
-              . <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">Source on GitHub</Link>. This site
-              uses no cookies or analytics.
+              . This site uses no cookies or analytics.
             </Caption1>
           </footer>
         )}
