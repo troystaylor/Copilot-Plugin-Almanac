@@ -15,6 +15,8 @@ export interface Connector {
   displayName: string;
   description: string;
   mcpServerUrl: string | null;
+  /** Endpoint format for connectors whose URL is specific to each customer, such as a ServiceNow instance. */
+  mcpUrlPattern?: string;
   authType: string | null;
 }
 
@@ -31,9 +33,12 @@ export interface Plugin {
   termsUrl?: string;
   version?: string;
   updated?: string;
+  /** The publisher's setup documentation on Microsoft Learn, for admin-published connectors. */
+  docsUrl?: string;
   connectors: Connector[];
   skills: Skill[];
-  source: "sample" | "graph";
+  /** "learn" entries are summarized from Microsoft Learn, not read from the Graph catalog. */
+  source: "sample" | "graph" | "learn";
 }
 
 export interface Catalog {

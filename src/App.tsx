@@ -36,6 +36,25 @@ function idFromHash(): string | null {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
+/**
+ * Adds the entries curated from Microsoft Learn. A plugin that the Graph catalog already has, matched by name,
+ * keeps its Graph data and only gains the documentation link.
+ */
+function withCurated(catalog: Catalog, curated: Plugin[]): Catalog {
+  const byName = new Map(catalog.plugins.map((p) => [p.name.toLowerCase(), p]));
+  const added: Plugin[] = [];
+  const plugins = [...catalog.plugins];
+  for (const c of curated) {
+    const existing = byName.get(c.name.toLowerCase());
+    if (existing) {
+      plugins[plugins.indexOf(existing)] = { ...existing, docsUrl: c.docsUrl ?? existing.docsUrl };
+    } else {
+      added.push(c);
+    }
+  }
+  return { ...catalog, plugins: [...plugins, ...added].sort((a, b) => a.name.localeCompare(b.name)) };
+}
+
 function matches(plugin: Plugin, q: string): boolean {
   if (!q) return true;
   const hay = [
@@ -81,11 +100,17 @@ export function App() {
 
   const load = useCallback(() => {
     setError(null);
-    fetch("/data/catalog.json")
-      .then(async (r) => {
+    Promise.all([
+      fetch("/data/catalog.json").then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        setCatalog(await r.json());
-      })
+        return (await r.json()) as Catalog;
+      }),
+      // The curated entries are optional: the catalog still loads without them.
+      fetch("/curated/admin-published-connectors.json")
+        .then((r) => (r.ok ? (r.json() as Promise<{ plugins: Plugin[] }>) : { plugins: [] }))
+        .catch(() => ({ plugins: [] as Plugin[] })),
+    ])
+      .then(([graph, curated]) => setCatalog(withCurated(graph, curated.plugins)))
       .catch((e: Error) => setError(e.message));
   }, []);
 
@@ -313,6 +338,22 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
           </Badge>
         ))}
       </div>
+      {plugin.docsUrl && (
+        <Body1 as="p">
+          <Link href={plugin.docsUrl} target="_blank" rel="noopener noreferrer">
+            Setup documentation on Microsoft Learn
+          </Link>
+        </Body1>
+      )}
+      {plugin.source === "learn" && (
+        <MessageBar intent="info" className="provenance">
+          <MessageBarBody>
+            <MessageBarTitle>Summarized from Microsoft Learn</MessageBarTitle>
+            This entry isn't in the Graph catalog the rest of the Almanac is synced from. It is summarized from the
+            documentation linked above, so check that page for the current details.
+          </MessageBarBody>
+        </MessageBar>
+      )}
 
       {fileError && (
         <MessageBar intent="error">
@@ -357,6 +398,12 @@ function PluginContents({ plugin }: { plugin: Plugin }) {
                 {c.mcpServerUrl && (
                   <Caption1 as="p" className="meta">
                     <code>{c.mcpServerUrl}</code>
+                    {c.authType && ` · ${c.authType}`}
+                  </Caption1>
+                )}
+                {!c.mcpServerUrl && c.mcpUrlPattern && (
+                  <Caption1 as="p" className="meta">
+                    Endpoint format: <code>{c.mcpUrlPattern}</code>, specific to your organization
                     {c.authType && ` · ${c.authType}`}
                   </Caption1>
                 )}

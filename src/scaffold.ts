@@ -136,7 +136,7 @@ description: ${JSON.stringify(description)}
 function readme(plugin: Plugin, folder: string, envVars: string[], vendorSkills: number, scriptsMd: string): string {
   const skillRows = plugin.skills.map((s) => `| \`${s.name}\` | ${s.description.replace(/\|/g, "\\|")} |`).join("\n");
   const connectorRows = plugin.connectors
-    .map((c) => `| ${c.displayName} | ${c.mcpServerUrl ? `\`${c.mcpServerUrl}\`` : "—"} | ${c.authType ?? "—"} |`)
+    .map((c) => `| ${c.displayName} | ${c.mcpServerUrl ? `\`${c.mcpServerUrl}\`` : c.mcpUrlPattern ? `\`${c.mcpUrlPattern}\` (your own endpoint)` : "—"} | ${c.authType ?? "—"} |`)
     .join("\n");
   const skillRow = vendorSkills
     ? `One folder per skill. ${vendorSkills} of ${plugin.skills.length} contain the instructions the publisher distributes with the plugin${vendorSkills < plugin.skills.length ? "; the rest hold a placeholder body" : ""}`
