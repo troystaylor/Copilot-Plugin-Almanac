@@ -119,8 +119,12 @@ async function publish(summary) {
 async function main() {
   if (!token) throw new Error("GITHUB_PUBLISH_TOKEN is not set.");
 
-  log("Syncing from Microsoft Graph...");
-  run("node", ["scripts/sync-graph.mjs", "--managed-identity", "--out", "public/data"]);
+  if (process.env.SKIP_SYNC === "1") {
+    log("SKIP_SYNC is set; publishing the files already in public/data.");
+  } else {
+    log("Syncing from Microsoft Graph...");
+    run("node", ["scripts/sync-graph.mjs", "--managed-identity", "--out", "public/data"]);
+  }
   const summary = checkCatalog();
 
   log("Publishing to GitHub...");
