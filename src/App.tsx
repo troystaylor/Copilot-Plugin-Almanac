@@ -52,7 +52,22 @@ function withCurated(catalog: Catalog, curated: Plugin[]): Catalog {
       added.push(c);
     }
   }
-  return { ...catalog, plugins: [...plugins, ...added].sort((a, b) => a.name.localeCompare(b.name)) };
+  return {
+    ...catalog,
+    plugins: [...plugins, ...added]
+      .map(withCuratedLogo)
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  };
+}
+
+/**
+ * Entries read from Microsoft Learn have no logo in the Graph or public catalogs. A logo saved as
+ * public/curated/icons/<name>.png is used when it exists, and the site icon shows when it doesn't.
+ */
+function withCuratedLogo(p: Plugin): Plugin {
+  if (p.source !== "learn" || p.iconUrl) return p;
+  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return { ...p, iconUrl: `/curated/icons/${slug}.png` };
 }
 
 function matches(plugin: Plugin, q: string): boolean {
