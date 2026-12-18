@@ -9,6 +9,7 @@
 //   GITHUB_BRANCH         branch to commit to (default main)
 //   MANAGED_IDENTITY      set to 1 so the Graph sync uses the managed identity (the job sets this)
 //   MIN_PLUGINS           smallest plugin count that is accepted as a good sync (default 300)
+//   SKIP_SYNC             set to 1 to publish the files already in public/data (for testing)
 //
 // Nothing is committed unless the sync succeeds and passes the sanity checks, so a failed or partial sync
 // leaves the live site as it was.
