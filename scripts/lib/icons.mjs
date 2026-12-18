@@ -32,7 +32,10 @@ async function findSnapshotUrl() {
 
 const httpsUrl = (value) => (typeof value === "string" && /^https:\/\//.test(value) ? value : undefined);
 
-/** Returns a Map of title ID to { iconUrl, privacyUrl, termsUrl } from the public Catalog. */
+/**
+ * Returns the public Catalog's details by title ID, and by lowercase name for the titles Microsoft publishes.
+ * The name lookup is for the entries read from Microsoft Learn, which have no Graph title ID.
+ */
 async function fetchPublicDetails() {
   let data;
   try {
@@ -42,13 +45,16 @@ async function fetchPublicDetails() {
     data = JSON.parse(await getText(CDN_CATALOG));
   }
   const titles = Array.isArray(data) ? data : Object.values(data).find(Array.isArray) ?? [];
-  const index = new Map();
+  const byId = new Map();
+  const byMicrosoftName = new Map();
   for (const t of titles) {
     const id = t.titleId ?? t.id;
     if (!id) continue;
-    index.set(id, { iconUrl: httpsUrl(t.iconUrl), privacyUrl: httpsUrl(t.privacyUrl), termsUrl: httpsUrl(t.termsOfUseUrl) });
+    const details = { iconUrl: httpsUrl(t.iconUrl), privacyUrl: httpsUrl(t.privacyUrl), termsUrl: httpsUrl(t.termsOfUseUrl) };
+    byId.set(id, details);
+    if (t.publisher === "Microsoft Corporation" && typeof t.name === "string") byMicrosoftName.set(t.name.toLowerCase(), details);
   }
-  return index;
+  return { byId, byMicrosoftName };
 }
 
 async function downloadPng(url) {
@@ -63,22 +69,30 @@ async function downloadPng(url) {
 /**
  * Downloads logos into <dataDir>/icons/<id>.png, sets plugin.iconUrl to the static path the site serves
  * them from, and copies the publisher's privacy and terms links when the public Catalog has them. Plugins without
- * a usable logo keep no iconUrl, so the site shows its letter tile.
+ * a usable logo keep no iconUrl, so the site shows its own icon.
  */
 export async function addPublicDetails(plugins, dataDir, { concurrency = 8 } = {}) {
   const iconDir = join(dataDir, "icons");
   mkdirSync(iconDir, { recursive: true });
   for (const f of readdirSync(iconDir)) rmSync(join(iconDir, f));
 
-  const index = await fetchPublicDetails();
+  const { byId, byMicrosoftName } = await fetchPublicDetails();
+  const detailsFor = (p) => {
+    const byTitle = byId.get(p.id);
+    if (byTitle || p.source !== "learn") return byTitle;
+    // Salesforce is published in the Catalog as "Salesforce MCP Server".
+    const name = p.name.toLowerCase();
+    return byMicrosoftName.get(name) ?? byMicrosoftName.get(`${name} mcp server`);
+  };
+  const details = new Map(plugins.map((p) => [p, detailsFor(p)]));
   for (const p of plugins) {
-    const d = index.get(p.id);
+    const d = details.get(p);
     p.privacyUrl = d?.privacyUrl;
     p.termsUrl = d?.termsUrl;
     delete p.iconUrl;
   }
 
-  const queue = plugins.filter((p) => index.get(p.id)?.iconUrl);
+  const queue = plugins.filter((p) => details.get(p)?.iconUrl);
   let next = 0;
   let saved = 0;
   let bytes = 0;
@@ -89,7 +103,7 @@ export async function addPublicDetails(plugins, dataDir, { concurrency = 8 } = {
       while (next < queue.length) {
         const p = queue[next++];
         try {
-          const png = await downloadPng(index.get(p.id).iconUrl);
+          const png = await downloadPng(details.get(p).iconUrl);
           writeFileSync(join(iconDir, `${p.id}.png`), png);
           p.iconUrl = `/data/icons/${encodeURIComponent(p.id)}.png`;
           saved++;
