@@ -26,7 +26,7 @@ import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
-import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType } from "./types";
+import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType, type Skill } from "./types";
 
 const PAGE_SIZE = 48;
 const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
@@ -47,7 +47,12 @@ function withCurated(catalog: Catalog, curated: Plugin[]): Catalog {
   for (const c of curated) {
     const existing = byName.get(c.name.toLowerCase());
     if (existing) {
-      plugins[plugins.indexOf(existing)] = { ...existing, docsUrl: c.docsUrl ?? existing.docsUrl };
+      plugins[plugins.indexOf(existing)] = {
+        ...existing,
+        docsUrl: c.docsUrl ?? existing.docsUrl,
+        // Learn only summarizes skills, so the curated entry's fuller descriptions replace those summaries.
+        skills: existing.source === "learn" ? withFullerSkills(existing.skills, c.skills) : existing.skills,
+      };
     } else {
       added.push(c);
     }
@@ -58,6 +63,17 @@ function withCurated(catalog: Catalog, curated: Plugin[]): Catalog {
       .map(withCuratedLogo)
       .sort((a, b) => a.name.localeCompare(b.name)),
   };
+}
+
+/** Keeps the catalog's skills and their order, using the curated description for any skill both have. */
+function withFullerSkills(skills: Skill[], curated: Skill[]): Skill[] {
+  if (curated.length === 0) return skills;
+  const fuller = new Map(curated.map((s) => [s.name, s.description]));
+  const known = new Set(skills.map((s) => s.name));
+  return [
+    ...skills.map((s) => ({ ...s, description: fuller.get(s.name) ?? s.description })),
+    ...curated.filter((s) => !known.has(s.name)),
+  ];
 }
 
 /**
