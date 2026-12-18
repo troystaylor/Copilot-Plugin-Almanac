@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+api/
+.env*
+
+# Internal working notes and deployment records stay out of the public repo.
+IMPLEMENTATION-PLAN.md
+RESEARCH-NOTES.md
+MANAGER-SUMMARY.md

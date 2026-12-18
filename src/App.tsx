@@ -1,0 +1,460 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Badge,
+  Body1,
+  Button,
+  Caption1,
+  Card,
+  CardHeader,
+  LargeTitle,
+  Link,
+  MessageBar,
+  MessageBarBody,
+  MessageBarTitle,
+  SearchBox,
+  Select,
+  Spinner,
+  Subtitle1,
+  Text,
+  Title1,
+  Title3,
+  ToggleButton,
+  tokens,
+} from "@fluentui/react-components";
+import { AppsAddIn24Filled, ArrowLeft20Regular } from "@fluentui/react-icons";
+import { PluginIcon } from "./PluginIcon";
+import { FileBrowser } from "./FileBrowser";
+import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
+import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
+import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType } from "./types";
+
+const PAGE_SIZE = 48;
+const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
+
+function idFromHash(): string | null {
+  const m = /^#\/plugin\/(.+)$/.exec(window.location.hash);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+function matches(plugin: Plugin, q: string): boolean {
+  if (!q) return true;
+  const hay = [
+    plugin.name,
+    plugin.publisher,
+    plugin.shortDescription,
+    ...plugin.tags,
+    ...plugin.skills.flatMap((s) => [s.name, s.description]),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((term) => hay.includes(term));
+}
+
+function counts(p: Plugin): string {
+  const parts: string[] = [];
+  if (p.connectors.length) parts.push(`${p.connectors.length} MCP`);
+  if (p.skills.length) parts.push(`${p.skills.length} skills`);
+  return parts.join(" · ");
+}
+
+export function App() {
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState<PublisherType | "all">("all");
+  const [tag, setTag] = useState<string | null>(null);
+  const [selectedId, setSelectedIdState] = useState<string | null>(idFromHash);
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  const setSelectedId = useCallback((id: string | null) => {
+    window.location.hash = id ? `#/plugin/${encodeURIComponent(id)}` : "";
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => {
+      setSelectedIdState(idFromHash());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const load = useCallback(() => {
+    setError(null);
+    fetch("/data/catalog.json")
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        setCatalog(await r.json());
+      })
+      .catch((e: Error) => setError(e.message));
+  }, []);
+
+  useEffect(load, [load]);
+  const tags = useMemo(
+    () => [...new Set((catalog?.plugins ?? []).flatMap((p) => p.tags))].sort(),
+    [catalog],
+  );
+
+  const results = useMemo(
+    () =>
+      (catalog?.plugins ?? []).filter(
+        (p) =>
+          (type === "all" || p.publisherType === type) &&
+          (!tag || p.tags.includes(tag)) &&
+          matches(p, query),
+      ),
+    [catalog, query, type, tag],
+  );
+
+  useEffect(() => setVisible(PAGE_SIZE), [query, type, tag]);
+
+  const selected = catalog?.plugins.find((p) => p.id === selectedId) ?? null;
+
+  const totals = useMemo(() => {
+    const plugins = catalog?.plugins ?? [];
+    return {
+      plugins: plugins.length,
+      mcp: plugins.reduce((n, p) => n + p.connectors.length, 0),
+      skills: plugins.reduce((n, p) => n + p.skills.length, 0),
+    };
+  }, [catalog]);
+
+  return (
+    <>
+      <div className="topbar">
+        <div className="topbar-inner">
+          <span className="brand">
+            <Button
+              appearance="transparent"
+              icon={<AppsAddIn24Filled color={tokens.colorBrandForeground1} />}
+              onClick={() => setSelectedId(null)}
+            >
+              <Text weight="semibold" size={500}>
+                Copilot Plugin Almanac
+              </Text>
+            </Button>
+            {catalog && (
+              <Badge
+                appearance="tint"
+                shape="rounded"
+                size="large"
+                aria-label={`${totals.plugins} plugins, ${totals.mcp} MCP servers and ${totals.skills} skills in the catalog`}
+              >
+                {totals.plugins.toLocaleString()} plugins · {totals.mcp.toLocaleString()} MCP servers ·{" "}
+                {totals.skills.toLocaleString()} skills
+              </Badge>
+            )}
+          </span>
+        </div>
+      </div>
+
+      <div className="page">
+        {error && (
+          <MessageBar intent="error">
+            <MessageBarBody>Could not load the catalog: {error}</MessageBarBody>
+          </MessageBar>
+        )}
+        {!catalog && !error && <Spinner label="Loading…" />}
+
+        {catalog && !selected && (
+          <main>
+            <section className="hero">
+              <LargeTitle as="h1">Every Copilot plugin, in detail</LargeTitle>
+              <Subtitle1 as="p">Browse plugins, connectors and the skills inside them.</Subtitle1>
+            </section>
+
+            <section>
+              <Title1 as="h2" className="finder-title">
+                Find your next plugin
+              </Title1>
+              <SearchBox
+                className="search"
+                size="large"
+                aria-label="Search plugins and skills"
+                placeholder="Search by task, plugin, skill or publisher"
+                value={query}
+                onChange={(_, data) => setQuery(data.value)}
+              />
+
+              <div className="filterrow">
+                <div className="chips" role="group" aria-label="Categories">
+                  <ToggleButton shape="circular" checked={tag === null} onClick={() => setTag(null)}>
+                    All
+                  </ToggleButton>
+                  {tags.map((t) => (
+                    <ToggleButton key={t} shape="circular" checked={t === tag} onClick={() => setTag(t === tag ? null : t)}>
+                      {t}
+                    </ToggleButton>
+                  ))}
+                </div>
+                <Select
+                  aria-label="Publisher type"
+                  value={type}
+                  onChange={(_, data) => setType(data.value as PublisherType | "all")}
+                >
+                  <option value="all">All publishers</option>
+                  {(Object.keys(PUBLISHER_LABELS) as PublisherType[]).map((t) => (
+                    <option key={t} value={t}>
+                      {PUBLISHER_LABELS[t]}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+
+              <Text as="h3" weight="semibold" className="sectionhead">
+                {tag ?? "All plugins"} <span className="count">({results.length})</span>
+              </Text>
+              {results.length === 0 && <Body1>No plugins match your search.</Body1>}
+              <ul className="cards">
+                {results.slice(0, visible).map((p) => (
+                  <li key={p.id}>
+                    <Card appearance="outline" className="plugin-card" onClick={() => setSelectedId(p.id)}>
+                      <CardHeader
+                        image={<PluginIcon plugin={p} size={28} />}
+                        header={<Text weight="semibold">{p.name}</Text>}
+                        description={<Caption1>{counts(p)}</Caption1>}
+                      />
+                      <Body1 className="desc">{p.shortDescription}</Body1>
+                      <Caption1 className="cat">
+                        {p.tags[0] ?? PUBLISHER_LABELS[p.publisherType]} · {PUBLISHER_LABELS[p.publisherType]}
+                      </Caption1>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+              {results.length > visible && (
+                <div className="showmore">
+                  <Button onClick={() => setVisible(visible + PAGE_SIZE)}>
+                    Show more ({results.length - visible} remaining)
+                  </Button>
+                </div>
+              )}
+            </section>
+          </main>
+        )}
+
+        {catalog && selected && <PluginDetail plugin={selected} onBack={() => setSelectedId(null)} />}
+
+        {catalog && (
+          <footer>
+            <Caption1 as="p">
+              Data last generated {new Date(catalog.generatedAt).toLocaleString()}, synced nightly from the Microsoft
+              Copilot plugin catalog. An unofficial community reference, not affiliated with or endorsed by Microsoft.
+            </Caption1>
+            <Caption1 as="p">
+              Skill files and logos belong to their publishers and link back to their source. Publishers who want
+              content changed or removed can{" "}
+              <Link href={`${REPO_URL}/issues/new`} target="_blank" rel="noopener noreferrer">
+                open an issue
+              </Link>
+              . <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">Source on GitHub</Link>. This site
+              uses no cookies or analytics.
+            </Caption1>
+          </footer>
+        )}
+      </div>
+    </>
+  );
+}
+
+function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }) {
+  const [files, setFiles] = useState<ScaffoldFile[] | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<BuildProgress | null>(null);
+  const folder = `${slug(plugin.name)}-starter`;
+
+  useEffect(() => {
+    let cancelled = false;
+    setFiles(null);
+    setFileError(null);
+    setProgress(null);
+    buildScaffold(plugin, (p) => !cancelled && setProgress(p))
+      .then((f) => !cancelled && setFiles(f))
+      .catch((e: Error) => !cancelled && setFileError(e.message));
+    return () => {
+      cancelled = true;
+    };
+  }, [plugin]);
+
+  const download = () => {
+    if (!files) return;
+    const url = URL.createObjectURL(zipScaffold(files, folder));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${folder}.zip`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <main className="detail">
+      <Button appearance="subtle" icon={<ArrowLeft20Regular />} onClick={onBack}>
+        All plugins
+      </Button>
+
+      <div className="detail-head">
+        <PluginIcon plugin={plugin} size={48} />
+        <div>
+          <Title1 as="h1">{plugin.name}</Title1>
+          <Body1 as="p" className="meta">
+            {plugin.publisher} · {PUBLISHER_LABELS[plugin.publisherType]} · {counts(plugin)}
+            {plugin.version && ` · v${plugin.version}`}
+            {plugin.updated && ` · Updated ${new Date(plugin.updated).toLocaleDateString()}`}
+          </Body1>
+        </div>
+      </div>
+      <Body1 as="p" className="lede">
+        {plugin.description}
+      </Body1>
+      <div className="badges">
+        {plugin.tags.map((t) => (
+          <Badge key={t} appearance="tint" shape="rounded" size="large">
+            {t}
+          </Badge>
+        ))}
+      </div>
+
+      {fileError && (
+        <MessageBar intent="error">
+          <MessageBarBody>Could not build the project: {fileError}</MessageBarBody>
+        </MessageBar>
+      )}
+      {!files && !fileError && (
+        <Spinner
+          label={
+            progress && progress.total > 0
+              ? `Fetching the publisher's skill files (${progress.done} of ${progress.total})…`
+              : "Building…"
+          }
+        />
+      )}
+      {files && <FileBrowser key={plugin.id} files={files} rootName={folder} onDownload={download} />}
+      <PluginContents plugin={plugin} />
+    </main>
+  );
+}
+
+function PluginContents({ plugin }: { plugin: Plugin }) {
+  const [skillQuery, setSkillQuery] = useState("");
+  const q = skillQuery.trim().toLowerCase();
+  const skills = plugin.skills.filter((s) => !q || `${s.name} ${s.description}`.toLowerCase().includes(q));
+  const published = plugin.skills.filter((s) => s.sourceUrl && s.files?.length).length;
+  const scripts = scriptsInPlugin(plugin);
+  const scriptTotal = scripts.reduce((n, s) => n + s.paths.length, 0);
+  const scriptCounts = new Map(scripts.map((s) => [s.skill, s.paths.length]));
+  const who = plugin.publisher || "the plugin's publisher";
+
+  return (
+    <section className="contents">
+      {plugin.connectors.length > 0 && (
+        <>
+          <Title3 as="h2">MCP servers ({plugin.connectors.length})</Title3>
+          <ul className="textlist">
+            {plugin.connectors.map((c) => (
+              <li key={c.id}>
+                <Text weight="semibold">{c.displayName}</Text>
+                <Body1 as="p">{c.description}</Body1>
+                {c.mcpServerUrl && (
+                  <Caption1 as="p" className="meta">
+                    <code>{c.mcpServerUrl}</code>
+                    {c.authType && ` · ${c.authType}`}
+                  </Caption1>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {plugin.skills.length > 0 && (
+        <>
+          <Title3 as="h2">Skills ({plugin.skills.length})</Title3>
+          {published > 0 && (
+            <MessageBar intent="info" className="provenance">
+              <MessageBarBody>
+                <MessageBarTitle>Skill instructions come from the publisher</MessageBarTitle>
+                The instructions for {published} of {plugin.skills.length} skills were written by {who} and are
+                published with the plugin on Microsoft's public skill CDN. They appear in the starter project exactly
+                as published. Copyright remains with the publisher, so check their terms before you reuse them.
+                {published < plugin.skills.length && " The other skills use placeholders in the starter project."}{" "}
+                {plugin.termsUrl && (
+                  <Link href={plugin.termsUrl} target="_blank" rel="noopener noreferrer">
+                    Publisher terms
+                  </Link>
+                )}
+                {plugin.termsUrl && plugin.privacyUrl && " · "}
+                {plugin.privacyUrl && (
+                  <Link href={plugin.privacyUrl} target="_blank" rel="noopener noreferrer">
+                    Privacy policy
+                  </Link>
+                )}
+              </MessageBarBody>
+            </MessageBar>
+          )}
+          {scripts.length > 0 && (
+            <MessageBar intent="warning" className="provenance">
+              <MessageBarBody>
+                <MessageBarTitle>Some skills include scripts</MessageBarTitle>
+                {scriptTotal} script{scriptTotal === 1 ? "" : "s"} in {scripts.length} skill
+                {scripts.length === 1 ? "" : "s"}. According to{" "}
+                <Link href={SANDBOX_DOC_URL} target="_blank" rel="noopener noreferrer">
+                  Microsoft's documentation
+                </Link>
+                , skill scripts run in a sandbox with these limits:
+                <ul className="sandbox-points">
+                  {SANDBOX_POINTS.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                {SCRIPT_REVIEW_NOTE}
+                <details className="script-list">
+                  <summary>Show the scripts</summary>
+                  <ul>
+                    {scripts.map(({ skill, paths }) => (
+                      <li key={skill.folder}>
+                        <strong>{skill.name}</strong>:{" "}
+                        {paths.map((path, i) => (
+                          <span key={path}>
+                            {i > 0 && ", "}
+                            <Link href={`${skill.sourceUrl}/files/${path}`} target="_blank" rel="noopener noreferrer">
+                              <code>{path}</code>
+                            </Link>
+                          </span>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </MessageBarBody>
+            </MessageBar>
+          )}
+          <SearchBox
+            className="skill-filter"
+            aria-label="Filter skills"
+            placeholder="Filter skills"
+            value={skillQuery}
+            onChange={(_, data) => setSkillQuery(data.value)}
+          />
+          {skills.length === 0 && <Body1 as="p">No skills match your filter.</Body1>}
+          <ul className="textlist">
+            {skills.map((s) => (
+              <li key={s.folder}>
+                <Text weight="semibold">{s.name}</Text>
+                <Body1 as="p">{s.description}</Body1>
+                {s.sourceUrl && s.files?.length ? (
+                  <Caption1 as="p" className="meta">
+                    {s.files.length} published file{s.files.length === 1 ? "" : "s"}
+                    {scriptCounts.get(s) ? ` · ${scriptCounts.get(s)} script${scriptCounts.get(s) === 1 ? "" : "s"}` : ""} ·{" "}
+                    <Link href={`${s.sourceUrl}/files/SKILL.md`} target="_blank" rel="noopener noreferrer">
+                      View source
+                    </Link>
+                  </Caption1>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}

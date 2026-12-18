@@ -1,0 +1,9 @@
+node_modules
+api/node_modules
+api/data
+dist
+.playwright-mcp
+*.png
+*.log
+.env*
+**/local.settings.json

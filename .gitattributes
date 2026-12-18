@@ -1,0 +1,3 @@
+* text=auto
+# The sync job commits these byte-for-byte, so Git must not rewrite their line endings.
+public/data/** -text
