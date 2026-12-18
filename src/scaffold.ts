@@ -268,7 +268,7 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
   const files: ScaffoldFile[] = [];
   const vendor = await fetchVendorSkills(plugin, onProgress);
   const vendorFiles = new Map(vendor.map((v) => [v.skill, v.files]));
-  const name = `${plugin.name} Starter`;
+  const name = plugin.name;
   const letter = plugin.name.charAt(0).toUpperCase();
   const color = colorFor(plugin.name);
 
@@ -344,7 +344,7 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
 
   files.push({
     path: "README.md",
-    text: readme(plugin, `${slug(plugin.name)}-starter`, envVars, vendor.length, scriptsMd),
+    text: readme(plugin, `${slug(plugin.name)}-plugin`, envVars, vendor.length, scriptsMd),
   });
   if (vendor.length) {
     files.push({

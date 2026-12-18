@@ -2,7 +2,7 @@
 //
 // Graph gives every skill a public_skill_path. The folder holds an index.json that lists the skill's files
 // (files/SKILL.md plus any references). The files themselves are not copied: the site links to them and
-// fetches them from the CDN when someone opens or downloads a plugin's starter project.
+// fetches them from the CDN when someone opens or downloads a plugin's project.
 const HEADERS = { "User-Agent": "copilot-plugin-almanac-skill-sync" };
 const MAX_FILES = 40;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;

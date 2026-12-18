@@ -308,7 +308,7 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
   const [files, setFiles] = useState<ScaffoldFile[] | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [progress, setProgress] = useState<BuildProgress | null>(null);
-  const folder = `${slug(plugin.name)}-starter`;
+  const folder = `${slug(plugin.name)}-plugin`;
 
   useEffect(() => {
     let cancelled = false;
@@ -443,9 +443,9 @@ function PluginContents({ plugin }: { plugin: Plugin }) {
               <MessageBarBody>
                 <MessageBarTitle>Skill instructions come from the publisher</MessageBarTitle>
                 The instructions for {published} of {plugin.skills.length} skills were written by {who} and are
-                published with the plugin on Microsoft's public skill CDN. They appear in the starter project exactly
+                published with the plugin on Microsoft's public skill CDN. They appear in the project exactly
                 as published. Copyright remains with the publisher, so check their terms before you reuse them.
-                {published < plugin.skills.length && " The other skills use placeholders in the starter project."}{" "}
+                {published < plugin.skills.length && " The other skills use placeholders in the project."}{" "}
                 {plugin.termsUrl && (
                   <Link href={plugin.termsUrl} target="_blank" rel="noopener noreferrer">
                     Publisher terms

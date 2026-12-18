@@ -2,7 +2,7 @@
 
 A browsable reference of Microsoft Copilot plugins, MCP servers and skills, at **[pluginalmanac.com](https://pluginalmanac.com)**.
 
-Search the catalog by task, plugin, skill or publisher. Each plugin page is laid out like a repository: a file browser with a rendered README, per-file Raw, Copy and Download, and a **Download .zip** of a ready-to-edit [WIQD](https://aka.ms/wiqd/docs) starter project.
+Search the catalog by task, plugin, skill or publisher. Each plugin page is laid out like a repository: a file browser with a rendered README, per-file Raw, Copy and Download, and a **Download .zip** of a ready-to-edit [WIQD](https://aka.ms/wiqd/docs) project.
 
 This is an unofficial community project. It is not affiliated with or endorsed by Microsoft.
 
@@ -13,7 +13,7 @@ This is an unofficial community project. It is not affiliated with or endorsed b
 | Plugins | Microsoft, admin-published and partner plugins that have skills or connectors |
 | MCP servers | The server URL and authentication type for each connector, which the official catalog doesn't publish |
 | Skills | Names, descriptions and the publisher's own skill files, each with a link back to its source |
-| Starters | A WIQD project for any plugin, generated in your browser |
+| Projects | A WIQD project for any plugin, generated in your browser |
 
 The catalog is refreshed nightly. The footer shows when the data was last generated.
 

@@ -38,7 +38,7 @@ export function scriptsInPlugin(plugin: Plugin): SkillScripts[] {
     .filter((s) => s.paths.length > 0);
 }
 
-/** Markdown for the starter project's README and NOTICE: the script list and the sandbox limits. */
+/** Markdown for the generated project's README and NOTICE: the script list and the sandbox limits. */
 export function scriptsMarkdown(entries: { skill: string; paths: string[] }[]): string {
   const total = entries.reduce((n, e) => n + e.paths.length, 0);
   const rows = entries.map((e) => `| \`${e.skill}\` | ${e.paths.map((p) => `\`${p}\``).join(", ")} |`).join("\n");
