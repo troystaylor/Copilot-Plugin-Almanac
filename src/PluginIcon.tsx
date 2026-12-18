@@ -11,33 +11,25 @@ export function colorFor(name: string): string {
 
 /**
  * Publisher logo shown the way the Copilot Plugin Catalog does: a plain image, contained, with no tile or
- * background, inside a box 16px larger than the image. A letter tile is the fallback when the plugin has
+ * background, inside a box 16px larger than the image. The site's own icon is the fallback when the plugin has
  * no logo or the image fails to load.
  */
 export function PluginIcon({ plugin, size }: { plugin: Plugin; size: number }) {
   const [failed, setFailed] = useState(false);
   const box = { width: size + 16, height: size + 16 };
+  const hasLogo = plugin.iconUrl && !failed;
 
   return (
     <span className="logo-box" style={box} aria-hidden="true">
-      {plugin.iconUrl && !failed ? (
-        <img
-          src={plugin.iconUrl}
-          alt=""
-          width={size}
-          height={size}
-          loading="lazy"
-          className="logo"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <span
-          className="monogram"
-          style={{ width: size, height: size, fontSize: size * 0.5, background: colorFor(plugin.name) }}
-        >
-          {plugin.name.charAt(0).toUpperCase()}
-        </span>
-      )}
+      <img
+        src={hasLogo ? plugin.iconUrl : "/favicon.svg"}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+        className="logo"
+        onError={() => setFailed(true)}
+      />
     </span>
   );
 }

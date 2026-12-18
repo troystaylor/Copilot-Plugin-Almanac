@@ -36,7 +36,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .logo-box { flex: none; display: inline-flex; align-items: center; justify-content: center; }
 .logo { object-fit: contain; }
-.monogram { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--borderRadiusLarge); color: #fff; font-weight: 600; }
 
 .detail { padding-top: 16px; }
 .detail-head { display: flex; align-items: center; gap: 16px; margin: 20px 0 16px; }
