@@ -19,6 +19,8 @@ export interface BuildProgress {
 }
 
 const VENDOR_HOST = "https://res.cdn.office.net/";
+/** Instruction files the Almanac itself serves, for skills whose publisher distributes none. */
+const CURATED_PATH = "/curated/skills/";
 /** The plugin manifest accepts at most 20 entries in agentSkills. */
 const MAX_MANIFEST_SKILLS = 20;
 const IMAGE_MIME: Record<string, string> = {
@@ -133,13 +135,25 @@ description: ${JSON.stringify(description)}
 `;
 }
 
-function readme(plugin: Plugin, folder: string, envVars: string[], vendorSkills: number, scriptsMd: string): string {
+interface Community {
+  count: number;
+  author: { name: string; url: string };
+}
+
+function readme(
+  plugin: Plugin,
+  folder: string,
+  envVars: string[],
+  vendorSkills: number,
+  scriptsMd: string,
+  community: Community | null,
+): string {
   const skillRows = plugin.skills.map((s) => `| \`${s.name}\` | ${s.description.replace(/\|/g, "\\|")} |`).join("\n");
   const connectorRows = plugin.connectors
     .map((c) => `| ${c.displayName} | ${c.mcpServerUrl ? `\`${c.mcpServerUrl}\`` : c.mcpUrlPattern ? `\`${c.mcpUrlPattern}\` (your own endpoint)` : "—"} | ${c.authType ?? "—"} |`)
     .join("\n");
   const skillRow = vendorSkills
-    ? `One folder per skill. ${vendorSkills} of ${plugin.skills.length} contain the instructions the publisher distributes with the plugin${vendorSkills < plugin.skills.length ? "; the rest hold a placeholder body" : ""}`
+    ? `One folder per skill. ${vendorSkills} of ${plugin.skills.length} contain ${community ? `instructions written by ${community.author.name}, not by the plugin's publisher` : "the instructions the publisher distributes with the plugin"}${vendorSkills < plugin.skills.length ? "; the rest hold a placeholder body" : ""}`
     : "One folder per skill, with the catalog name and description and a placeholder body";
   return `# ${plugin.name}
 
@@ -157,7 +171,7 @@ A WIQD plugin project for **${plugin.name}**${plugin.publisher && plugin.publish
 ${vendorSkills ? "| `NOTICE.md` | Where the skill content comes from, with links and terms |\n" : ""}
 ${plugin.connectors.length ? `## Connectors\n\n| Name | MCP server | Authorization |\n| --- | --- | --- |\n${connectorRows}\n${plugin.connectors.some((c) => !c.mcpServerUrl) ? "\nConnectors without an MCP server URL are listed for reference only. The manifest registers remote MCP servers, so they are not included in `agentConnectors`.\n" : ""}` : ""}
 ${plugin.skills.length ? `## Skills (${plugin.skills.length})\n\n${plugin.skills.length > MAX_MANIFEST_SKILLS ? `The manifest allows at most ${MAX_MANIFEST_SKILLS} skills, so \`appPackage/manifest.json\` registers the first ${MAX_MANIFEST_SKILLS}. The other skill folders are in \`appPackage/skills/\` but aren't registered. Edit \`agentSkills\` to choose which ${MAX_MANIFEST_SKILLS} to ship.\n\n` : ""}| Skill | Description |\n| --- | --- |\n${skillRows}\n` : ""}
-${vendorSkills ? `## Skill content\n\nThe skill instructions in this project were written by ${plugin.publisher || "the plugin's publisher"} and retrieved unchanged from Microsoft's public skill CDN, where the plugin distributes them. Copyright remains with the publisher. See [NOTICE.md](./NOTICE.md) for sources and terms before you reuse or change them.\n` : ""}
+${vendorSkills ? (community ? `## Skill content\n\nThe skill instructions in this project were written by ${community.author.name}, independently, from the skill names and descriptions that ${plugin.publisher || "the plugin's publisher"} documents publicly. They are not ${plugin.publisher || "the publisher"}'s own instructions and are not endorsed by them. They are published under the MIT license at ${community.author.url}. See [NOTICE.md](./NOTICE.md).\n` : `## Skill content\n\nThe skill instructions in this project were written by ${plugin.publisher || "the plugin's publisher"} and retrieved unchanged from Microsoft's public skill CDN, where the plugin distributes them. Copyright remains with the publisher. See [NOTICE.md](./NOTICE.md) for sources and terms before you reuse or change them.\n`) : ""}
 ${scriptsMd}
 ## Get started
 
@@ -170,8 +184,25 @@ Folder name suggestion: \`${folder}\`.
 `;
 }
 
-function notice(plugin: Plugin, vendor: { skill: Skill; count: number }[], scriptsMd: string): string {
+function notice(plugin: Plugin, vendor: { skill: Skill; count: number }[], scriptsMd: string, community: Community | null): string {
   const who = plugin.publisher || "the plugin's publisher";
+  if (community) {
+    const rows = vendor
+      .map(({ skill, count }) => `| \`${skill.name}\` | ${count} | ${new URL(`${skill.sourceUrl}/files/SKILL.md`, window.location.origin).href} |`)
+      .join("\n");
+    return `# Notice
+
+The skill folders under \`appPackage/skills/\` that are not placeholders contain instructions written by ${community.author.name}. They were written independently from the skill names and descriptions that ${who} documents publicly. They are not ${who}'s own instructions, and ${who} has not endorsed them.
+
+They are published under the MIT license in ${community.author.url}. Keep that license notice if you reuse them.
+
+## Sources
+
+| Skill | Files | Source |
+| --- | --- | --- |
+${rows}
+${scriptsMd ? `\n${scriptsMd}` : ""}`;
+  }
   const terms = [
     plugin.termsUrl ? `- Terms of use: ${plugin.termsUrl}` : "",
     plugin.privacyUrl ? `- Privacy policy: ${plugin.privacyUrl}` : "",
@@ -216,7 +247,7 @@ async function fetchVendorFile(url: string): Promise<Pick<ScaffoldFile, "text" |
  */
 async function fetchVendorSkills(plugin: Plugin, onProgress?: (p: BuildProgress) => void) {
   const jobs = plugin.skills.flatMap((skill) =>
-    skill.sourceUrl?.startsWith(VENDOR_HOST) && skill.files
+    (skill.sourceUrl?.startsWith(VENDOR_HOST) || skill.sourceUrl?.startsWith(CURATED_PATH)) && skill.files
       ? skill.files
           .filter((f) => !f.path.split("/").includes(".."))
           .map((f) => ({ skill, file: f, url: `${skill.sourceUrl}/${f.path}` }))
@@ -239,7 +270,7 @@ async function fetchVendorSkills(plugin: Plugin, onProgress?: (p: BuildProgress)
             path: `appPackage/${skill.folder}/${file.path.replace(/^files\//, "")}`,
             ...content,
             ...(mime && content.bytes ? { mime } : {}),
-            origin: url,
+            origin: new URL(url, window.location.origin).href,
           });
           bySkill.set(skill, list);
         } catch {
@@ -334,6 +365,11 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
     ...(plugin.skills.length ? { agentSkills: registeredSkills.map((s) => ({ folder: s.folder })) } : {}),
   };
 
+  const communitySkills = vendor.filter((v) => v.skill.author);
+  const community: Community | null = communitySkills.length
+    ? { count: communitySkills.length, author: communitySkills[0].skill.author! }
+    : null;
+
   const scriptEntries = vendor
     .map((v) => ({
       skill: v.skill.name,
@@ -344,12 +380,12 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
 
   files.push({
     path: "README.md",
-    text: readme(plugin, `${slug(plugin.name)}-plugin`, envVars, vendor.length, scriptsMd),
+    text: readme(plugin, `${slug(plugin.name)}-plugin`, envVars, vendor.length, scriptsMd, community),
   });
   if (vendor.length) {
     files.push({
       path: "NOTICE.md",
-      text: notice(plugin, vendor.map((v) => ({ skill: v.skill, count: v.files.length })), scriptsMd),
+      text: notice(plugin, vendor.map((v) => ({ skill: v.skill, count: v.files.length })), scriptsMd, community),
     });
   }
   files.push({ path: "wiqd.plugin.json", text: json({ schemaVersion: 1, name, capabilities }) });

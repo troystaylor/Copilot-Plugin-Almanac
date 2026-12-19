@@ -1,5 +1,5 @@
 {
-  "_comment": "Fallback copy of the admin-published connectors that Microsoft documents on Microsoft Learn. The nightly sync now reads them from Learn and writes them into the catalog (scripts/lib/learn-connectors.mjs); this file only fills in when that read fails. In the browser, an entry is added when the catalog has no plugin with the same name, and otherwise only its docsUrl is attached. Salesforce also carries the full skill descriptions from Microsoft's Salesforce plugin as the Graph catalog returned them on Dec 8, 2026, because the Learn page only has shorter summaries. They replace the Learn descriptions for skills with the same name.",
+  "_comment": "Fallback copy of the admin-published connectors that Microsoft documents on Microsoft Learn. The nightly sync now reads them from Learn and writes them into the catalog (scripts/lib/learn-connectors.mjs); this file only fills in when that read fails. In the browser, an entry is added when the catalog has no plugin with the same name, and otherwise only its docsUrl is attached. Salesforce also carries the full skill descriptions from Microsoft's Salesforce plugin as the Graph catalog returned them on Dec 8, 2026, because the Learn page only has shorter summaries. They replace the Learn descriptions for skills with the same name. Salesforce's skills also point at instruction files in public/curated/skills/salesforce. Those are community-written (Troy Taylor, MIT, from the SharingIsCaring repo), not Microsoft's or Salesforce's own instructions, and each skill is marked with its author.",
   "plugins": [
     {
       "id": "learn-servicenow",
@@ -51,197 +51,626 @@
         {
           "folder": "skills/account-context",
           "name": "account-context",
-          "description": "Answer questions about a company already in Salesforce, scoped to what was asked: a catch-up or overview, just the open deals, risks, stakeholders, what they own, or triggers to reach out. Use when asked to tell about, catch up on, or brief on an existing account. Not in CRM: research-prospect. Available Microsoft providers may supply these existing sources, such as Outlook email, Teams chats, and SharePoint/OneDrive files."
+          "description": "Answer questions about a company already in Salesforce, scoped to what was asked: a catch-up or overview, just the open deals, risks, stakeholders, what they own, or triggers to reach out. Use when asked to tell about, catch up on, or brief on an existing account. Not in CRM: research-prospect. Available Microsoft providers may supply these existing sources, such as Outlook email, Teams chats, and SharePoint/OneDrive files.",
+          "sourceUrl": "/curated/skills/salesforce/account-context",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1599
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/account-plan",
           "name": "account-plan",
-          "description": "Build or retrieve an account plan from Salesforce Account, AccountPlan, pipeline, activity, and relationship data, covering vision, priorities, competition, KPIs, and relationship risks. Use to review an existing plan or create one for a customer account."
+          "description": "Build or retrieve an account plan from Salesforce Account, AccountPlan, pipeline, activity, and relationship data, covering vision, priorities, competition, KPIs, and relationship risks. Use to review an existing plan or create one for a customer account.",
+          "sourceUrl": "/curated/skills/salesforce/account-plan",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1382
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/account-tiering",
           "name": "account-tiering",
-          "description": "Rank an account list or full book into action tiers from Salesforce ICP fit, engagement, activity, contact, and opportunity data. Use to score accounts, prioritize coverage, decide where to focus, or identify accounts to activate, qualify, or deprioritize."
+          "description": "Rank an account list or full book into action tiers from Salesforce ICP fit, engagement, activity, contact, and opportunity data. Use to score accounts, prioritize coverage, decide where to focus, or identify accounts to activate, qualify, or deprioritize.",
+          "sourceUrl": "/curated/skills/salesforce/account-tiering",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1201
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/assign-target-to-sdr",
           "name": "assign-target-to-sdr",
-          "description": "Assign a Salesforce Lead or Contact to an active Agentforce Engagement Agent using target records and Agentforce agent definitions, after confirming both. Use to hand a prospect to Agentforce for automated qualification and email outreach."
+          "description": "Assign a Salesforce Lead or Contact to an active Agentforce Engagement Agent using target records and Agentforce agent definitions, after confirming both. Use to hand a prospect to Agentforce for automated qualification and email outreach.",
+          "sourceUrl": "/curated/skills/salesforce/assign-target-to-sdr",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1215
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/calendar-events",
           "name": "calendar-events",
-          "description": "Show a schedule from Salesforce Event data with local times, subjects, locations, and linked contacts, accounts or deals, scoped to what was asked. Use to review today's calendar, upcoming meetings, or a past or future schedule; for a broader morning rundown, use daily-briefing."
+          "description": "Show a schedule from Salesforce Event data with local times, subjects, locations, and linked contacts, accounts or deals, scoped to what was asked. Use to review today's calendar, upcoming meetings, or a past or future schedule; for a broader morning rundown, use daily-briefing.",
+          "sourceUrl": "/curated/skills/salesforce/calendar-events",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1037
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/call-follow-up",
           "name": "call-follow-up",
-          "description": "Create a customer follow-up email and internal recap from a meeting transcript plus Salesforce account and opportunity history, scoped to what was asked: the customer email, the internal recap, or the Salesforce updates. Use after a customer call to capture decisions, commitments, objections, open questions, next steps, and proposed CRM updates."
+          "description": "Create a customer follow-up email and internal recap from a meeting transcript plus Salesforce account and opportunity history, scoped to what was asked: the customer email, the internal recap, or the Salesforce updates. Use after a customer call to capture decisions, commitments, objections, open questions, next steps, and proposed CRM updates.",
+          "sourceUrl": "/curated/skills/salesforce/call-follow-up",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1364
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/call-prep",
           "name": "call-prep",
-          "description": "Build a call brief from Salesforce meeting, account, opportunity, contact, and activity data plus email, documents, and Slack/Teams. Use before a customer meeting to understand attendees, deal history, open threads, and discovery needs; rep one-on-one: rep-context. Available Microsoft providers may supply these existing sources, such as Outlook email, Teams chats, and SharePoint/OneDrive files."
+          "description": "Build a call brief from Salesforce meeting, account, opportunity, contact, and activity data plus email, documents, and Slack/Teams. Use before a customer meeting to understand attendees, deal history, open threads, and discovery needs; rep one-on-one: rep-context. Available Microsoft providers may supply these existing sources, such as Outlook email, Teams chats, and SharePoint/OneDrive files.",
+          "sourceUrl": "/curated/skills/salesforce/call-prep",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1240
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/close-plan",
           "name": "close-plan",
-          "description": "Build a dated mutual action plan and customer-facing business case from Salesforce opportunity data plus transcripts, email, documents, and Slack/Teams, scoped to what was asked: whether the close date holds, the path to signature and who owns each step, or why buy and why now. Use to test the close date, map the path to signature, or quantify return."
+          "description": "Build a dated mutual action plan and customer-facing business case from Salesforce opportunity data plus transcripts, email, documents, and Slack/Teams, scoped to what was asked: whether the close date holds, the path to signature and who owns each step, or why buy and why now. Use to test the close date, map the path to signature, or quantify return.",
+          "sourceUrl": "/curated/skills/salesforce/close-plan",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1146
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/customer-health",
           "name": "customer-health",
-          "description": "Assess customer health from Salesforce account, renewal, case, task, and health data plus email, calendar, documents, and Slack/Teams, scoped to what was asked: the verdict, what is driving it, or a business-review kit. Use to judge risk, explain engagement or value trends, or prepare a business review; prospect meeting prep: call-prep."
+          "description": "Assess customer health from Salesforce account, renewal, case, task, and health data plus email, calendar, documents, and Slack/Teams, scoped to what was asked: the verdict, what is driving it, or a business-review kit. Use to judge risk, explain engagement or value trends, or prepare a business review; prospect meeting prep: call-prep.",
+          "sourceUrl": "/curated/skills/salesforce/customer-health",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1132
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/customer-voice",
           "name": "customer-voice",
-          "description": "Compile attributable customer quotes and themes from call transcripts and email threads across Salesforce-scoped accounts. Use to understand feedback on a feature, objection, competitor, or emerging issue, compare accounts, or surface recurring themes."
+          "description": "Compile attributable customer quotes and themes from call transcripts and email threads across Salesforce-scoped accounts. Use to understand feedback on a feature, objection, competitor, or emerging issue, compare accounts, or surface recurring themes.",
+          "sourceUrl": "/curated/skills/salesforce/customer-voice",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 971
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/daily-briefing",
           "name": "daily-briefing",
-          "description": "Answer what needs the rep today, scoped to what was asked: a full morning rundown, the #1 move, the next call, slipping deals, or what's closing soon, from Salesforce events, near-term and overdue deals, commitments, and unread customer email. Schedule-only requests: calendar-events."
+          "description": "Answer what needs the rep today, scoped to what was asked: a full morning rundown, the #1 move, the next call, slipping deals, or what's closing soon, from Salesforce events, near-term and overdue deals, commitments, and unread customer email. Schedule-only requests: calendar-events.",
+          "sourceUrl": "/curated/skills/salesforce/daily-briefing",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1008
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/deal-advance-gap",
           "name": "deal-advance-gap",
-          "description": "Diagnose why one Salesforce opportunity is not advancing, scoped to what was asked: a broad stage-exit review, a specific blocker or gap, or a direct status question, using grounded Opportunity data and available email, documents, and Slack/Teams."
+          "description": "Diagnose why one Salesforce opportunity is not advancing, scoped to what was asked: a broad stage-exit review, a specific blocker or gap, or a direct status question, using grounded Opportunity data and available email, documents, and Slack/Teams.",
+          "sourceUrl": "/curated/skills/salesforce/deal-advance-gap",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 927
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/deal-review",
           "name": "deal-review",
-          "description": "Review one deal and judge whether it is real, scoped to what was asked: a full review with a qualification scorecard read, e.g. MEDDIC (or the flags and recent activity when the org has no scorecard), the deal's risks alone, what happened lately, or what to do next, from Salesforce fields, contacts and activity plus email, documents and Slack/Teams. For stage-exit gaps and a sequenced path, use deal-advance-gap."
+          "description": "Review one deal and judge whether it is real, scoped to what was asked: a full review with a qualification scorecard read, e.g. MEDDIC (or the flags and recent activity when the org has no scorecard), the deal's risks alone, what happened lately, or what to do next, from Salesforce fields, contacts and activity plus email, documents and Slack/Teams. For stage-exit gaps and a sequenced path, use deal-advance-gap.",
+          "sourceUrl": "/curated/skills/salesforce/deal-review",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1223
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/deal-signals",
           "name": "deal-signals",
-          "description": "Answer questions about the signals on a rep's open deals, scoped to what was asked: a weekly sweep of worrying and positive signals with the book health score, the health score alone, what is wrong with one account, or what to do about it, from Salesforce close dates, activity, next steps and forecast fields plus email, documents and Slack/Teams."
+          "description": "Answer questions about the signals on a rep's open deals, scoped to what was asked: a weekly sweep of worrying and positive signals with the book health score, the health score alone, what is wrong with one account, or what to do about it, from Salesforce close dates, activity, next steps and forecast fields plus email, documents and Slack/Teams.",
+          "sourceUrl": "/curated/skills/salesforce/deal-signals",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 999
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/deal-slip-scenario",
           "name": "deal-slip-scenario",
-          "description": "Answer which deals are slipping and what a slip costs, scoped to what was asked: which open deals are at risk of slipping and why, how much of the pipeline is at risk, or what happens to the number if a deal slips, shrinks or is lost, from Salesforce pipeline and forecast data plus an available quota, including the gap and substitutes."
+          "description": "Answer which deals are slipping and what a slip costs, scoped to what was asked: which open deals are at risk of slipping and why, how much of the pipeline is at risk, or what happens to the number if a deal slips, shrinks or is lost, from Salesforce pipeline and forecast data plus an available quota, including the gap and substitutes.",
+          "sourceUrl": "/curated/skills/salesforce/deal-slip-scenario",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 971
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/draft-outreach",
           "name": "draft-outreach",
-          "description": "Create a personalized email draft from Salesforce contact, account, opportunity and activity data plus prior email, documents and Slack/Teams. Use when starting, following up with or re-engaging one prospect or customer. For batch inbox replies, use inbox-sweep. Available Microsoft providers may supply these existing sources, such as Outlook email, Teams chats, and SharePoint/OneDrive files."
+          "description": "Create a personalized email draft from Salesforce contact, account, opportunity and activity data plus prior email, documents and Slack/Teams. Use when starting, following up with or re-engaging one prospect or customer. For batch inbox replies, use inbox-sweep. Available Microsoft providers may supply these existing sources, such as Outlook email, Teams chats, and SharePoint/OneDrive files.",
+          "sourceUrl": "/curated/skills/salesforce/draft-outreach",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1146
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/event-invite-list",
           "name": "event-invite-list",
-          "description": "Build a prioritized customer invite list for an event from Salesforce Contact, Account and Opportunity data, ranked by location and ideal-customer-profile fit. Use to plan an event guest list, choose which customers to invite near a city or region, or prioritize contacts by title, segment, revenue or open-opportunity signal."
+          "description": "Build a prioritized customer invite list for an event from Salesforce Contact, Account and Opportunity data, ranked by location and ideal-customer-profile fit. Use to plan an event guest list, choose which customers to invite near a city or region, or prioritize contacts by title, segment, revenue or open-opportunity signal.",
+          "sourceUrl": "/curated/skills/salesforce/event-invite-list",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 943
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/executive-movement",
           "name": "executive-movement",
-          "description": "Answer executive-change questions scoped to what was asked: a sweep of your accounts, one account, or one executive. Confirms moves against dated external sources, ties them to Salesforce contacts, accounts and open deals, and recommends the follow-up. Use to catch leadership changes, assess relationship risk or growth when a known contact moves, or prepare outreach. Separates confirmed changes from unverified signals and never writes to the CRM."
+          "description": "Answer executive-change questions scoped to what was asked: a sweep of your accounts, one account, or one executive. Confirms moves against dated external sources, ties them to Salesforce contacts, accounts and open deals, and recommends the follow-up. Use to catch leadership changes, assess relationship risk or growth when a known contact moves, or prepare outreach. Separates confirmed changes from unverified signals and never writes to the CRM.",
+          "sourceUrl": "/curated/skills/salesforce/executive-movement",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1295
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/expansion-whitespace",
           "name": "expansion-whitespace",
-          "description": "Answer questions about expansion whitespace, scoped to what was asked: coverage of products by account, open white space to pitch, ranked expansion plays, from Salesforce contacts, owned products and opportunities plus recent email, documents and Slack/Teams. Use to find evidence-backed whitespace, upsell paths or adjacent teams and products ready for outreach."
+          "description": "Answer questions about expansion whitespace, scoped to what was asked: coverage of products by account, open white space to pitch, ranked expansion plays, from Salesforce contacts, owned products and opportunities plus recent email, documents and Slack/Teams. Use to find evidence-backed whitespace, upsell paths or adjacent teams and products ready for outreach.",
+          "sourceUrl": "/curated/skills/salesforce/expansion-whitespace",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1009
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/find-internal-answer",
           "name": "find-internal-answer",
-          "description": "Find a concise answer with authoritative sources from internal documents, Slack/Teams, email and Salesforce, prioritizing the newest canonical material. Use when locating a policy, approver, deck, security asset, prior precedent or teammate with relevant experience."
+          "description": "Find a concise answer with authoritative sources from internal documents, Slack/Teams, email and Salesforce, prioritizing the newest canonical material. Use when locating a policy, approver, deck, security asset, prior precedent or teammate with relevant experience.",
+          "sourceUrl": "/curated/skills/salesforce/find-internal-answer",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 954
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/forecast-narrative",
           "name": "forecast-narrative",
-          "description": "Answer questions about a rep's or team's forecast, scoped to what was asked: a full walk-through (worst / commit / best case against quota, how the number builds, the deals driving it), where commit stands against quota, what's in the commit, or what changed, from Salesforce opportunity aggregates, top-deal samples and field history. For a broader pipeline and coaching view, use team-pipeline."
+          "description": "Answer questions about a rep's or team's forecast, scoped to what was asked: a full walk-through (worst / commit / best case against quota, how the number builds, the deals driving it), where commit stands against quota, what's in the commit, or what changed, from Salesforce opportunity aggregates, top-deal samples and field history. For a broader pipeline and coaching view, use team-pipeline.",
+          "sourceUrl": "/curated/skills/salesforce/forecast-narrative",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1137
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/handle-objection",
           "name": "handle-objection",
-          "description": "Build a grounded response to a customer objection from the current deal, win-loss history, customer evidence and approved internal documents, scoped to what was asked: what is really being said, the ways to respond, or the proof points to use. Use when interpreting pricing, timing, trust or competitive pushback and preparing a talk track or written reply."
+          "description": "Build a grounded response to a customer objection from the current deal, win-loss history, customer evidence and approved internal documents, scoped to what was asked: what is really being said, the ways to respond, or the proof points to use. Use when interpreting pricing, timing, trust or competitive pushback and preparing a talk track or written reply.",
+          "sourceUrl": "/curated/skills/salesforce/handle-objection",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1061
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/inbox-sweep",
           "name": "inbox-sweep",
-          "description": "Answer what in the inbox needs the rep, scoped to what was asked: a full sweep, only the threads that need a reply, or a reply to one thread, as a prioritized response queue and email drafts from unread threads, sent-mail voice patterns and Salesforce account and opportunity context. Use when sweeping or triaging an inbox, finding messages needing replies or drafting several customer responses. Available Microsoft providers may supply these existing sources, such as Outlook sent mail and inbox."
+          "description": "Answer what in the inbox needs the rep, scoped to what was asked: a full sweep, only the threads that need a reply, or a reply to one thread, as a prioritized response queue and email drafts from unread threads, sent-mail voice patterns and Salesforce account and opportunity context. Use when sweeping or triaging an inbox, finding messages needing replies or drafting several customer responses. Available Microsoft providers may supply these existing sources, such as Outlook sent mail and inbox.",
+          "sourceUrl": "/curated/skills/salesforce/inbox-sweep",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1315
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/lead-triage",
           "name": "lead-triage",
-          "description": "Answer who to focus on among your open leads and prospects, from Salesforce Lead, Account and activity data, research and email engagement, scoped to what was asked: a ranked worklist, who needs a reply today, one lead's priority and owner, or the best next action. Use when qualifying new leads, assessing ICP fit and intent, choosing an owner or deciding the response speed and next step."
+          "description": "Answer who to focus on among your open leads and prospects, from Salesforce Lead, Account and activity data, research and email engagement, scoped to what was asked: a ranked worklist, who needs a reply today, one lead's priority and owner, or the best next action. Use when qualifying new leads, assessing ICP fit and intent, choosing an owner or deciding the response speed and next step.",
+          "sourceUrl": "/curated/skills/salesforce/lead-triage",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1082
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/log-activity",
           "name": "log-activity",
-          "description": "Draft and, after confirmation, log a completed Salesforce Task (or an open follow-up Task) from a user's summary or transcript and the matched account, opportunity, contact or lead. Use when recording a past call, meeting or email exchange, or a follow-up to-do. For existing timelines, use query-activity-history."
+          "description": "Draft and, after confirmation, log a completed Salesforce Task (or an open follow-up Task) from a user's summary or transcript and the matched account, opportunity, contact or lead. Use when recording a past call, meeting or email exchange, or a follow-up to-do. For existing timelines, use query-activity-history.",
+          "sourceUrl": "/curated/skills/salesforce/log-activity",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1100
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/pipeline-review",
           "name": "pipeline-review",
-          "description": "Answer questions about one rep's current pipeline, scoped to what was asked: a full review (stage spread and stalled deals), how much is at risk, which deals are stalled, or the biggest lever, from Salesforce stage aggregates, deal samples and closed-deal history. For changes over time, use deal-signals."
+          "description": "Answer questions about one rep's current pipeline, scoped to what was asked: a full review (stage spread and stalled deals), how much is at risk, which deals are stalled, or the biggest lever, from Salesforce stage aggregates, deal samples and closed-deal history. For changes over time, use deal-signals.",
+          "sourceUrl": "/curated/skills/salesforce/pipeline-review",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 958
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/query-activity-history",
           "name": "query-activity-history",
-          "description": "Build an interaction timeline from closed Salesforce Tasks and Events on one Account, Contact, Lead or Opportunity, with dates, people and notes, scoped to what was asked: the cadence and gaps, the individual activities, or just the last touch. Use when inspecting what happened on a record or reviewing its activity. To create an entry, use log-activity."
+          "description": "Build an interaction timeline from closed Salesforce Tasks and Events on one Account, Contact, Lead or Opportunity, with dates, people and notes, scoped to what was asked: the cadence and gaps, the individual activities, or just the last touch. Use when inspecting what happened on a record or reviewing its activity. To create an entry, use log-activity.",
+          "sourceUrl": "/curated/skills/salesforce/query-activity-history",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 962
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/renewal-radar",
           "name": "renewal-radar",
-          "description": "Answer renewal questions from Salesforce opportunities and relevant evidence: scan the requested renewal window, compare at-risk renewals, or look up a current renewal date. Scope reads and blocks to the prompt; for account health or QBR preparation, use customer-health."
+          "description": "Answer renewal questions from Salesforce opportunities and relevant evidence: scan the requested renewal window, compare at-risk renewals, or look up a current renewal date. Scope reads and blocks to the prompt; for account health or QBR preparation, use customer-health.",
+          "sourceUrl": "/curated/skills/salesforce/renewal-radar",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 892
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/rep-context",
           "name": "rep-context",
-          "description": "Answer questions about a sales rep's own context, scoped to what was asked: where they stand this quarter, their recent activity trend, their open deals, or their quota attainment, from Salesforce opportunities, tasks and events (plus quota data when available). Use when the person named is an internal rep, not a customer contact."
+          "description": "Answer questions about a sales rep's own context, scoped to what was asked: where they stand this quarter, their recent activity trend, their open deals, or their quota attainment, from Salesforce opportunities, tasks and events (plus quota data when available). Use when the person named is an internal rep, not a customer contact.",
+          "sourceUrl": "/curated/skills/salesforce/rep-context",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1020
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/research-prospect",
           "name": "research-prospect",
-          "description": "Build a prospect brief from web research and Salesforce, covering company facts, recent signals, likely priorities, contacts and ICP fit. Use to research a net-new company or person before outreach. Existing accounts: account-context."
+          "description": "Build a prospect brief from web research and Salesforce, covering company facts, recent signals, likely priorities, contacts and ICP fit. Use to research a net-new company or person before outreach. Existing accounts: account-context.",
+          "sourceUrl": "/curated/skills/salesforce/research-prospect",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 982
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/salesforce-hygiene-check",
           "name": "salesforce-hygiene-check",
-          "description": "Audit open Salesforce opportunities for past-due close dates and opportunities with no logged activity in 14+ days, scoped to what was asked: a full hygiene check, just the overdue opportunities, or just the stale ones, with a suggested fix for each. Use to check pipeline data quality or plan CRM cleanup before a forecast review, without changing records."
+          "description": "Audit open Salesforce opportunities for past-due close dates and opportunities with no logged activity in 14+ days, scoped to what was asked: a full hygiene check, just the overdue opportunities, or just the stale ones, with a suggested fix for each. Use to check pipeline data quality or plan CRM cleanup before a forecast review, without changing records.",
+          "sourceUrl": "/curated/skills/salesforce/salesforce-hygiene-check",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1030
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/schedule-meeting",
           "name": "schedule-meeting",
-          "description": "Book a customer meeting from calendar availability and Salesforce account, contact and opportunity data, then log the confirmed event in Salesforce, scoped to what was asked: the scheduling email with proposed times, or the Salesforce event to save. Use to find times, draft an invitation, schedule a follow-up, demo or review, or place a call on the calendar. Available Microsoft providers may supply these existing sources, such as Outlook calendar and email."
+          "description": "Book a customer meeting from calendar availability and Salesforce account, contact and opportunity data, then log the confirmed event in Salesforce, scoped to what was asked: the scheduling email with proposed times, or the Salesforce event to save. Use to find times, draft an invitation, schedule a follow-up, demo or review, or place a call on the calendar. Available Microsoft providers may supply these existing sources, such as Outlook calendar and email.",
+          "sourceUrl": "/curated/skills/salesforce/schedule-meeting",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1179
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/stakeholder-map",
           "name": "stakeholder-map",
-          "description": "Build a stakeholder map from Salesforce contacts and roles plus email, calendar, calls and Slack/Teams, showing influence, stance, gaps and access paths. Use to identify decision makers, assess single-threading or plan introductions. Account brief: account-context."
+          "description": "Build a stakeholder map from Salesforce contacts and roles plus email, calendar, calls and Slack/Teams, showing influence, stance, gaps and access paths. Use to identify decision makers, assess single-threading or plan introductions. Account brief: account-context.",
+          "sourceUrl": "/curated/skills/salesforce/stakeholder-map",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 861
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/summarize-conversation-transcript",
           "name": "summarize-conversation-transcript",
-          "description": "Build a call brief from a Salesforce VoiceCall or VideoCall transcript, covering customer sentiment, decisions, next steps and related opportunities. Use to recall or summarize a recorded Salesforce call. External transcripts: call-follow-up."
+          "description": "Build a call brief from a Salesforce VoiceCall or VideoCall transcript, covering customer sentiment, decisions, next steps and related opportunities. Use to recall or summarize a recorded Salesforce call. External transcripts: call-follow-up.",
+          "sourceUrl": "/curated/skills/salesforce/summarize-conversation-transcript",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 837
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/team-pipeline",
           "name": "team-pipeline",
-          "description": "Answer questions about a manager’s team pipeline, scoped to what was asked: rep attainment, stage distribution, or opportunities needing attention and coaching. Use for a team pipeline review or pipeline meeting. One rep: pipeline-review."
+          "description": "Answer questions about a manager’s team pipeline, scoped to what was asked: rep attainment, stage distribution, or opportunities needing attention and coaching. Use for a team pipeline review or pipeline meeting. One rep: pipeline-review.",
+          "sourceUrl": "/curated/skills/salesforce/team-pipeline",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 807
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/using-display-widget",
           "name": "using-display-widget",
-          "description": "Render assembled Salesforce data as a styled widget using either a hydrated dynamic definition or a registered widget with props. Use when a skill needs a composed visual presentation or guidance on rendering mode, structure and supported tiles."
+          "description": "Render assembled Salesforce data as a styled widget using either a hydrated dynamic definition or a registered widget with props. Use when a skill needs a composed visual presentation or guidance on rendering mode, structure and supported tiles.",
+          "sourceUrl": "/curated/skills/salesforce/using-display-widget",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1136
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/voice-profile",
           "name": "voice-profile",
-          "description": "Build a reusable voice profile from recent sent emails and Slack/Teams messages, scoped to what was asked: the full profile of greetings, sign-offs, length, structure, tone and recurring phrases, one trait, or referenced messages. Use during setup or when outreach drafts should sound more like the user; requires access to sent mail (Slack/Teams is optional). Available Microsoft providers may supply these existing sources, such as Outlook sent mail."
+          "description": "Build a reusable voice profile from recent sent emails and Slack/Teams messages, scoped to what was asked: the full profile of greetings, sign-offs, length, structure, tone and recurring phrases, one trait, or referenced messages. Use during setup or when outreach drafts should sound more like the user; requires access to sent mail (Slack/Teams is optional). Available Microsoft providers may supply these existing sources, such as Outlook sent mail.",
+          "sourceUrl": "/curated/skills/salesforce/voice-profile",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1094
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/weekly-wrap",
           "name": "weekly-wrap",
-          "description": "Answer questions about a rep's or team's sales week from Salesforce opportunity and calendar activity plus email, documents and Slack/Teams, scoped to what was asked: how the week went, what moved (wins, losses, advances, slips), or what closes next week. Use to review a week, prepare for Monday or draft an internal update."
+          "description": "Answer questions about a rep's or team's sales week from Salesforce opportunity and calendar activity plus email, documents and Slack/Teams, scoped to what was asked: how the week went, what moved (wins, losses, advances, slips), or what closes next week. Use to review a week, prepare for Monday or draft an internal update.",
+          "sourceUrl": "/curated/skills/salesforce/weekly-wrap",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 938
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         },
         {
           "folder": "skills/win-loss-review",
           "name": "win-loss-review",
-          "description": "Build a win-loss analysis from closed Salesforce opportunities, stage history, call transcripts and email, showing win rates, loss stages, objections and deal patterns. Use to explain wins and losses, compare segments or identify coaching and process changes."
+          "description": "Build a win-loss analysis from closed Salesforce opportunities, stage history, call transcripts and email, showing win rates, loss stages, objections and deal patterns. Use to explain wins and losses, compare segments or identify coaching and process changes.",
+          "sourceUrl": "/curated/skills/salesforce/win-loss-review",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 792
+            }
+          ],
+          "author": {
+            "name": "Troy Taylor",
+            "url": "https://github.com/troystaylor/SharingIsCaring/tree/main/Copilot%20Plugins/Salesforce%20Headless%20360"
+          }
         }
       ],
       "source": "learn"

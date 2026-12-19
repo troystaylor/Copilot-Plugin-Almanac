@@ -1,3 +1,5 @@
 * text=auto
 # The sync job commits these byte-for-byte, so Git must not rewrite their line endings.
 public/data/** -text
+# Served as-is and compared by size, so keep their bytes exact.
+public/curated/skills/** -text

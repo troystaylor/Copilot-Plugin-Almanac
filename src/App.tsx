@@ -65,13 +65,19 @@ function withCurated(catalog: Catalog, curated: Plugin[]): Catalog {
   };
 }
 
-/** Keeps the catalog's skills and their order, using the curated description for any skill both have. */
+/**
+ * Keeps the catalog's skills and their order, using the curated description, instruction files and author for
+ * any skill both have.
+ */
 function withFullerSkills(skills: Skill[], curated: Skill[]): Skill[] {
   if (curated.length === 0) return skills;
-  const fuller = new Map(curated.map((s) => [s.name, s.description]));
+  const byName = new Map(curated.map((s) => [s.name, s]));
   const known = new Set(skills.map((s) => s.name));
   return [
-    ...skills.map((s) => ({ ...s, description: fuller.get(s.name) ?? s.description })),
+    ...skills.map((s) => {
+      const c = byName.get(s.name);
+      return c ? { ...s, description: c.description, sourceUrl: c.sourceUrl, files: c.files, author: c.author } : s;
+    }),
     ...curated.filter((s) => !known.has(s.name)),
   ];
 }
@@ -402,7 +408,7 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
         <Spinner
           label={
             progress && progress.total > 0
-              ? `Fetching the publisher's skill files (${progress.done} of ${progress.total})…`
+              ? `Fetching the skill files (${progress.done} of ${progress.total})…`
               : "Building…"
           }
         />
@@ -417,7 +423,10 @@ function PluginContents({ plugin }: { plugin: Plugin }) {
   const [skillQuery, setSkillQuery] = useState("");
   const q = skillQuery.trim().toLowerCase();
   const skills = plugin.skills.filter((s) => !q || `${s.name} ${s.description}`.toLowerCase().includes(q));
-  const published = plugin.skills.filter((s) => s.sourceUrl && s.files?.length).length;
+  const withFiles = plugin.skills.filter((s) => s.sourceUrl && s.files?.length);
+  const published = withFiles.filter((s) => !s.author).length;
+  const community = withFiles.filter((s) => s.author);
+  const communityAuthor = community[0]?.author;
   const scripts = scriptsInPlugin(plugin);
   const scriptTotal = scripts.reduce((n, s) => n + s.paths.length, 0);
   const scriptCounts = new Map(scripts.map((s) => [s.skill, s.paths.length]));
@@ -476,6 +485,21 @@ function PluginContents({ plugin }: { plugin: Plugin }) {
               </MessageBarBody>
             </MessageBar>
           )}
+          {communityAuthor && (
+            <MessageBar intent="info" className="provenance">
+              <MessageBarBody>
+                <MessageBarTitle>Skill instructions written by the community</MessageBarTitle>
+                The instructions for {community.length} of {plugin.skills.length} skills were written by{" "}
+                {communityAuthor.name}, independently, from the skill names and descriptions that are documented
+                publicly. They are not the publisher's own instructions, and the publisher hasn't endorsed them. They
+                appear in the project exactly as written and are published under the MIT license in{" "}
+                <Link href={communityAuthor.url} target="_blank" rel="noopener noreferrer">
+                  the author's repository
+                </Link>
+                .
+              </MessageBarBody>
+            </MessageBar>
+          )}
           {scripts.length > 0 && (
             <MessageBar intent="warning" className="provenance">
               <MessageBarBody>
@@ -528,7 +552,7 @@ function PluginContents({ plugin }: { plugin: Plugin }) {
                 <Body1 as="p">{s.description}</Body1>
                 {s.sourceUrl && s.files?.length ? (
                   <Caption1 as="p" className="meta">
-                    {s.files.length} published file{s.files.length === 1 ? "" : "s"}
+                    {s.author ? `Community-written by ${s.author.name}` : `${s.files.length} published file${s.files.length === 1 ? "" : "s"}`}
                     {scriptCounts.get(s) ? ` · ${scriptCounts.get(s)} script${scriptCounts.get(s) === 1 ? "" : "s"}` : ""} ·{" "}
                     <Link href={`${s.sourceUrl}/files/SKILL.md`} target="_blank" rel="noopener noreferrer">
                       View source

@@ -8,6 +8,8 @@ export interface Skill {
   sourceUrl?: string;
   /** Files published in that folder, as paths relative to it (for example files/SKILL.md). */
   files?: { path: string; size: number }[];
+  /** Set when the instructions were written by a community author, not by the plugin's publisher. */
+  author?: { name: string; url: string };
 }
 
 export interface Connector {
