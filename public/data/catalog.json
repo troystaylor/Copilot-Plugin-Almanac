@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:02:11.968Z",
+  "generatedAt": "2026-12-20T11:03:07.695Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -25548,7 +25548,7 @@
         }
       ],
       "version": "70.26348.37",
-      "updated": "2026-12-18T22:09:15.3125676Z",
+      "updated": "2026-12-20T02:12:30.8661765Z",
       "source": "graph",
       "privacyUrl": "https://go.microsoft.com/fwlink/p/?linkid=521839",
       "termsUrl": "https://www.microsoft.com/licensing/terms",
