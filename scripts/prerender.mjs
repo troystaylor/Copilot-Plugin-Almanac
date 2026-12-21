@@ -48,9 +48,16 @@ function page({ title, description, path, content }) {
     .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
 }
 
-function pluginContent(p) {
+function pluginContent(p, current) {
+  const successor = current
+    ? ` A current entry with the same name is <a href="/plugins/${current.slug}/">in the catalog</a>${
+        current.publisherType === "fcc"
+          ? ". It is an admin-published connector, so you can still add it from the connector gallery in the Microsoft 365 admin center (Copilot > Connectors)"
+          : ""
+      }.`
+    : "";
   const removedNote = p.removed
-    ? `<p><strong>No longer in the catalog.</strong> Last seen ${esc(p.removed.lastSeen)}, noticed missing on ${esc(p.removed.on)}. This page is kept as a record that the plugin existed.</p>`
+    ? `<p><strong>No longer in the catalog.</strong> Last seen ${esc(p.removed.lastSeen)}, noticed missing on ${esc(p.removed.on)}. This page is kept as a record that the plugin existed.${successor}</p>`
     : "";
   const connectors = p.connectors.length
     ? `<h2>MCP servers</h2><ul>${p.connectors
@@ -92,7 +99,7 @@ for (const p of [...plugins, ...removed]) {
         ? `${p.name} is no longer in the Copilot plugin catalog. Last seen ${p.removed.lastSeen}.`
         : clip(p.shortDescription || p.description, 155),
       path: `/plugins/${p.slug}/`,
-      content: pluginContent(p),
+      content: pluginContent(p, p.removed ? plugins.find((l) => l.name.toLowerCase() === p.name.toLowerCase()) : undefined),
     }),
   );
 }

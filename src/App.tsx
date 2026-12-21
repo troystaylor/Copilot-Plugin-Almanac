@@ -268,7 +268,18 @@ export function App() {
           </main>
         )}
 
-        {catalog && selected && <PluginDetail plugin={selected} onBack={() => select(null)} />}
+        {catalog && selected && (
+          <PluginDetail
+            plugin={selected}
+            onBack={() => select(null)}
+            current={
+              selected.removed
+                ? catalog.plugins.find((p) => p.name.toLowerCase() === selected.name.toLowerCase())
+                : undefined
+            }
+            onOpen={select}
+          />
+        )}
         {catalog && selectedSlug && !selected && (
           <MessageBar intent="warning">
             <MessageBarBody>
@@ -309,7 +320,18 @@ export function App() {
   );
 }
 
-function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }) {
+/** The page for one plugin. For a removed plugin, `current` is the catalog entry that now has the same name, if any. */
+function PluginDetail({
+  plugin,
+  onBack,
+  current,
+  onOpen,
+}: {
+  plugin: Plugin;
+  onBack: () => void;
+  current?: Plugin;
+  onOpen: (p: Plugin) => void;
+}) {
   const [files, setFiles] = useState<ScaffoldFile[] | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [progress, setProgress] = useState<BuildProgress | null>(null);
@@ -381,6 +403,24 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
             <MessageBarTitle>No longer in the catalog</MessageBarTitle>
             This plugin was last seen on {removed.lastSeen} and was noticed missing on {removed.on}. The page is kept
             as a record that it existed, and shows what the catalog said when it was last seen.
+            {current && (
+              <>
+                {" "}
+                A current entry with the same name is{" "}
+                <Link
+                  href={`/plugins/${encodeURIComponent(slugOf(current))}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpen(current);
+                  }}
+                >
+                  in the catalog
+                </Link>
+                {current.publisherType === "fcc" &&
+                  ". It is an admin-published connector, so you can still add it from the connector gallery in the Microsoft 365 admin center (Copilot > Connectors)"}
+                .
+              </>
+            )}
           </MessageBarBody>
         </MessageBar>
       )}
