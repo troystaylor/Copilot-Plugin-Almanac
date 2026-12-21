@@ -222,7 +222,8 @@ async function writeTrending(previousTrending) {
   const live = new Set(assignSlugs(catalog.plugins, []).live.map((p) => p.slug));
   const top = pickTrending(await queryWorkspace(workspaceId, trendingQuery(7))).filter((t) => live.has(t.slug));
   const same = JSON.stringify(top) === JSON.stringify(previousTrending?.top ?? []);
-  if (same) {
+  // A first run writes the file even when empty, so the site's request for it succeeds.
+  if (same && previousTrending) {
     log(`Trending: unchanged (${top.length} plugins).`);
     return;
   }
