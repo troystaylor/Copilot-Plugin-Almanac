@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:03:07.695Z",
+  "generatedAt": "2026-12-21T11:02:07.278Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -1049,6 +1049,31 @@
       "source": "graph"
     },
     {
+      "id": "P_3a948a77-616d-41b8-ce7e-ceaf178e4750",
+      "name": "Airstream",
+      "publisher": "Airstream",
+      "publisherType": "partner",
+      "shortDescription": "Query and update your Airstream projects, plans and business data.",
+      "description": "Airstream is a project portfolio and resource management platform. The Airstream connector lets Microsoft 365 Copilot query and update your Airstream data on your behalf, without leaving Copilot. What you can do Ask about your portfolio: \"Which projects are late this month?\", \"Who owns project X?\" Find and summarize a document: steering committee minutes, project sheet, scoping note. Prepare or check your weekly timesheet. Update information (a status, a date, a progress value, a comment) when your permissions allow it. Your Airstream permissions apply Each person signs in with their own Airstream account. Copilot only sees and changes what that account can see and change, and no other…",
+      "tags": [
+        "Productivity",
+        "Project management"
+      ],
+      "connectors": [
+        {
+          "id": "airstream",
+          "displayName": "Airstream",
+          "description": "Query and update your Airstream projects, plans and business data.",
+          "mcpServerUrl": "https://app.air-stream.io/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-21T07:00:43.8305153Z",
+      "source": "graph"
+    },
+    {
       "id": "P_a5320fb7-d2e3-9870-e045-667a04bdaac2",
       "name": "Airtable",
       "publisher": "Microsoft Corporation",
@@ -1661,7 +1686,7 @@
       ],
       "skills": [],
       "version": "1.4.0",
-      "updated": "2026-12-06T17:55:32.019451Z",
+      "updated": "2026-12-21T04:45:43.5702562Z",
       "source": "graph",
       "privacyUrl": "https://asana.com/terms#privacy-policy",
       "termsUrl": "https://asana.com/terms#terms-of-service",
@@ -8921,7 +8946,7 @@
       "name": "Epix HR",
       "publisher": "PayBIX NV",
       "publisherType": "partner",
-      "shortDescription": "Ask Microsoft Copilot about your leave balances, absences and team calendar in Epix HR.",
+      "shortDescription": "Ask Microsoft Copilot about your leave balances, absences and team calendar.",
       "description": "Epix HR for Microsoft Copilot connects Microsoft 365 Copilot to Epix HR, the HR platform for European companies. Ask Copilot questions about your own HR data in plain language, right where you work. What you can ask • How many leave days do I have left? • When is my next vacation planned, and has it been approved? • Who in my team is off next week? • What does my work calendar look like this month? How it works The connector is read-only. Copilot only sees the data you can already see in Epix HR yourself: your profile, leave balances, absence requests, work calendar and the calendars of the teams you belong to. Nothing is changed in Epix HR. You sign in with your own Epix HR account the…",
       "tags": [
         "Legal HR",
@@ -8938,7 +8963,7 @@
       ],
       "skills": [],
       "version": "1.0.1",
-      "updated": "2026-12-18T02:00:25.8205347Z",
+      "updated": "2026-12-20T17:00:16.5626804Z",
       "source": "graph"
     },
     {
@@ -23962,7 +23987,7 @@
         }
       ],
       "version": "1.0.1",
-      "updated": "2026-12-01T05:29:48.1760014Z",
+      "updated": "2026-12-21T10:02:00.9800231Z",
       "source": "graph",
       "privacyUrl": "https://replit.com/privacy-policy",
       "termsUrl": "https://replit.com/terms-of-service",
@@ -25548,7 +25573,7 @@
         }
       ],
       "version": "70.26348.37",
-      "updated": "2026-12-20T02:12:30.8661765Z",
+      "updated": "2026-12-20T14:15:02.7439344Z",
       "source": "graph",
       "privacyUrl": "https://go.microsoft.com/fwlink/p/?linkid=521839",
       "termsUrl": "https://www.microsoft.com/licensing/terms",
