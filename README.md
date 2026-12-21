@@ -21,7 +21,7 @@ The catalog is refreshed nightly. The footer shows when the data was last genera
 
 Skill files, logos and descriptions belong to their publishers. They are shown with links back to the source and to the publisher's terms and privacy policy. If you publish a plugin and want something changed or removed, [open an issue](../../issues/new) or email [troy@troystaylor.com](mailto:troy@troystaylor.com) and I'll review it.
 
-The site sets no cookies and has no analytics.
+The site sets no cookies. It counts visits anonymously (page views, searches, downloads and outbound links, with no persistent ID and nothing sent when Do Not Track or Global Privacy Control is on) to show which plugins are popular. See the [privacy page](https://pluginalmanac.com/privacy/).
 
 ## How it works
 

@@ -59,3 +59,9 @@ export const PUBLISHER_LABELS: Record<PublisherType, string> = {
   fcc: "Admin-published connector",
   partner: "Partner",
 };
+
+/** The most viewed plugins of the past week, written nightly to /archive/trending.json. */
+export interface Trending {
+  generatedAt: string;
+  top: { slug: string }[];
+}

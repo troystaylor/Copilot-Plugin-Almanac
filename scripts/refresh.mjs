@@ -14,6 +14,9 @@
 //   DIGEST_FROM           sender address on the Communication Services email domain
 //   ACS_ENDPOINT          https endpoint of the Communication Services resource
 //   DIGEST_BASELINE_REF   git ref to compare against instead of the live branch (for testing the email)
+//   ANALYTICS_WORKSPACE_ID  Log Analytics workspace ID holding the site's usage events; turns on the Trending list and weekly report
+//   POPULARITY_TO         comma-separated addresses for the Monday usage report (default: DIGEST_TO)
+//   FORCE_POPULARITY_REPORT  set to 1 to send the usage report today whatever the weekday (for testing)
 //
 // Nothing is committed unless the sync succeeds and passes the sanity checks, so a failed or partial sync
 // leaves the live site as it was.
@@ -23,13 +26,18 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { updateArchive } from "./lib/archive.mjs";
+import { usDate } from "./lib/dates.mjs";
+import { assignSlugs } from "./lib/curated.mjs";
 import { diffCatalogs, hasChanges, renderDigest, sendDigest, subjectFor } from "./lib/digest.mjs";
+import { pickTrending, renderReport, runReport, queryWorkspace, trendingQuery } from "./lib/popularity.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "public", "data");
 const archiveFile = join(root, "public", "archive", "removed.json");
 const changeLogFile = join(root, "public", "archive", "changes.json");
+const trendingFile = join(root, "public", "archive", "trending.json");
 const CHANGE_LOG_DAYS = 120;
+const workspaceId = process.env.ANALYTICS_WORKSPACE_ID;
 const log = (msg) => console.log(`[${new Date().toISOString()}] ${msg}`);
 const token = process.env.GITHUB_PUBLISH_TOKEN;
 const repo = process.env.GITHUB_REPO ?? "troystaylor/Copilot-Plugin-Almanac";
@@ -94,6 +102,7 @@ function localFiles() {
   const files = new Map([["public/data/catalog.json", readFileSync(join(dataDir, "catalog.json"))]]);
   if (existsSync(archiveFile)) files.set("public/archive/removed.json", readFileSync(archiveFile));
   if (existsSync(changeLogFile)) files.set("public/archive/changes.json", readFileSync(changeLogFile));
+  if (existsSync(trendingFile)) files.set("public/archive/trending.json", readFileSync(trendingFile));
   for (const f of readdirSync(join(dataDir, "icons"))) {
     files.set(`public/data/icons/${f}`, readFileSync(join(dataDir, "icons", f)));
   }
@@ -204,6 +213,36 @@ function writeChangeLog(existing, changes, today) {
   log(`Change log: ${entry.added.length} new, ${entry.updated.length} updated, ${entry.removed.length} removed today; ${kept.length} days kept.`);
 }
 
+/**
+ * Writes the public Trending list (public/archive/trending.json) from the past week's usage. The file is only rewritten when
+ * the list changes, and a failed or empty query leaves the current list alone.
+ */
+async function writeTrending(previousTrending) {
+  const catalog = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
+  const live = new Set(assignSlugs(catalog.plugins, []).live.map((p) => p.slug));
+  const top = pickTrending(await queryWorkspace(workspaceId, trendingQuery(7))).filter((t) => live.has(t.slug));
+  const same = JSON.stringify(top) === JSON.stringify(previousTrending?.top ?? []);
+  if (same) {
+    log(`Trending: unchanged (${top.length} plugins).`);
+    return;
+  }
+  mkdirSync(dirname(trendingFile), { recursive: true });
+  writeFileSync(trendingFile, JSON.stringify({ generatedAt: new Date().toISOString(), top }, null, 2));
+  log(`Trending: ${top.map((t) => t.slug).join(", ") || "none"}.`);
+}
+
+/** Emails the usage report on Mondays (UTC), or whenever FORCE_POPULARITY_REPORT is 1. */
+async function sendUsageReport() {
+  const to = (process.env.POPULARITY_TO ?? process.env.DIGEST_TO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!to.length || !process.env.ACS_ENDPOINT) return;
+  if (new Date().getUTCDay() !== 1 && process.env.FORCE_POPULARITY_REPORT !== "1") return;
+  const date = new Date().toISOString().slice(0, 10);
+  const report = await runReport(workspaceId, 7);
+  const { html, text } = renderReport(report, usDate(date));
+  await sendDigest({ endpoint: process.env.ACS_ENDPOINT, sender: process.env.DIGEST_FROM, recipients: to, subject: `Copilot Plugin Almanac usage, week to ${usDate(date)}`, html, text });
+  log(`Usage report sent to ${to.length} recipients.`);
+}
+
 /** Emails what changed since the previous catalog. Sends nothing when nothing changed. */
 async function sendChangeDigest(previous, archived) {
   const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
@@ -234,11 +273,13 @@ async function main() {
   let previous = null;
   let previousArchive = [];
   let previousChangeLog = [];
+  let previousTrending = null;
   try {
     const ref = process.env.DIGEST_BASELINE_REF ?? branch;
     previous = await repoJson("public/data/catalog.json", ref);
     previousArchive = (await repoJson("public/archive/removed.json", branch)) ?? [];
     previousChangeLog = (await repoJson("public/archive/changes.json", branch)) ?? [];
+    previousTrending = await repoJson("public/archive/trending.json", branch);
   } catch (e) {
     log(`Archive and digest skipped: ${e.message}`);
   }
@@ -263,11 +304,26 @@ async function main() {
     writeChangeLog(previousChangeLog, changes, new Date().toISOString().slice(0, 10));
   }
 
+  if (workspaceId) {
+    try {
+      await writeTrending(previousTrending);
+    } catch (e) {
+      log(`Trending skipped: ${e.message}`);
+    }
+  }
+
   log("Publishing to GitHub...");
   await publish(summary);
   log("Deployed.");
 
   // The site is already updated, so a failed email must not fail the run.
+  if (workspaceId) {
+    try {
+      await sendUsageReport();
+    } catch (e) {
+      log(`Usage report failed: ${e.message}`);
+    }
+  }
   if (previous && digestTo.length) {
     try {
       await sendChangeDigest(previous, archived);

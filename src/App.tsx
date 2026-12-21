@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Badge,
   Body1,
@@ -22,13 +22,14 @@ import {
   tokens,
 } from "@fluentui/react-components";
 import { AppsAddIn24Filled, ArrowLeft20Regular } from "@fluentui/react-icons";
+import { track, trackReferrer } from "./analytics";
 import { usDate, usDateTime } from "./dates";
 import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
 import { SubscribeForm } from "./SubscribeForm";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
-import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType } from "./types";
+import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType, type Trending } from "./types";
 
 const PAGE_SIZE = 48;
 const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
@@ -71,9 +72,13 @@ export function App() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(slugFromPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [showRemoved, setShowRemoved] = useState(false);
+  const [trending, setTrending] = useState<Trending | null>(null);
+  // How the visitor reached the plugin they are looking at, for usage reporting: the list, a search, the trending section, or a direct link.
+  const via = useRef<string>("direct");
 
   /** Opens a plugin (or the home page for null) at its own address, so it can be linked to and indexed. */
-  const select = useCallback((p: Plugin | null) => {
+  const select = useCallback((p: Plugin | null, how = "list") => {
+    via.current = how;
     window.history.pushState({}, "", p ? `/plugins/${encodeURIComponent(slugOf(p))}/` : "/");
     setSelectedSlug(p ? slugOf(p) : null);
     window.scrollTo(0, 0);
@@ -81,6 +86,7 @@ export function App() {
 
   useEffect(() => {
     const onPop = () => {
+      via.current = "history";
       setSelectedSlug(slugFromPath());
       window.scrollTo(0, 0);
     };
@@ -107,6 +113,14 @@ export function App() {
   }, []);
 
   useEffect(load, [load]);
+
+  useEffect(() => {
+    fetch("/archive/trending.json")
+      .then((r) => (r.ok ? (r.json() as Promise<Trending>) : null))
+      .then(setTrending)
+      .catch(() => undefined);
+  }, []);
+
   const removedPlugins = catalog?.removed ?? [];
 
   const tags = useMemo(
@@ -129,9 +143,63 @@ export function App() {
 
   const selected = [...(catalog?.plugins ?? []), ...removedPlugins].find((p) => slugOf(p) === selectedSlug) ?? null;
 
+  // Usage counts. A plugin view is recorded once each time a different plugin page opens.
+  const lastView = useRef<string | null>(null);
+  useEffect(() => {
+    if (!catalog) return;
+    if (!selectedSlug) {
+      if (lastView.current === "home") return;
+      lastView.current = "home";
+      track("home_view", { referrer: trackReferrer() });
+      return;
+    }
+    if (!selected || lastView.current === selected.id) return;
+    lastView.current = selected.id;
+    track("plugin_view", {
+      slug: slugOf(selected),
+      name: selected.name,
+      publisherType: selected.publisherType,
+      removed: Boolean(selected.removed),
+      via: via.current,
+      referrer: via.current === "direct" ? trackReferrer() : undefined,
+    });
+    via.current = "list";
+  }, [catalog, selected, selectedSlug]);
+
+  useEffect(() => {
+    const term = query.trim().toLowerCase();
+    if (term.length < 2) return;
+    const timer = window.setTimeout(() => track("search", { term: term.slice(0, 80), results: results.length }), 1500);
+    return () => window.clearTimeout(timer);
+  }, [query, results.length]);
+
+  useEffect(() => {
+    if (type !== "all") track("filter", { kind: "publisherType", value: type });
+  }, [type]);
+  useEffect(() => {
+    if (tag) track("filter", { kind: "category", value: tag });
+  }, [tag]);
+
+  // Clicks that leave the site (setup docs, skill sources, privacy and terms links), with the plugin they came from.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a || !a.href || !/^https?:/.test(a.href) || a.host === window.location.host) return;
+      const u = new URL(a.href);
+      track("outbound_click", { host: u.hostname, path: u.pathname.slice(0, 120), slug: slugFromPath() ?? undefined });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   useEffect(() => {
     document.title = selected ? `${selected.name}${selected.removed ? " (removed)" : ""} | Copilot Plugin Almanac` : "Copilot Plugin Almanac";
   }, [selected]);
+
+  const trendingPlugins = useMemo(() => {
+    const bySlug = new Map((catalog?.plugins ?? []).map((p) => [slugOf(p), p]));
+    return (trending?.top ?? []).flatMap((t) => bySlug.get(t.slug) ?? []);
+  }, [catalog, trending]);
 
   const totals = useMemo(() => {
     const plugins = catalog?.plugins ?? [];
@@ -187,6 +255,28 @@ export function App() {
             </section>
 
             <SubscribeForm />
+
+            {trending && trendingPlugins.length > 0 && !query && !tag && type === "all" && !showRemoved && (
+              <section>
+                <Title1 as="h2" className="finder-title">
+                  Trending this week
+                </Title1>
+                <ul className="cards">
+                  {trendingPlugins.map((p) => (
+                    <li key={p.id}>
+                      <Card appearance="outline" className="plugin-card" onClick={() => select(p, "trending")}>
+                        <CardHeader
+                          image={<PluginIcon plugin={p} size={28} />}
+                          header={<Text weight="semibold">{p.name}</Text>}
+                          description={<Caption1>{counts(p)}</Caption1>}
+                        />
+                        <Body1 className="desc">{p.shortDescription}</Body1>
+                      </Card>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section>
               <Title1 as="h2" className="finder-title">
@@ -247,7 +337,7 @@ export function App() {
               <ul className="cards">
                 {results.slice(0, visible).map((p) => (
                   <li key={p.id}>
-                    <Card appearance="outline" className="plugin-card" onClick={() => select(p)}>
+                    <Card appearance="outline" className="plugin-card" onClick={() => select(p, query.trim() ? "search" : "list")}>
                       <CardHeader
                         image={<PluginIcon plugin={p} size={28} />}
                         header={<Text weight="semibold">{p.name}</Text>}
@@ -314,7 +404,7 @@ export function App() {
                 <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
                   Source on GitHub
                 </Link>
-                . This site uses no cookies or analytics. <Link href="/privacy/">Privacy</Link>
+                . This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
               </Caption1>
             </p>
           </footer>
@@ -359,6 +449,7 @@ function PluginDetail({
 
   const download = () => {
     if (!files) return;
+    track("scaffold_download", { slug: slugOf(plugin), name: plugin.name, publisherType: plugin.publisherType });
     const url = URL.createObjectURL(zipScaffold(files, folder));
     const a = document.createElement("a");
     a.href = url;

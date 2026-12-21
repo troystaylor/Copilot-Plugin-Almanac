@@ -164,7 +164,11 @@ simplePage({
   body: `<h1>Privacy</h1>
 <p>Copilot Plugin Almanac is an unofficial community reference, run by Troy Taylor. It is not affiliated with or endorsed by Microsoft.</p>
 <h2>Browsing the site</h2>
-<p>The site sets no cookies and uses no analytics or tracking. Nothing about your visit is recorded by the site itself. The site is hosted on GitHub Pages, which keeps its own server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<p>The site sets no cookies and doesn't follow you around. It does count visits, anonymously, to learn which plugins are popular. When you open a page, search, use a filter, download a project or click a link that leaves the site, your browser sends a small event to Azure Application Insights. An event holds what happened (for example the plugin you viewed, or the words you searched for), the site you came from (such as www.google.com, never the full address), your browser and operating system type, and a random ID that groups one visit's events and is forgotten when you close the tab. Your IP address is used to work out an approximate country and is then discarded, not stored. Events are kept for 90 days.</p>
+<p>Don't type personal details into the search box. Search words are recorded, and I read them in aggregate to see what is missing from the catalog.</p>
+<p>Nothing is recorded if your browser sends Do Not Track or Global Privacy Control. Visiting <a href="/?notrack=1">pluginalmanac.com/?notrack=1</a> turns counting off in this browser (<a href="/?notrack=0">?notrack=0</a> turns it back on).</p>
+<p>The site is hosted on GitHub Pages, which keeps its own server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<p>The most-viewed plugins are shown in a Trending list on the home page. It shows only rankings, never visitor counts or anything about individuals.</p>
 <h2>The weekly digest</h2>
 <p>If you subscribe, I store your email address, when you signed up, when you confirmed, and whether you are currently subscribed. To limit abuse of the form, a count of recent requests is kept against a short one-way hash of your IP address for about an hour. The address itself is not stored.</p>
 <p>I use your email address only to send the confirmation message, the weekly digest and unsubscribe messages. I don't sell it, share it or use it for anything else.</p>

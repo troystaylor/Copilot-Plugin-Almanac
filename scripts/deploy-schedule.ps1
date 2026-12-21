@@ -11,6 +11,7 @@
     - the registry: AcrPull
     - Communication Services (only with -DigestTo): the "Communication and Email Service Owner" role, so the job can
       send the daily email of new and updated plugins
+    - Log Analytics (when the -AppInsights resource exists): the "Log Analytics Reader" role, so the job can read usage
 
   Safe to re-run. It rebuilds the image and updates the job in place.
 
@@ -29,6 +30,9 @@ param(
   [string[]]$DigestTo = @(),
   [string]$Communication = "acs-plugin-almanac",
   [string]$EmailService = "email-plugin-almanac",
+  # The Application Insights resource that receives the site's usage events (see infra/deploy-analytics.ps1). When it exists,
+  # the job writes the Trending list nightly and emails a usage report on Mondays.
+  [string]$AppInsights = "appi-almanac",
   [string]$ResourceGroup = "rg-plugin-almanac",
   [string]$Location = "eastus2",
   [string]$Environment = "cae-plugin-almanac",
@@ -72,6 +76,14 @@ if ($DigestTo.Count -gt 0) {
   $mailDomain = Invoke-AzCli communication email domain show --email-service-name $EmailService -g $ResourceGroup --domain-name AzureManagedDomain --query mailFromSenderDomain -o tsv
   $envVars += @("DIGEST_TO=$($DigestTo -join ',')", "DIGEST_FROM=DoNotReply@$mailDomain", "ACS_ENDPOINT=https://$acsHost")
 }
+$workspaceScope = $null
+$workspaceId = $null
+$workspaceResource = & az monitor app-insights component show --app $AppInsights -g $ResourceGroup --query workspaceResourceId -o tsv 2>$null
+if ($LASTEXITCODE -eq 0 -and $workspaceResource) {
+  $workspaceScope = $workspaceResource
+  $workspaceId = Invoke-AzCli monitor log-analytics workspace show --ids $workspaceResource --query customerId -o tsv
+  $envVars += "ANALYTICS_WORKSPACE_ID=$workspaceId"
+}
 if (-not $jobExists) {
   Write-Host "Creating the job..."
   # A placeholder image lets the job exist before its identity has been granted pull access to the registry.
@@ -93,6 +105,7 @@ function Grant($role, $scope) {
 }
 Grant "AcrPull" $acrId
 if ($acsId) { Grant "Communication and Email Service Owner" $acsId }
+if ($workspaceScope) { Grant "Log Analytics Reader" $workspaceScope }
 
 # Microsoft Graph application role for the identity.
 $graphSp = Invoke-AzCli ad sp show --id $graphAppId --query id -o tsv
