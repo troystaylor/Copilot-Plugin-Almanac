@@ -26,70 +26,17 @@ import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
-import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType, type Skill } from "./types";
+import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType } from "./types";
 
 const PAGE_SIZE = 48;
 const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
 
-function idFromHash(): string | null {
-  const m = /^#\/plugin\/(.+)$/.exec(window.location.hash);
+const slugOf = (p: Plugin) => p.slug ?? p.id;
+
+/** The plugin's slug in the address (/plugins/<slug>/), or null on the home page. */
+function slugFromPath(): string | null {
+  const m = /^\/plugins\/([^/]+)\/?$/.exec(window.location.pathname);
   return m ? decodeURIComponent(m[1]) : null;
-}
-
-/**
- * Adds the entries curated from Microsoft Learn. A plugin that the Graph catalog already has, matched by name,
- * keeps its Graph data and only gains the documentation link.
- */
-function withCurated(catalog: Catalog, curated: Plugin[]): Catalog {
-  const byName = new Map(catalog.plugins.map((p) => [p.name.toLowerCase(), p]));
-  const added: Plugin[] = [];
-  const plugins = [...catalog.plugins];
-  for (const c of curated) {
-    const existing = byName.get(c.name.toLowerCase());
-    if (existing) {
-      plugins[plugins.indexOf(existing)] = {
-        ...existing,
-        docsUrl: c.docsUrl ?? existing.docsUrl,
-        // Learn only summarizes skills, so the curated entry's fuller descriptions replace those summaries.
-        skills: existing.source === "learn" ? withFullerSkills(existing.skills, c.skills) : existing.skills,
-      };
-    } else {
-      added.push(c);
-    }
-  }
-  return {
-    ...catalog,
-    plugins: [...plugins, ...added]
-      .map(withCuratedLogo)
-      .sort((a, b) => a.name.localeCompare(b.name)),
-  };
-}
-
-/**
- * Keeps the catalog's skills and their order, using the curated description, instruction files and author for
- * any skill both have.
- */
-function withFullerSkills(skills: Skill[], curated: Skill[]): Skill[] {
-  if (curated.length === 0) return skills;
-  const byName = new Map(curated.map((s) => [s.name, s]));
-  const known = new Set(skills.map((s) => s.name));
-  return [
-    ...skills.map((s) => {
-      const c = byName.get(s.name);
-      return c ? { ...s, description: c.description, sourceUrl: c.sourceUrl, files: c.files, author: c.author } : s;
-    }),
-    ...curated.filter((s) => !known.has(s.name)),
-  ];
-}
-
-/**
- * Entries read from Microsoft Learn have no logo in the Graph or public catalogs. A logo saved as
- * public/curated/icons/<name>.png is used when it exists, and the site icon shows when it doesn't.
- */
-function withCuratedLogo(p: Plugin): Plugin {
-  if (p.source !== "learn" || p.iconUrl) return p;
-  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return { ...p, iconUrl: `/curated/icons/${slug}.png` };
 }
 
 function matches(plugin: Plugin, q: string): boolean {
@@ -119,35 +66,40 @@ export function App() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState<PublisherType | "all">("all");
   const [tag, setTag] = useState<string | null>(null);
-  const [selectedId, setSelectedIdState] = useState<string | null>(idFromHash);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(slugFromPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
 
-  const setSelectedId = useCallback((id: string | null) => {
-    window.location.hash = id ? `#/plugin/${encodeURIComponent(id)}` : "";
+  /** Opens a plugin (or the home page for null) at its own address, so it can be linked to and indexed. */
+  const select = useCallback((p: Plugin | null) => {
+    window.history.pushState({}, "", p ? `/plugins/${encodeURIComponent(slugOf(p))}/` : "/");
+    setSelectedSlug(p ? slugOf(p) : null);
+    window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
-    const onHash = () => {
-      setSelectedIdState(idFromHash());
+    const onPop = () => {
+      setSelectedSlug(slugFromPath());
       window.scrollTo(0, 0);
     };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   const load = useCallback(() => {
     setError(null);
-    Promise.all([
-      fetch("/data/catalog.json").then(async (r) => {
+    fetch("/data/catalog.json")
+      .then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return (await r.json()) as Catalog;
-      }),
-      // The curated entries are optional: the catalog still loads without them.
-      fetch("/curated/admin-published-connectors.json")
-        .then((r) => (r.ok ? (r.json() as Promise<{ plugins: Plugin[] }>) : { plugins: [] }))
-        .catch(() => ({ plugins: [] as Plugin[] })),
-    ])
-      .then(([graph, curated]) => setCatalog(withCurated(graph, curated.plugins)))
+        const loaded = (await r.json()) as Catalog;
+        setCatalog(loaded);
+        // Links from before plugins had their own addresses looked like /#/plugin/<id>.
+        const legacy = /^#\/plugin\/(.+)$/.exec(window.location.hash);
+        const old = legacy && loaded.plugins.find((p) => p.id === decodeURIComponent(legacy[1]));
+        if (old) {
+          window.history.replaceState({}, "", `/plugins/${encodeURIComponent(slugOf(old))}/`);
+          setSelectedSlug(slugOf(old));
+        }
+      })
       .catch((e: Error) => setError(e.message));
   }, []);
 
@@ -170,7 +122,11 @@ export function App() {
 
   useEffect(() => setVisible(PAGE_SIZE), [query, type, tag]);
 
-  const selected = catalog?.plugins.find((p) => p.id === selectedId) ?? null;
+  const selected = catalog?.plugins.find((p) => slugOf(p) === selectedSlug) ?? null;
+
+  useEffect(() => {
+    document.title = selected ? `${selected.name} | Copilot Plugin Almanac` : "Copilot Plugin Almanac";
+  }, [selected]);
 
   const totals = useMemo(() => {
     const plugins = catalog?.plugins ?? [];
@@ -189,7 +145,7 @@ export function App() {
             <Button
               appearance="transparent"
               icon={<AppsAddIn24Filled color={tokens.colorBrandForeground1} />}
-              onClick={() => setSelectedId(null)}
+              onClick={() => select(null)}
             >
               <Text weight="semibold" size={500}>
                 Copilot Plugin Almanac
@@ -270,7 +226,7 @@ export function App() {
               <ul className="cards">
                 {results.slice(0, visible).map((p) => (
                   <li key={p.id}>
-                    <Card appearance="outline" className="plugin-card" onClick={() => setSelectedId(p.id)}>
+                    <Card appearance="outline" className="plugin-card" onClick={() => select(p)}>
                       <CardHeader
                         image={<PluginIcon plugin={p} size={28} />}
                         header={<Text weight="semibold">{p.name}</Text>}
@@ -295,7 +251,17 @@ export function App() {
           </main>
         )}
 
-        {catalog && selected && <PluginDetail plugin={selected} onBack={() => setSelectedId(null)} />}
+        {catalog && selected && <PluginDetail plugin={selected} onBack={() => select(null)} />}
+        {catalog && selectedSlug && !selected && (
+          <MessageBar intent="warning">
+            <MessageBarBody>
+              That plugin isn't in the catalog. It may have been removed or renamed.{" "}
+              <Link href="/" onClick={(e) => { e.preventDefault(); select(null); }}>
+                Back to all plugins
+              </Link>
+            </MessageBarBody>
+          </MessageBar>
+        )}
 
         {catalog && (
           <footer>

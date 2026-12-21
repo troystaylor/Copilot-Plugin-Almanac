@@ -31,6 +31,8 @@ export interface Plugin {
   description: string;
   tags: string[];
   iconUrl?: string;
+  /** URL slug, set by the build (scripts/prerender.mjs). The plugin's page is /plugins/<slug>/. */
+  slug?: string;
   privacyUrl?: string;
   termsUrl?: string;
   version?: string;
