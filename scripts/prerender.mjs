@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignSlugs, mergeCurated } from "./lib/curated.mjs";
+import { usDate } from "./lib/dates.mjs";
 
 const SITE = "https://pluginalmanac.com";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,7 +58,7 @@ function pluginContent(p, current) {
       }.`
     : "";
   const removedNote = p.removed
-    ? `<p><strong>No longer in the catalog.</strong> Last seen ${esc(p.removed.lastSeen)}, noticed missing on ${esc(p.removed.on)}. This page is kept as a record that the plugin existed.${successor}</p>`
+    ? `<p><strong>No longer in the catalog.</strong> Last seen ${esc(usDate(p.removed.lastSeen))}, noticed missing on ${esc(usDate(p.removed.on))}. This page is kept as a record that the plugin existed.${successor}</p>`
     : "";
   const connectors = p.connectors.length
     ? `<h2>MCP servers</h2><ul>${p.connectors
@@ -96,7 +97,7 @@ for (const p of [...plugins, ...removed]) {
     page({
       title: `${p.name}${p.removed ? " (removed)" : ""} | Copilot Plugin Almanac`,
       description: p.removed
-        ? `${p.name} is no longer in the Copilot plugin catalog. Last seen ${p.removed.lastSeen}.`
+        ? `${p.name} is no longer in the Copilot plugin catalog. Last seen ${usDate(p.removed.lastSeen)}.`
         : clip(p.shortDescription || p.description, 155),
       path: `/plugins/${p.slug}/`,
       content: pluginContent(p, p.removed ? plugins.find((l) => l.name.toLowerCase() === p.name.toLowerCase()) : undefined),

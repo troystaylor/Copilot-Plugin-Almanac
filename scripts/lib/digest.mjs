@@ -1,5 +1,6 @@
 // The daily digest: what changed in the catalog since the last sync, and the email that says so.
 import { assignSlugs } from "./curated.mjs";
+import { usDate, usDateTime } from "./dates.mjs";
 import { getManagedIdentityToken } from "./azure-auth.mjs";
 
 const SITE = "https://pluginalmanac.com";
@@ -62,7 +63,7 @@ export function subjectFor(d, date) {
   if (d.added.length) parts.push(`${d.added.length} new`);
   if (d.updated.length) parts.push(`${d.updated.length} updated`);
   if (d.removed.length) parts.push(`${d.removed.length} removed`);
-  return `Copilot Plugin Almanac: ${parts.join(", ")} (${date})`;
+  return `Copilot Plugin Almanac: ${parts.join(", ")} (${usDate(date)})`;
 }
 
 function section(title, items, render) {
@@ -91,7 +92,7 @@ export function renderDigest(d, date, generatedAt) {
     html: `<a href="${SITE}/plugins/${p.slug}/">${esc(p.name)}</a> by ${esc(p.publisher)}`,
     text: `${p.name} (${p.publisher}): ${SITE}/plugins/${p.slug}/`,
   }));
-  const footer = `Catalog generated ${generatedAt}. This is an unofficial community reference. ${SITE}`;
+  const footer = `Catalog generated ${usDateTime(generatedAt)}. This is an unofficial community reference. ${SITE}`;
   return {
     html: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#201f1e;max-width:640px"><h1 style="font-size:20px;margin:0 0 4px">Copilot Plugin Almanac</h1><p style="margin:0;color:#605e5c">What changed in the catalog since the last sync.</p>${newItems.html}${updatedItems.html}${removedItems.html}<p style="margin-top:28px;color:#605e5c;font-size:12px">${esc(footer)}</p></div>`,
     text: `Copilot Plugin Almanac\nWhat changed in the catalog since the last sync.\n\n${newItems.text}${updatedItems.text}${removedItems.text}${footer}\n`,

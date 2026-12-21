@@ -22,6 +22,7 @@ import {
   tokens,
 } from "@fluentui/react-components";
 import { AppsAddIn24Filled, ArrowLeft20Regular } from "@fluentui/react-icons";
+import { usDate, usDateTime } from "./dates";
 import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
@@ -247,7 +248,7 @@ export function App() {
                       <CardHeader
                         image={<PluginIcon plugin={p} size={28} />}
                         header={<Text weight="semibold">{p.name}</Text>}
-                        description={<Caption1>{p.removed ? `Removed ${p.removed.on}` : counts(p)}</Caption1>}
+                        description={<Caption1>{p.removed ? `Removed ${usDate(p.removed.on)}` : counts(p)}</Caption1>}
                       />
                       <Body1 className="desc">{p.shortDescription}</Body1>
                       <Caption1 className="cat">
@@ -295,7 +296,7 @@ export function App() {
           <footer>
             <p>
               <Caption1>
-                Data last generated {new Date(catalog.generatedAt).toLocaleString()}, synced nightly from the Microsoft
+                Data last generated {usDateTime(catalog.generatedAt)}, synced nightly from the Microsoft
                 Copilot plugin catalog. An unofficial community reference, not affiliated with or endorsed by Microsoft.
               </Caption1>
             </p>
@@ -376,7 +377,7 @@ function PluginDetail({
           <Body1 as="p" className="meta">
             {plugin.publisher} · {PUBLISHER_LABELS[plugin.publisherType]} · {counts(plugin)}
             {plugin.version && ` · v${plugin.version}`}
-            {plugin.updated && ` · Updated ${new Date(plugin.updated).toLocaleDateString()}`}
+            {plugin.updated && ` · Updated ${usDate(plugin.updated)}`}
           </Body1>
         </div>
       </div>
@@ -401,7 +402,7 @@ function PluginDetail({
         <MessageBar intent="warning" className="provenance">
           <MessageBarBody>
             <MessageBarTitle>No longer in the catalog</MessageBarTitle>
-            This plugin was last seen on {removed.lastSeen} and was noticed missing on {removed.on}. The page is kept
+            This plugin was last seen on {usDate(removed.lastSeen)} and was noticed missing on {usDate(removed.on)}. The page is kept
             as a record that it existed, and shows what the catalog said when it was last seen.
             {current && (
               <>
