@@ -99,7 +99,7 @@ footer p { margin: 0 0 8px; }
 }
 
 .subscribe { margin: 24px 0 8px; padding: 16px 20px; border: 1px solid var(--colorNeutralStroke2); border-radius: var(--borderRadiusLarge); max-width: 560px; }
-.subscribe h2 { margin: 0 0 4px; }
+.subscribe h2 { display: block; margin: 0 0 4px; }
 .subscribe p { margin: 4px 0; }
 .subscribe-form { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
 .subscribe-form > span { flex: 1 1 220px; }
