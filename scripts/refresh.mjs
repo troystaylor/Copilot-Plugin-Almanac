@@ -27,6 +27,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { updateArchive } from "./lib/archive.mjs";
 import { usDate } from "./lib/dates.mjs";
+import { updateVersions } from "./lib/versions.mjs";
 import { assignSlugs } from "./lib/curated.mjs";
 import { diffCatalogs, hasChanges, renderDigest, sendDigest, subjectFor } from "./lib/digest.mjs";
 import { pickTrending, renderReport, runReport, queryWorkspace, trendingQuery } from "./lib/popularity.mjs";
@@ -36,6 +37,7 @@ const dataDir = join(root, "public", "data");
 const archiveFile = join(root, "public", "archive", "removed.json");
 const changeLogFile = join(root, "public", "archive", "changes.json");
 const trendingFile = join(root, "public", "archive", "trending.json");
+const versionsFile = join(root, "public", "archive", "versions.json");
 const CHANGE_LOG_DAYS = 120;
 const workspaceId = process.env.ANALYTICS_WORKSPACE_ID;
 const log = (msg) => console.log(`[${new Date().toISOString()}] ${msg}`);
@@ -103,6 +105,7 @@ function localFiles() {
   if (existsSync(archiveFile)) files.set("public/archive/removed.json", readFileSync(archiveFile));
   if (existsSync(changeLogFile)) files.set("public/archive/changes.json", readFileSync(changeLogFile));
   if (existsSync(trendingFile)) files.set("public/archive/trending.json", readFileSync(trendingFile));
+  if (existsSync(versionsFile)) files.set("public/archive/versions.json", readFileSync(versionsFile));
   for (const f of readdirSync(join(dataDir, "icons"))) {
     files.set(`public/data/icons/${f}`, readFileSync(join(dataDir, "icons", f)));
   }
@@ -275,12 +278,14 @@ async function main() {
   let previousArchive = [];
   let previousChangeLog = [];
   let previousTrending = null;
+  let previousVersions = null;
   try {
     const ref = process.env.DIGEST_BASELINE_REF ?? branch;
     previous = await repoJson("public/data/catalog.json", ref);
     previousArchive = (await repoJson("public/archive/removed.json", branch)) ?? [];
     previousChangeLog = (await repoJson("public/archive/changes.json", branch)) ?? [];
     previousTrending = await repoJson("public/archive/trending.json", branch);
+    previousVersions = await repoJson("public/archive/versions.json", branch);
   } catch (e) {
     log(`Archive and digest skipped: ${e.message}`);
   }
@@ -303,6 +308,17 @@ async function main() {
     const changes = diffCatalogs(previous, next);
     if (!archived) changes.removed = [];
     writeChangeLog(previousChangeLog, changes, new Date().toISOString().slice(0, 10));
+  }
+
+  // Version history is only extended from the copy in the repo. If that could not be read, it is left alone rather than restarted.
+  if (previousVersions && !process.env.DIGEST_BASELINE_REF) {
+    const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
+    const { history, added } = updateVersions(previousVersions, next.plugins, new Date().toISOString().slice(0, 10));
+    if (added > 0) {
+      mkdirSync(dirname(versionsFile), { recursive: true });
+      writeFileSync(versionsFile, JSON.stringify(history));
+    }
+    log(`Versions: ${added} new version entries.`);
   }
 
   if (workspaceId) {

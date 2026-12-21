@@ -39,6 +39,8 @@ export interface Plugin {
   termsUrl?: string;
   version?: string;
   updated?: string;
+  /** Earlier versions, newest first. Present only when the plugin has more than one recorded version. */
+  versionHistory?: { version: string; date: string }[];
   /** The publisher's setup documentation on Microsoft Learn, for admin-published connectors. */
   docsUrl?: string;
   connectors: Connector[];

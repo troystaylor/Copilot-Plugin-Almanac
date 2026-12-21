@@ -13,6 +13,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignSlugs, mergeCurated } from "./lib/curated.mjs";
 import { usDate } from "./lib/dates.mjs";
+import { historyFor } from "./lib/versions.mjs";
 
 const SITE = "https://pluginalmanac.com";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,7 +38,7 @@ const write = (path, text) => {
 const shell = readFileSync(join(dist, "index.html"), "utf8");
 
 /** The app shell with its title, description, canonical URL and social tags set for one page, and the static content inside the root. */
-function page({ title, description, path, content }) {
+function page({ title, description, path, content, jsonLd }) {
   const url = `${SITE}${path}`;
   return shell
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
@@ -46,7 +47,25 @@ function page({ title, description, path, content }) {
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-    .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+    .replace('<div id="root"></div>', `<div id="root">${content}</div>`)
+    .replace("</head>", () => (jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script></head>` : "</head>"));
+}
+
+/** schema.org description of a plugin, for search engines. A removed plugin carries no version, since none is current. */
+function pluginJsonLd(p) {
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: p.name,
+    description: clip(p.description || p.shortDescription, 300),
+    url: `${SITE}/plugins/${p.slug}/`,
+    applicationCategory: p.tags?.[0] ?? "Copilot plugin",
+    operatingSystem: "Microsoft Copilot",
+    publisher: { "@type": "Organization", name: p.publisher },
+  };
+  if (p.version && !p.removed) ld.softwareVersion = p.version;
+  if (p.updated) ld.dateModified = String(p.updated).slice(0, 10);
+  return ld;
 }
 
 function pluginContent(p, current) {
@@ -75,9 +94,12 @@ function pluginContent(p, current) {
         .map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(clip(s.description, 300))}</li>`)
         .join("")}</ul>`
     : "";
-  return `<main><p><a href="/">Copilot Plugin Almanac</a></p><h1>${esc(p.name)}</h1>${removedNote}<p>${esc(p.publisher)}</p><p>${esc(
+  const history = p.versionHistory
+    ? `<h2>Version history</h2><ul>${p.versionHistory.map((v) => `<li>${esc(v.version)}, ${esc(usDate(v.date))}</li>`).join("")}</ul>`
+    : "";
+  return `<main><p><a href="/">Copilot Plugin Almanac</a></p><h1>${esc(p.name)}</h1>${removedNote}<p>${esc(p.publisher)}${p.version && !p.removed ? ` · version ${esc(p.version)}` : ""}</p><p>${esc(
     clip(p.description || p.shortDescription, 1500),
-  )}</p>${p.docsUrl ? `<p><a href="${esc(p.docsUrl)}">Setup documentation on Microsoft Learn</a></p>` : ""}${connectors}${skills}</main>`;
+  )}</p>${p.docsUrl ? `<p><a href="${esc(p.docsUrl)}">Setup documentation on Microsoft Learn</a></p>` : ""}${history}${connectors}${skills}</main>`;
 }
 
 const catalogPath = join(dist, "data", "catalog.json");
@@ -90,7 +112,16 @@ const archivePath = join(dist, "archive", "removed.json");
 // A product that is still live under the same name is not history, whichever source it now comes from.
 const liveNames = new Set(merged.plugins.map((p) => p.name.trim().toLowerCase()));
 const archived = (existsSync(archivePath) ? read(archivePath) : []).filter((p) => !liveNames.has(p.name.trim().toLowerCase()));
-const { live: plugins, removed } = assignSlugs(merged.plugins, archived);
+const assigned = assignSlugs(merged.plugins, archived);
+// Version history (see scripts/lib/versions.mjs), shown on a plugin's page when it has more than one version.
+const versionsPath = join(dist, "archive", "versions.json");
+const versions = existsSync(versionsPath) ? read(versionsPath) : {};
+const withHistory = (p) => {
+  const versionHistory = historyFor(versions, p.id);
+  return versionHistory ? { ...p, versionHistory } : p;
+};
+const plugins = assigned.live.map(withHistory);
+const removed = assigned.removed.map(withHistory);
 write(catalogPath, JSON.stringify({ ...merged, plugins, removed }));
 
 for (const p of [...plugins, ...removed]) {
@@ -102,6 +133,7 @@ for (const p of [...plugins, ...removed]) {
         ? `${p.name} is no longer in the Copilot plugin catalog. Last seen ${usDate(p.removed.lastSeen)}.`
         : clip(p.shortDescription || p.description, 155),
       path: `/plugins/${p.slug}/`,
+      jsonLd: pluginJsonLd(p),
       content: pluginContent(p, p.removed ? plugins.find((l) => l.name.toLowerCase() === p.name.toLowerCase()) : undefined),
     }),
   );

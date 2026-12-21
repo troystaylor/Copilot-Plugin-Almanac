@@ -32,6 +32,16 @@ import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } 
 import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType, type Trending } from "./types";
 
 const PAGE_SIZE = 48;
+
+type SortKey = "name" | "updated" | "skills";
+const SORT_LABELS: Record<SortKey, string> = { name: "Name (A–Z)", updated: "Recently updated", skills: "Most skills" };
+
+function compareBy(sort: SortKey): (a: Plugin, b: Plugin) => number {
+  const byName = (a: Plugin, b: Plugin) => a.name.localeCompare(b.name);
+  if (sort === "updated") return (a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") || byName(a, b);
+  if (sort === "skills") return (a, b) => b.skills.length - a.skills.length || byName(a, b);
+  return byName;
+}
 const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
 
 const slugOf = (p: Plugin) => p.slug ?? p.id;
@@ -72,6 +82,7 @@ export function App() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(slugFromPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [showRemoved, setShowRemoved] = useState(false);
+  const [sort, setSort] = useState<SortKey>("name");
   const [trending, setTrending] = useState<Trending | null>(null);
   // How the visitor reached the plugin they are looking at, for usage reporting: the list, a search, the trending section, or a direct link.
   const via = useRef<string>("direct");
@@ -130,16 +141,18 @@ export function App() {
 
   const results = useMemo(
     () =>
-      (showRemoved ? removedPlugins : catalog?.plugins ?? []).filter(
-        (p) =>
-          (type === "all" || p.publisherType === type) &&
-          (!tag || p.tags.includes(tag)) &&
-          matches(p, query),
-      ),
-    [catalog, removedPlugins, showRemoved, query, type, tag],
+      (showRemoved ? removedPlugins : catalog?.plugins ?? [])
+        .filter(
+          (p) =>
+            (type === "all" || p.publisherType === type) &&
+            (!tag || p.tags.includes(tag)) &&
+            matches(p, query),
+        )
+        .sort(compareBy(sort)),
+    [catalog, removedPlugins, showRemoved, query, type, tag, sort],
   );
 
-  useEffect(() => setVisible(PAGE_SIZE), [query, type, tag, showRemoved]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, type, tag, showRemoved, sort]);
 
   const selected = [...(catalog?.plugins ?? []), ...removedPlugins].find((p) => slugOf(p) === selectedSlug) ?? null;
 
@@ -176,6 +189,9 @@ export function App() {
   useEffect(() => {
     if (type !== "all") track("filter", { kind: "publisherType", value: type });
   }, [type]);
+  useEffect(() => {
+    if (sort !== "name") track("filter", { kind: "sort", value: sort });
+  }, [sort]);
   useEffect(() => {
     if (tag) track("filter", { kind: "category", value: tag });
   }, [tag]);
@@ -313,6 +329,13 @@ export function App() {
                     </option>
                   ))}
                 </Select>
+                <Select aria-label="Sort by" value={sort} onChange={(_, data) => setSort(data.value as SortKey)}>
+                  {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                    <option key={k} value={k}>
+                      Sort: {SORT_LABELS[k]}
+                    </option>
+                  ))}
+                </Select>
                 {removedPlugins.length > 0 && (
                   <ToggleButton
                     shape="circular"
@@ -340,7 +363,15 @@ export function App() {
                       <CardHeader
                         image={<PluginIcon plugin={p} size={28} />}
                         header={<Text weight="semibold">{p.name}</Text>}
-                        description={<Caption1>{p.removed ? `Removed ${usDate(p.removed.on)}` : counts(p)}</Caption1>}
+                        description={
+                          <Caption1>
+                            {p.removed
+                              ? `Removed ${usDate(p.removed.on)}`
+                              : sort === "updated" && p.updated
+                                ? `Updated ${usDate(p.updated)}${p.version ? ` · v${p.version}` : ""}`
+                                : counts(p)}
+                          </Caption1>
+                        }
                       />
                       <Body1 className="desc">{p.shortDescription}</Body1>
                       <Caption1 className="cat">
@@ -490,6 +521,24 @@ function PluginDetail({
             Setup documentation on Microsoft Learn
           </Link>
         </Body1>
+      )}
+      {plugin.versionHistory && (
+        <section aria-labelledby="version-history">
+          <Title3 as="h2" id="version-history">
+            Version history
+          </Title3>
+          <ul className="textlist">
+            {plugin.versionHistory.map((v, i) => (
+              <li key={v.version}>
+                <strong>v{v.version}</strong> · {usDate(v.date)}
+                {i === 0 && !removed && " (current)"}
+              </li>
+            ))}
+          </ul>
+          <Caption1 as="p">
+            Recorded from the catalog since 12/18/2026. A version published and replaced between two nightly syncs isn't listed.
+          </Caption1>
+        </section>
       )}
       {removed && (
         <MessageBar intent="warning" className="provenance">
