@@ -3,3 +3,5 @@
 public/data/** -text
 # Served as-is and compared by size, so keep their bytes exact.
 public/curated/skills/** -text
+# The job commits the archive byte-for-byte too.
+public/archive/** -text
