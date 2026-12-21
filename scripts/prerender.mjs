@@ -114,8 +114,68 @@ const homeContent = `<main><h1>${homeTitle}</h1><p>${esc(homeDescription)}</p><h
 write(join(dist, "index.html"), page({ title: homeTitle, description: homeDescription, path: "/", content: homeContent }));
 write(join(dist, "404.html"), page({ title: homeTitle, description: homeDescription, path: "/", content: "" }));
 
+// Small standalone pages for the weekly-digest signup. They do not load the app, so they open instantly.
+function simplePage({ title, path, body, index = false }) {
+  const url = `${SITE}${path}`;
+  write(
+    join(dist, path.replace(/^\//, ""), "index.html"),
+    `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)} | Copilot Plugin Almanac</title>
+${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+body{font-family:"Segoe UI",Arial,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;color:#201f1e;line-height:1.55}
+a{color:#0f6cbd}h1{font-size:26px}h2{font-size:18px;margin-top:28px}
+@media (prefers-color-scheme:dark){body{background:#1b1a19;color:#f3f2f1}a{color:#6cb8f6}}
+</style>
+</head>
+<body>
+<p><a href="/">Copilot Plugin Almanac</a></p>
+${body}
+</body>
+</html>
+`,
+  );
+}
+
+simplePage({
+  title: "Subscribed",
+  path: "/subscribed/",
+  body: "<h1>You're subscribed</h1><p>Thanks. You'll get the weekly digest of new and updated plugins on Sundays. Every email has an unsubscribe link.</p><p><a href=\"/\">Back to the catalog</a></p>",
+});
+simplePage({
+  title: "Unsubscribed",
+  path: "/unsubscribed/",
+  body: "<h1>You're unsubscribed</h1><p>You won't get the weekly digest anymore. If that was a mistake, you can sign up again from the home page.</p><p><a href=\"/\">Back to the catalog</a></p>",
+});
+simplePage({
+  title: "That link didn't work",
+  path: "/subscription-problem/",
+  body: "<h1>That link didn't work</h1><p>It may have expired (confirmation links last 7 days) or already been used. You can sign up again from the home page, or email <a href=\"mailto:troy@troystaylor.com\">troy@troystaylor.com</a> and I'll sort it out.</p><p><a href=\"/\">Back to the catalog</a></p>",
+});
+simplePage({
+  title: "Privacy",
+  path: "/privacy/",
+  index: true,
+  body: `<h1>Privacy</h1>
+<p>Copilot Plugin Almanac is an unofficial community reference, run by Troy Taylor. It is not affiliated with or endorsed by Microsoft.</p>
+<h2>Browsing the site</h2>
+<p>The site sets no cookies and uses no analytics or tracking. Nothing about your visit is recorded by the site itself. The site is hosted on GitHub Pages, which keeps its own server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<h2>The weekly digest</h2>
+<p>If you subscribe, I store your email address, when you signed up, when you confirmed, and whether you are currently subscribed. To limit abuse of the form, a count of recent requests is kept against a short one-way hash of your IP address for about an hour. The address itself is not stored.</p>
+<p>I use your email address only to send the confirmation message, the weekly digest and unsubscribe messages. I don't sell it, share it or use it for anything else.</p>
+<p>Your address is stored in Microsoft Azure (US East 2) on a private network, and the emails are sent through Azure Communication Services.</p>
+<h2>Unsubscribing and deletion</h2>
+<p>Every email has an Unsubscribe link, and your mail app may show an Unsubscribe button. After you unsubscribe I stop sending, and I keep your address marked as unsubscribed so you are not added again by mistake. Email <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a> if you want it deleted entirely.</p>
+<h2>Questions</h2>
+<p><a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a></p>`,
+});
 const lastmod = String(catalog.generatedAt ?? "").slice(0, 10);
-const urls = ["/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
+const urls = ["/", "/privacy/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
 write(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

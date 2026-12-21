@@ -28,6 +28,8 @@ import { diffCatalogs, hasChanges, renderDigest, sendDigest, subjectFor } from "
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "public", "data");
 const archiveFile = join(root, "public", "archive", "removed.json");
+const changeLogFile = join(root, "public", "archive", "changes.json");
+const CHANGE_LOG_DAYS = 120;
 const log = (msg) => console.log(`[${new Date().toISOString()}] ${msg}`);
 const token = process.env.GITHUB_PUBLISH_TOKEN;
 const repo = process.env.GITHUB_REPO ?? "troystaylor/Copilot-Plugin-Almanac";
@@ -91,6 +93,7 @@ const gitBlobSha = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`
 function localFiles() {
   const files = new Map([["public/data/catalog.json", readFileSync(join(dataDir, "catalog.json"))]]);
   if (existsSync(archiveFile)) files.set("public/archive/removed.json", readFileSync(archiveFile));
+  if (existsSync(changeLogFile)) files.set("public/archive/changes.json", readFileSync(changeLogFile));
   for (const f of readdirSync(join(dataDir, "icons"))) {
     files.set(`public/data/icons/${f}`, readFileSync(join(dataDir, "icons", f)));
   }
@@ -106,7 +109,7 @@ async function publish(summary) {
 
   const remote = new Map(
     baseTree.tree
-      .filter((e) => e.type === "blob" && (e.path.startsWith("public/data/") || e.path === "public/archive/removed.json"))
+      .filter((e) => e.type === "blob" && (e.path.startsWith("public/data/") || e.path.startsWith("public/archive/")))
       .map((e) => [e.path, e.sha]),
   );
   const local = localFiles();
@@ -175,6 +178,32 @@ async function archiveRemoved(previous, previousArchive) {
   return true;
 }
 
+/**
+ * Adds today's changes to the running log that the weekly digest is built from (public/archive/changes.json), and drops
+ * entries older than CHANGE_LOG_DAYS. Runs on the same day merge into one entry.
+ */
+function writeChangeLog(existing, changes, today) {
+  const item = (p, extra) => ({ name: p.name, publisher: p.publisher, slug: p.slug, ...extra });
+  const todays = {
+    date: today,
+    added: changes.added.map(({ plugin: p, slug }) => item({ ...p, slug }, { summary: p.shortDescription })),
+    updated: changes.updated.map(({ plugin: p, slug, reasons }) => item({ ...p, slug }, { reasons })),
+    removed: changes.removed.map((p) => item(p)),
+  };
+  const merge = (a, b) => [...new Map([...a, ...b].map((x) => [x.slug, x])).values()];
+  const same = existing.find((e) => e.date === today);
+  const entry = same
+    ? { date: today, added: merge(same.added, todays.added), updated: merge(same.updated, todays.updated), removed: merge(same.removed, todays.removed) }
+    : todays;
+  const cutoff = new Date(Date.now() - CHANGE_LOG_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const kept = [...existing.filter((e) => e.date !== today && e.date >= cutoff), entry]
+    .filter((e) => e.added.length + e.updated.length + e.removed.length > 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  mkdirSync(dirname(changeLogFile), { recursive: true });
+  writeFileSync(changeLogFile, JSON.stringify(kept, null, 2));
+  log(`Change log: ${entry.added.length} new, ${entry.updated.length} updated, ${entry.removed.length} removed today; ${kept.length} days kept.`);
+}
+
 /** Emails what changed since the previous catalog. Sends nothing when nothing changed. */
 async function sendChangeDigest(previous, archived) {
   const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
@@ -204,10 +233,12 @@ async function main() {
   // Read the catalog and archive that are live now, to see what this run changes.
   let previous = null;
   let previousArchive = [];
+  let previousChangeLog = [];
   try {
     const ref = process.env.DIGEST_BASELINE_REF ?? branch;
     previous = await repoJson("public/data/catalog.json", ref);
     previousArchive = (await repoJson("public/archive/removed.json", branch)) ?? [];
+    previousChangeLog = (await repoJson("public/archive/changes.json", branch)) ?? [];
   } catch (e) {
     log(`Archive and digest skipped: ${e.message}`);
   }
@@ -223,6 +254,14 @@ async function main() {
   let archived = false;
   // A baseline from another commit is for testing the email, and must not rewrite history.
   if (previous && !process.env.DIGEST_BASELINE_REF) archived = await archiveRemoved(previous, previousArchive);
+
+  // The weekly digest is built from this log. It is kept even when no one is signed up for the daily email.
+  if (previous && !process.env.DIGEST_BASELINE_REF) {
+    const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
+    const changes = diffCatalogs(previous, next);
+    if (!archived) changes.removed = [];
+    writeChangeLog(previousChangeLog, changes, new Date().toISOString().slice(0, 10));
+  }
 
   log("Publishing to GitHub...");
   await publish(summary);

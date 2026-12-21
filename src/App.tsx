@@ -25,6 +25,7 @@ import { AppsAddIn24Filled, ArrowLeft20Regular } from "@fluentui/react-icons";
 import { usDate, usDateTime } from "./dates";
 import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
+import { SubscribeForm } from "./SubscribeForm";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
 import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType } from "./types";
@@ -185,6 +186,8 @@ export function App() {
               <Subtitle1 as="p">Browse plugins, connectors and the skills inside them.</Subtitle1>
             </section>
 
+            <SubscribeForm />
+
             <section>
               <Title1 as="h2" className="finder-title">
                 Find your next plugin
@@ -311,7 +314,7 @@ export function App() {
                 <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
                   Source on GitHub
                 </Link>
-                . This site uses no cookies or analytics.
+                . This site uses no cookies or analytics. <Link href="/privacy/">Privacy</Link>
               </Caption1>
             </p>
           </footer>

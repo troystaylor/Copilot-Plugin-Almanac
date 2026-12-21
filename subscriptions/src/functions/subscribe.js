@@ -1,0 +1,68 @@
+const { app } = require("@azure/functions");
+const config = require("../lib/config");
+const store = require("../lib/store");
+const mail = require("../lib/mail");
+const { renderConfirmation } = require("../lib/digest");
+const { cors, json, visitorKey } = require("../lib/http");
+
+const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
+const COOLDOWN_MS = 10 * 60 * 1000;
+const OK = { ok: true, message: "If that address can be subscribed, a confirmation email is on its way. Check your inbox and spam folder." };
+
+app.http("subscribe", {
+  methods: ["POST", "OPTIONS"],
+  authLevel: "anonymous",
+  route: "subscribe",
+  handler: async (request, context) => {
+    if (request.method === "OPTIONS") return { status: 204, headers: cors() };
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json(400, { ok: false, message: "That request wasn't valid." });
+    }
+
+    // A hidden field that people never fill in. A bot that does gets the same answer as everyone else, and nothing happens.
+    if (typeof body?.website === "string" && body.website.trim() !== "") return json(200, OK);
+
+    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+    if (email.length > 254 || !EMAIL.test(email)) return json(400, { ok: false, message: "Enter a valid email address." });
+
+    const hour = new Date().toISOString().slice(0, 13);
+    if (!(await store.withinLimit(`ip-${visitorKey(request)}-${hour}`, config.hourlyRequestsPerIp()))) {
+      return json(429, { ok: false, message: "Too many attempts. Try again in an hour." });
+    }
+
+    const id = store.idFor(email);
+    const existing = await store.getSubscriber(id);
+    const now = new Date();
+
+    // Already subscribed, or asked a moment ago: say the same thing and send nothing.
+    if (existing?.status === "confirmed") return json(200, OK);
+    if (existing?.status === "pending" && existing.lastConfirmationSentAt && now - Date.parse(existing.lastConfirmationSentAt) < COOLDOWN_MS) {
+      return json(200, OK);
+    }
+
+    if (!(await store.withinLimit(`confirm-${now.toISOString().slice(0, 10)}`, config.dailyConfirmationCap()))) {
+      context.warn("The daily confirmation email cap was reached.");
+      return json(503, { ok: false, message: "Signups are busy right now. Please try again tomorrow." });
+    }
+
+    const confirmToken = store.token();
+    await store.saveSubscriber({
+      rowKey: id,
+      email,
+      status: "pending",
+      confirmToken,
+      // The unsubscribe token never changes, so an old email's link keeps working.
+      unsubToken: existing?.unsubToken ?? store.token(),
+      createdAt: existing?.createdAt ?? now.toISOString(),
+      lastConfirmationSentAt: now.toISOString(),
+    });
+
+    const message = renderConfirmation(`${config.apiBase()}/api/confirm?e=${id}&t=${confirmToken}`);
+    await mail.send({ to: email, ...message });
+    return json(200, OK);
+  },
+});
