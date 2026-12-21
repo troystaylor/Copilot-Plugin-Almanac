@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "date": "2026-12-21",
+    "added": [
+      {
+        "name": "Azure to AWS",
+        "publisher": "Office Solution AI Labs",
+        "slug": "azure-to-aws",
+        "summary": "Migrate Azure VMs, Blob Storage, Azure SQL, Functions, AKS & VNets to AWS."
+      }
+    ],
+    "updated": [
+      {
+        "name": "Adobe Journey Optimizer Plugin",
+        "publisher": "Adobe",
+        "slug": "adobe-journey-optimizer-plugin",
+        "reasons": [
+          "version 1.0.2 to 1.0.4",
+          "1 skill removed"
+        ]
+      },
+      {
+        "name": "DrugBank",
+        "publisher": "DrugBank",
+        "slug": "drugbank",
+        "reasons": [
+          "version 1.0.1 to 1.1.0"
+        ]
+      },
+      {
+        "name": "legalcode",
+        "publisher": "Legalcode",
+        "slug": "legalcode",
+        "reasons": [
+          "version 1.1.1 to 1.1.2"
+        ]
+      },
+      {
+        "name": "Shopify",
+        "publisher": "Shopify-Inc",
+        "slug": "shopify",
+        "reasons": [
+          "version 1.0.2 to 1.0.3"
+        ]
+      },
+      {
+        "name": "Trial Commander",
+        "publisher": "iHOST LABS, LLC",
+        "slug": "trial-commander",
+        "reasons": [
+          "version 1.3.0 to 1.4.0",
+          "5 skills added"
+        ]
+      }
+    ],
+    "removed": []
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T18:52:02.477Z",
+  "generatedAt": "2026-12-21T19:55:38.825Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -594,7 +594,7 @@
         {
           "id": "ajo-mcp",
           "displayName": "Adobe Journey Optimizer MCP Server",
-          "description": "Remote MCP server providing AJO tools for campaigns, journeys, loyalty, and channel configurations.",
+          "description": "Remote MCP server providing AJO tools for campaigns, journeys, and channel configurations.",
           "mcpServerUrl": "https://ajo-mcp.adobe.io/mcp",
           "authType": "OAuthPluginVault"
         }
@@ -604,11 +604,11 @@
           "folder": "skills/channel-config",
           "name": "channel-config",
           "description": "List and inspect AJO channel configurations (surface presets, branding settings). Use when asked about channel configurations, surfaces, presets, or email/SMS/push settings.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/f96fa6f9-17f1-54f1-ab87-04936efeefc2/1.0.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/f96fa6f9-17f1-54f1-ab87-04936efeefc2/1.0.4",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 1313
+              "size": 1246
             }
           ]
         },
@@ -616,11 +616,11 @@
           "folder": "skills/list-campaigns",
           "name": "list-campaigns",
           "description": "List, browse, and preview AJO campaigns. Use when asked to list, show, browse, or view the contents of email campaigns.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/e354b795-0a14-51db-9975-f36a8434b970/1.0.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/e354b795-0a14-51db-9975-f36a8434b970/1.0.4",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5529
+              "size": 5008
             }
           ]
         },
@@ -628,29 +628,17 @@
           "folder": "skills/list-journeys",
           "name": "list-journeys",
           "description": "List, browse, inspect, or get details about AJO journeys — including showing a journey's flow diagram. Use when asked to list, show, browse, view, get, open, or visualize any journey.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/4a9d775a-0c50-5224-a4d6-6c1c057bbcb8/1.0.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/4a9d775a-0c50-5224-a4d6-6c1c057bbcb8/1.0.4",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 12483
-            }
-          ]
-        },
-        {
-          "folder": "skills/loyalty",
-          "name": "loyalty",
-          "description": "List and browse AJO loyalty program challenges (tasks, promotions, offers). Use when asked about loyalty challenges, promotions, rewards, or offers.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1f9efb58-76ad-4f58-b366-1c2a095fffe5/4fe073bf-eae1-58d5-ac27-ccc9a25961fd/1.0.2",
-          "files": [
-            {
-              "path": "files/SKILL.md",
-              "size": 1087
+              "size": 12767
             }
           ]
         }
       ],
-      "version": "1.0.2",
-      "updated": "2026-11-30T22:40:45.6797776Z",
+      "version": "1.0.4",
+      "updated": "2026-12-21T19:01:34.8311806Z",
       "source": "graph",
       "privacyUrl": "https://www.adobe.com/privacy.html",
       "termsUrl": "https://www.adobe.com/legal/terms.html",
@@ -2299,6 +2287,32 @@
       "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_9f466339-132a-2499-2feb-191b384868b7.png"
+    },
+    {
+      "id": "P_0f3d8aab-5198-70be-1ef4-fc1deeb2e18f",
+      "name": "Azure to AWS",
+      "publisher": "Office Solution AI Labs",
+      "publisherType": "partner",
+      "shortDescription": "Migrate Azure VMs, Blob Storage, Azure SQL, Functions, AKS & VNets to AWS.",
+      "description": "Azure to AWS by Office Solution AI Labs is an enterprise cloud-to-cloud migration Microsoft Copilot agent designed to assess, size, and plan the migration of Microsoft Azure workloads (Azure Virtual Machines and Managed Disks, Azure Blob Storage, Azure SQL and Azure Database for PostgreSQL / MySQL, Azure Functions, AKS and ACR, VNets and NSGs, and Microsoft Entra ID) into AWS (Amazon EC2 and EBS, Amazon S3, Amazon RDS / Aurora, AWS Lambda, Amazon EKS and ECR, Amazon VPC, and AWS IAM Identity Center). Supported In-Agent Capabilities: Migration Scope Inspection: Reviews automated coverage across compute & storage, object storage, databases, serverless & containers, networking, identity &…",
+      "tags": [
+        "Data analytics",
+        "ITAdmin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "azure-to-aws-connector",
+          "displayName": "Azure to AWS",
+          "description": "Migrate Azure VMs, Blob Storage, Azure SQL, Functions, AKS & VNets to AWS.",
+          "mcpServerUrl": "https://mcp.innovationalofficesolution.com/azure-to-aws",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-21T19:03:29.7838459Z",
+      "source": "graph"
     },
     {
       "id": "P_98747998-3c99-9802-0b92-8d2726373c07",
@@ -7767,7 +7781,7 @@
       "publisher": "DrugBank",
       "publisherType": "partner",
       "shortDescription": "Decision-ready biopharma intelligence for drug, target, and pipeline evaluation.",
-      "description": "DrugBank brings trusted biopharma intelligence directly into Microsoft 365 Copilot surfacing drug, target, and clinical data inside the apps your team already works in. DrugBank grounds every response in its deeply connected Knowledge Graph linking scientific and commercial data for deterministic, traceable answers. The DrugBank plugin works across Copilot Chat, the Researcher agent, Word, Excel, Teams, and Cowork. An active DrugBank account is required. Existing Biopharma OS customers with Microsoft 365 Copilot can connect to the plugin directly — no extra purchase needed. New to DrugBank? Sign up at go.drugbank.com/mcp to get started with the DrugBank MCP. Need help or support? Visit our…",
+      "description": "DrugBank’s Biopharma OS brings trusted intelligence directly into Microsoft 365 Copilot surfacing drug, target, and clinical data inside the apps your team already works in. Built from decades of continuous curation, it links scientific and commercial data into one deeply connected knowledge graph, giving you deterministic results you can trace back to the source. The DrugBank plugin works across Copilot Chat, the Researcher agent, Word, Excel, Teams, and Cowork. An active Biopharma OS account is required. Existing Biopharma OS customers with Microsoft 365 Copilot can connect to the plugin directly — no extra purchase needed. New to DrugBank? Sign up at go.drugbank.com/mcp to get started…",
       "tags": [
         "Data analytics",
         "Utilities tools"
@@ -7785,18 +7799,18 @@
         {
           "folder": "skills/using-drugbank-mcp",
           "name": "using-drugbank-mcp",
-          "description": "Best practices for querying DrugBank MCP tools — covers query construction, result limits, and data provenance attribution.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9be58bc9-4a00-5076-88bb-cd9b9980379f/b1fd1220-eed2-5153-92dd-d128ef4165d1/1.0.1",
+          "description": "How the DrugBank MCP tools fit together, where their current guidance comes from, and how answers drawn from DrugBank are attributed. Applies whenever DrugBank tools are in the tool list.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9be58bc9-4a00-5076-88bb-cd9b9980379f/b1fd1220-eed2-5153-92dd-d128ef4165d1/1.1.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 16886
+              "size": 2480
             }
           ]
         }
       ],
-      "version": "1.0.1",
-      "updated": "2026-12-01T05:29:38.7062955Z",
+      "version": "1.1.0",
+      "updated": "2026-12-21T19:01:18.5444766Z",
       "source": "graph",
       "privacyUrl": "https://trust.drugbank.com/drugbank-trust-center/drugbank-privacy-policy",
       "termsUrl": "https://trust.drugbank.com/drugbank-trust-center/drugbank-terms-of-service",
@@ -16933,21 +16947,21 @@
           "folder": "skills/legalcode-mcp-guide",
           "name": "legalcode-mcp-guide",
           "description": "Coordinate Legalcode's Discover, Search, Fetch, Patent Search, Patent Fetch, Analyze, and Trace tools for primary-source research. Use for capability questions, current source discovery, multi-tool research, aggregate analysis, relationship tracing, verified source text, or recovery from a rejected Legalcode call. Not for connection or installation setup.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4d9bbf6d-eefd-474f-b001-5751d7bd8e42/5068c0f8-bef5-549d-813e-e9f25fada968/1.1.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4d9bbf6d-eefd-474f-b001-5751d7bd8e42/5068c0f8-bef5-549d-813e-e9f25fada968/1.1.2",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 11987
+              "size": 12754
             },
             {
               "path": "files/references/tool-examples.json",
-              "size": 4651
+              "size": 5360
             }
           ]
         }
       ],
-      "version": "1.1.1",
-      "updated": "2026-12-01T05:26:39.8728477Z",
+      "version": "1.1.2",
+      "updated": "2026-12-21T19:00:38.2200568Z",
       "source": "graph",
       "privacyUrl": "https://legalcode.md/privacy",
       "termsUrl": "https://legalcode.md/terms",
@@ -28479,8 +28493,8 @@
         }
       ],
       "skills": [],
-      "version": "1.0.2",
-      "updated": "2026-12-01T05:14:31.6898909Z",
+      "version": "1.0.3",
+      "updated": "2026-12-21T19:02:14.001938Z",
       "source": "graph",
       "privacyUrl": "https://www.shopify.com/legal/privacy",
       "termsUrl": "https://www.shopify.com/legal/terms",
@@ -31217,11 +31231,35 @@
           "folder": "skills/trial-commander-approvals",
           "name": "trial-commander-approvals",
           "description": "Handles requests to add to or change a Trial Commander matter, and explains what lands\nat once and what waits for a person's approval in Trial Commander. Use when the user asks\n\"using Trial Commander, add a note to the Rivera matter\", \"log 0.3 hours today on the\nRivera matter\", \"move this deadline\", \"mark the deadline complete\", \"close the matter\",\n\"change the caption\", \"mark exhibit 4 admitted\", \"mark the witness called\", \"log my call with the client\non the Rivera matter\", or \"send the client an intake link\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/0baa2723-7abe-53be-b5c8-5968bbf402ed/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/0baa2723-7abe-53be-b5c8-5968bbf402ed/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 3870
+              "size": 4250
+            }
+          ]
+        },
+        {
+          "folder": "skills/trial-commander-check-citations",
+          "name": "trial-commander-check-citations",
+          "description": "Before an attorney signs a filing, lists every court rule and statute citation in a\nTrial Commander draft (or in text the user pastes) and reports what Trial Commander's\nlibrary of official rule and statute text for the matter's jurisdiction holds for each:\nno adopted amendment recorded, amended or with an amendment pending (with the effective date), subsection not\nfound, not in the library, or another jurisdiction's law (not checked). Says whether a\nquoted rule matches the official text. Case citations are listed but not checked. Use\nwhen the user asks \"using Trial Commander, check the citations in my motion before I sign\nit\", \"are the rules I cite in this brief current\", \"does my quote of the rule match the\nrule\", or \"check these citations for the Rivera matter\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/5d7a47bb-dad6-56ca-8551-d3b6a5d7e8c6/1.4.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3783
+            }
+          ]
+        },
+        {
+          "folder": "skills/trial-commander-client-update",
+          "name": "trial-commander-client-update",
+          "description": "Drafts a plain-language status update letter to the client on one Trial Commander matter,\nfrom the matter's record: whether it is open or closed and its stage, recent activity, the\ncourt dates and deadlines ahead, what the firm needs from the client, and next steps. The\nletter is saved as a Drafting Studio draft for the attorney to review, edit and sign; it is\nnever sent and never shared to the client portal. Use when the user asks \"using Trial\nCommander, draft a status update to the client on the Rivera matter\", \"write Maria a letter\nabout where her case stands\", \"update the client on the Lopez divorce\", or \"draft a client\nstatus letter\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/b8fac449-fe48-59a4-9751-a3034e89cf8e/1.4.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3703
             }
           ]
         },
@@ -31229,7 +31267,7 @@
           "folder": "skills/trial-commander-court-deadlines",
           "name": "trial-commander-court-deadlines",
           "description": "Lists the court deadlines on one Trial Commander matter, with the rule Trial Commander\ncites for each date, and returns the text of a cited court rule when asked.\nUse when the user asks \"using Trial Commander, what is due on the Rivera matter\",\n\"list the open deadlines with their dates\", \"which rule sets this deadline\",\n\"is anything overdue on this matter\", or \"show me the text of that rule\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/ec23ca78-a440-5507-93b4-ccff3764805a/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/ec23ca78-a440-5507-93b4-ccff3764805a/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31238,10 +31276,22 @@
           ]
         },
         {
+          "folder": "skills/trial-commander-docket-order",
+          "name": "trial-commander-docket-order",
+          "description": "Reads a court order the user pastes or attaches for one Trial Commander matter (a\nscheduling or case management order, a docket control order, an order setting trial, or\nan order granting a motion to dismiss with leave to amend) and adds the deadlines it sets\nto the matter as unconfirmed deadlines, each with the order or the rule behind it. Nothing\nis live until a person confirms it in Trial Commander. Use when the user asks \"using Trial\nCommander, docket this scheduling order on the Rivera matter\", \"add the dates in this\norder to the Rivera matter\", \"calendar this case management order\", or \"what deadlines\ndoes this order set\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/1db80e8d-440e-54bf-a386-84091e4d5f59/1.4.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5007
+            }
+          ]
+        },
+        {
           "folder": "skills/trial-commander-drafting",
           "name": "trial-commander-drafting",
           "description": "Drafts litigation documents for one matter in Trial Commander's Drafting Studio, finds\nthe firm's earlier briefs on an issue, checks whether drafts are ready to file, and saves\nconfirmed authorities for future drafts. Every draft is saved for an attorney to review\nand edit; nothing is filed or sent. Use when the user asks \"using Trial Commander, what can\nyou draft for this matter\", \"draft a motion to compel\", \"have we briefed this issue\nbefore\", \"is my motion ready to file\", \"what drafts do we have\", or \"add this case to our\ncitation pool\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/57b6d13c-d33b-5944-a168-794ef1266f36/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/57b6d13c-d33b-5944-a168-794ef1266f36/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31253,11 +31303,11 @@
           "folder": "skills/trial-commander-file-email",
           "name": "trial-commander-file-email",
           "description": "Files the email the user is reading in Outlook, or an email the user describes, to its\nmatter in Trial Commander as a logged communication: who it was with, incoming or\noutgoing, the subject and a short factual summary. Copilot never forwards, replies to or\nsends the email. Use when the user asks \"using Trial Commander, file this email to the\nRivera matter\", \"log this email on the matter\", \"save this to the case file\", \"put this\nemail in Trial Commander\", or \"record that I emailed opposing counsel today\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/9f7ffd4c-7641-5681-ab9e-7bf4d1e754c8/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/9f7ffd4c-7641-5681-ab9e-7bf4d1e754c8/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 3566
+              "size": 3683
             }
           ]
         },
@@ -31265,7 +31315,7 @@
           "folder": "skills/trial-commander-hearing-prep",
           "name": "trial-commander-hearing-prep",
           "description": "Builds a one-page checklist for an upcoming hearing on one Trial Commander matter: the\nhearing as Trial Commander records it, the drafts and documents for it, whether those\ndrafts are ready to file, the text of the court rule the motion is under (the matter's\nown jurisdiction only), and the court, judge and opposing counsel. Use when the user asks\n\"using Trial Commander, what do I need for Thursday's hearing on Rivera?\", \"prep me for\ntomorrow's motion hearing\", \"what's ready for the hearing on the motion to compel?\", or\n\"remind me to pull the hearing binder the day before\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/d9af6805-7692-5120-9417-c56c5ebb4711/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/d9af6805-7692-5120-9417-c56c5ebb4711/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31277,7 +31327,7 @@
           "folder": "skills/trial-commander-judge-history",
           "name": "trial-commander-judge-history",
           "description": "Shows the past Judicial Twin analyses the firm has recorded in Trial Commander for the\njudge assigned to a matter, each with the date it was run and the question it was asked.\nRead only. It does not predict how the judge will rule. Use when the user asks \"using\nTrial Commander, what do we have on the judge in the Rivera matter\", \"any past analyses\nfor Judge Ortiz\", \"pull our judge intel for this case\", \"what has Judicial Twin said\nabout this judge\", or \"have we looked at this judge before\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/f5e24a84-7ab8-5855-a24c-4c0c2c57a908/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/f5e24a84-7ab8-5855-a24c-4c0c2c57a908/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31289,7 +31339,7 @@
           "folder": "skills/trial-commander-matter-health",
           "name": "trial-commander-matter-health",
           "description": "Explains a matter's red, amber, green or gray status in Trial Commander and the reasons\nbehind it, and, for personal injury matters, the open risk findings: evidence\npreservation, statute of limitations and bad-faith setup, by severity with the recommended\naction. Read only. Use when the user asks \"using Trial Commander, how is the Rivera matter\ndoing\", \"why is this matter red\", \"what needs attention on this case\", \"is the statute of\nlimitations at risk\", \"what is our spoliation exposure\", or \"what's at risk on this injury case\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/a1973635-17a8-5018-8147-e346202dbddf/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/a1973635-17a8-5018-8147-e346202dbddf/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31301,7 +31351,7 @@
           "folder": "skills/trial-commander-matter-lookup",
           "name": "trial-commander-matter-lookup",
           "description": "Finds a matter in Trial Commander and answers who and what is on it: the client, court,\njudge, parties and opposing counsel, the notes the team has written, the latest logged\ncommunications, and the documents and drafts on file. Read only. Use when the user asks\n\"using Trial Commander, find the Rivera matter\", \"do we have other cases against Acme\",\n\"who is opposing counsel on this case\", \"who is the judge\", \"what did we note about the\nexpert\", \"when did we last speak with the client\", or \"what have we drafted on this matter\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/399404e6-1f77-5f18-96c4-f6e043fd3678/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/399404e6-1f77-5f18-96c4-f6e043fd3678/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31313,7 +31363,7 @@
           "folder": "skills/trial-commander-morning-brief",
           "name": "trial-commander-morning-brief",
           "description": "Gives the attorney a prioritized start-of-day list across every matter they can open in\nTrial Commander: overdue deadlines, the next court deadlines by date, red and amber\nmatters, unbilled work, overdue tasks and recent incoming communications. Read only.\nUse when the user asks \"using Trial Commander, give me my morning brief\", \"what do I\nneed to do today\", \"what is due this week across my matters\", \"what are my next court\ndeadlines\", \"what's on fire\", or \"catch me up on everything\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/aaac4f2f-8984-5f3a-b757-aff8fec5685a/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/aaac4f2f-8984-5f3a-b757-aff8fec5685a/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31322,10 +31372,34 @@
           ]
         },
         {
+          "folder": "skills/trial-commander-open-matter",
+          "name": "trial-commander-open-matter",
+          "description": "Runs a conflict search of the firm's Trial Commander records for a prospective client and\nthe adverse parties, then proposes opening a new matter that waits for a person's approval\nin Trial Commander. Copilot cannot approve it. Use when the user asks \"using Trial\nCommander, run a conflict check on Jordan Lee against Acme Widgets\", \"do we have a conflict\nwith Acme\", \"open a new matter for Jordan Lee against Acme Widgets\", or \"set up a new\npersonal injury matter for this caller\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/6d449cf4-e591-5e3a-aeda-b1dea4021241/1.4.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5699
+            }
+          ]
+        },
+        {
+          "folder": "skills/trial-commander-prebill-review",
+          "name": "trial-commander-prebill-review",
+          "description": "Runs a pre-bill review in Trial Commander before the monthly billing run, for the whole\nfirm, one matter or one attorney: unbilled time and expenses by matter, time entries with\nmissing or thin narratives, draft time waiting to be accepted, entries with no rate,\noverdue invoices, matters with an unsigned fee agreement, and trust flags. Read only. Use\nwhen the user asks \"using Trial Commander, run my pre-bill review\", \"what do I need to\nclean up before billing\", \"which time entries have thin narratives\", \"what's unbilled for\nNovember\", \"what drafts are waiting to be accepted\", or \"pre-bill review for Avery\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/86e61635-5de0-5723-b3ed-477e4a67729e/1.4.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3985
+            }
+          ]
+        },
+        {
           "folder": "skills/trial-commander-time-billing",
           "name": "trial-commander-time-billing",
           "description": "Answers time, billing and trust questions on one Trial Commander matter (hours logged,\nbilled versus unbilled time, invoices and what is owed, the fee agreement, and the trust\nbalance with recent activity) and logs new time as a draft that a person accepts before\nit can be billed. Use when the user asks \"using Trial Commander, how many hours have we\nbilled on Rivera\", \"what's unbilled\", \"what does the client owe\", \"is the fee agreement\nsigned\", \"what's in trust for this client\", or \"log 0.4 hours drafting the motion\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/dcb5e9e6-7553-5f0c-8684-fdd4eeba6798/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/dcb5e9e6-7553-5f0c-8684-fdd4eeba6798/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31337,7 +31411,7 @@
           "folder": "skills/trial-commander-trial-day",
           "name": "trial-commander-trial-day",
           "description": "A courtroom companion for a matter in trial in Trial Commander. Reads the witness queue\nand the exhibit list, and proposes marking an exhibit admitted or a witness called.\nEach mark is only a proposal until a person approves it in Trial Commander. Use when the\nuser asks \"using Trial Commander, mark exhibit 12 admitted\", \"witness Lopez was called\",\n\"exhibits 14 and 15 just came in\", \"who's left on our witness\nlist?\", \"what's our trial status this afternoon?\", or \"add an end-of-day\nnote on the Rivera trial\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/68488c07-ff63-559c-b346-0b3a53cb12dc/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/68488c07-ff63-559c-b346-0b3a53cb12dc/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31349,7 +31423,7 @@
           "folder": "skills/trial-commander-trial-readiness",
           "name": "trial-commander-trial-readiness",
           "description": "Summarizes where trial preparation stands on one Trial Commander matter: the witness\nqueue, the exhibit list, the matter's status indicator and its reasons, upcoming and\noverdue deadlines, and the court and judge. Use when the user asks \"using Trial Commander,\nhow trial-ready is the Rivera matter, and what is missing\", \"where does trial prep stand\",\n\"which witnesses are undisclosed\", \"which exhibits are still pending\", or \"what needs\nattention before trial\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/1eed7692-9d51-576c-aded-2f8add0f080d/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/1eed7692-9d51-576c-aded-2f8add0f080d/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31361,7 +31435,7 @@
           "folder": "skills/trial-commander-weekly-review",
           "name": "trial-commander-weekly-review",
           "description": "Runs the attorney's weekly Practice Mirror in Trial Commander: a reflection on the time\nthey logged for one Monday-to-Sunday week, showing where the time went, the patterns in\nit and what to focus on next week. It changes no matter, time entry or bill. Use when the\nuser asks \"using Trial Commander, run my weekly review\", \"how did my week look\", \"where\ndid my time go last week\", \"generate my practice mirror\", or \"what should I focus on next\nweek\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/f4eac9a4-135a-50b3-a555-c3c0b8132c98/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/cd4ae063-c467-41d4-a5b0-b41e09285299/f4eac9a4-135a-50b3-a555-c3c0b8132c98/1.4.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -31370,8 +31444,8 @@
           ]
         }
       ],
-      "version": "1.3.0",
-      "updated": "2026-12-10T12:00:59.7828012Z",
+      "version": "1.4.0",
+      "updated": "2026-12-21T19:02:47.4079293Z",
       "source": "graph",
       "privacyUrl": "https://www.trialcommander.com/privacy",
       "termsUrl": "https://www.trialcommander.com/terms",
