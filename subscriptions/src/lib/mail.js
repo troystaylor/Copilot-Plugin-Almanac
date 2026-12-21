@@ -19,6 +19,8 @@ async function send({ to, subject, html, text, headers }) {
         senderAddress: config.mailFrom(),
         content: { subject, plainText: text, html },
         recipients: { to: [{ address: to }] },
+        // The sender address has no mailbox, so replies go to the person who runs the Almanac.
+        replyTo: [{ address: config.contactEmail(), displayName: "Copilot Plugin Almanac" }],
         ...(headers ? { headers } : {}),
       }),
     });
