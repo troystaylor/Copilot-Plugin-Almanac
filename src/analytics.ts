@@ -1,7 +1,7 @@
 // Anonymous usage counts, sent to Azure Application Insights so popular plugins can be reported on.
 // No cookies, no persistent ID, no IP address stored (Application Insights masks it), and nothing is sent when the
-// browser sends Do Not Track or Global Privacy Control. A random per-tab session ID groups one visit's events and
-// disappears when the tab closes. Described on the Privacy page.
+// browser sends Do Not Track or Global Privacy Control. A random in-memory session ID groups one page visit's events and
+// is never stored on the device. Described on the Privacy page.
 import { ANALYTICS_ENABLED, ANALYTICS_ENDPOINT, ANALYTICS_KEY } from "./config";
 
 const OPT_OUT_KEY = "almanac-no-analytics";
@@ -29,22 +29,10 @@ function allowed(): boolean {
   }
 }
 
+// Kept in memory only, so nothing is written to the visitor's device. A reload starts a new visit.
 let sessionId: string | null = null;
 function session(): string {
-  if (sessionId) return sessionId;
-  try {
-    sessionId = sessionStorage.getItem("almanac-session");
-  } catch {
-    sessionId = null;
-  }
-  if (!sessionId) {
-    sessionId = crypto.randomUUID();
-    try {
-      sessionStorage.setItem("almanac-session", sessionId);
-    } catch {
-      /* the ID then lasts for this page load only */
-    }
-  }
+  sessionId ??= crypto.randomUUID();
   return sessionId;
 }
 

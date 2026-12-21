@@ -84,4 +84,32 @@ async function setMeta(key, value) {
   await t.upsertEntity({ partitionKey: "m", rowKey: key, value }, "Replace");
 }
 
-module.exports = { idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };
+/** Removes a subscriber's row entirely, so nothing about them is kept. */
+async function deleteSubscriber(id) {
+  const t = await getTable();
+  await t.deleteEntity("s", id).catch((e) => {
+    if (e.statusCode !== 404) throw e;
+  });
+}
+
+/**
+ * Housekeeping for data that has no reason to stay: signups never confirmed after `pendingDays`, and throttle counters
+ * older than two days. Returns how many rows went.
+ */
+async function purgeStale(pendingDays = 30) {
+  const t = await getTable();
+  const before = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
+  let pending = 0;
+  let counters = 0;
+  for await (const e of t.listEntities({ queryOptions: { filter: `PartitionKey eq 's' and status eq 'pending' and Timestamp lt datetime'${before(pendingDays)}'` } })) {
+    await t.deleteEntity("s", e.rowKey);
+    pending++;
+  }
+  for await (const e of t.listEntities({ queryOptions: { filter: `PartitionKey eq 't' and Timestamp lt datetime'${before(2)}'` } })) {
+    await t.deleteEntity("t", e.rowKey);
+    counters++;
+  }
+  return { pending, counters };
+}
+
+module.exports = { deleteSubscriber, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };

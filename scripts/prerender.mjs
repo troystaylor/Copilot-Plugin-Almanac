@@ -161,6 +161,11 @@ simplePage({
   body: "<h1>You're subscribed</h1><p>Thanks. You'll get the weekly digest of new and updated plugins on Sundays. Every email has an unsubscribe link.</p><p><a href=\"/\">Back to the catalog</a></p>",
 });
 simplePage({
+  title: "Erased",
+  path: "/deleted/",
+  body: "<h1>You're unsubscribed and your address is erased</h1><p>I've removed your email address completely, so nothing more will be sent. If you change your mind, you can sign up again from the home page.</p><p><a href=\"/\">Back to the catalog</a></p>",
+});
+simplePage({
   title: "Unsubscribed",
   path: "/unsubscribed/",
   body: "<h1>You're unsubscribed</h1><p>You won't get the weekly digest anymore. If that was a mistake, you can sign up again from the home page.</p><p><a href=\"/\">Back to the catalog</a></p>",
@@ -177,18 +182,19 @@ simplePage({
   body: `<h1>Privacy</h1>
 <p>Copilot Plugin Almanac is an unofficial community reference, run by Troy Taylor. It is not affiliated with or endorsed by Microsoft.</p>
 <h2>Browsing the site</h2>
-<p>The site sets no cookies and doesn't follow you around. It does count visits, anonymously, to learn which plugins are popular. When you open a page, search, use a filter, download a project or click a link that leaves the site, your browser sends a small event to Azure Application Insights. An event holds what happened (for example the plugin you viewed, or the words you searched for), the site you came from (such as www.google.com, never the full address), your browser and operating system type, and a random ID that groups one visit's events and is forgotten when you close the tab. Your IP address is used to work out an approximate country and is then discarded, not stored. Events are kept for 90 days.</p>
+<p>The site sets no cookies and doesn't follow you around. It does count visits, anonymously, to learn which plugins are popular. When you open a page, search, use a filter, download a project or click a link that leaves the site, your browser sends a small event to Azure Application Insights. An event holds what happened (for example the plugin you viewed, or the words you searched for), the site you came from (such as www.google.com, never the full address), your browser and operating system type, and a random ID that groups one page visit's events. The ID lives only in the page's memory, is never written to your device, and is forgotten when you leave or reload the page. Your IP address is used to work out an approximate country and is then discarded, not stored. Events are kept for 90 days.</p>
 <p>Don't type personal details into the search box. Search words are recorded, and I read them in aggregate to see what is missing from the catalog.</p>
 <p>Nothing is recorded if your browser sends Do Not Track or Global Privacy Control. Visiting <a href="/?notrack=1">pluginalmanac.com/?notrack=1</a> turns counting off in this browser (<a href="/?notrack=0">?notrack=0</a> turns it back on).</p>
 <p>The site is hosted on GitHub Pages, which keeps its own server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 <p>The most-viewed plugins are shown in a Trending list on the home page. It shows only rankings, never visitor counts or anything about individuals.</p>
 <h2>The weekly digest</h2>
-<p>If you subscribe, I store your email address, when you signed up, when you confirmed, and whether you are currently subscribed. To limit abuse of the form, a count of recent requests is kept against a short one-way hash of your IP address for about an hour. The address itself is not stored.</p>
-<p>I use your email address only to send the confirmation message, the weekly digest and unsubscribe messages. I don't sell it, share it or use it for anything else.</p>
-<p>Your address is stored in Microsoft Azure (US East 2) on a private network, and the emails are sent through Azure Communication Services.</p>
-<h2>Unsubscribing and deletion</h2>
-<p>Every email has an Unsubscribe link, and your mail app may show an Unsubscribe button. After you unsubscribe I stop sending, and I keep your address marked as unsubscribed so you are not added again by mistake. Email <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a> if you want it deleted entirely.</p>
-<h2>Questions</h2>
+<p><strong>Who is responsible:</strong> Troy Taylor, an individual, runs this site and decides how your data is used (the data controller). Contact: <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a>.</p>
+<p><strong>What I collect:</strong> your email address, when you signed up and confirmed, which version of the signup wording you saw, and whether you are subscribed. To limit abuse of the form, a count of recent requests is kept against a short one-way hash of your IP address for up to two days. The address itself is not stored.</p>
+<p><strong>Why, and on what basis:</strong> to send you the confirmation message and the weekly digest of new and updated plugins. The basis is your consent, which you give by submitting the form and then confirming through the link I email you. You can withdraw it at any time, and withdrawing does not affect anything done before. I don't use your address for anything else, and I don't sell or share it.</p>
+<p><strong>How long I keep it:</strong> a signup you never confirm is erased after 30 days. A confirmed subscription is kept while you are subscribed. If you unsubscribe, I keep your address on a do-not-email list so you aren't added again by mistake (my legitimate interest in respecting your choice), until you ask me to erase it.</p>
+<p><strong>Who handles it:</strong> Microsoft Azure acts as my processor. Your address is stored in Azure's US East 2 region, on a private network, and the emails are sent through Azure Communication Services. Because that is in the United States, your data leaves the European Economic Area and the UK. Microsoft's data protection terms cover the transfer.</p>
+<h2>Your rights</h2>
+<p>You can ask me for a copy of the data I hold about you, to correct it, to erase it, to restrict or object to its use, and to receive it in a portable format. You can withdraw consent whenever you like. Every email has an Unsubscribe link, and the page it opens also offers <em>Unsubscribe and erase my address</em>, which removes your address completely. You can also email <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a> and I will answer within a month. If you are unhappy with how I handle your data, you can complain to your local data protection authority.</p><h2>Questions</h2>
 <p><a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a></p>`,
 });
 const lastmod = String(catalog.generatedAt ?? "").slice(0, 10);

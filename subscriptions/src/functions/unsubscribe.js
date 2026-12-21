@@ -23,15 +23,19 @@ app.http("unsubscribe", {
       if (!subscriber) return redirect("/subscription-problem/");
       return html(
         200,
-        `<h1 style="font-size:22px">Unsubscribe from the weekly digest?</h1><p>${escapeHtml(subscriber.email)} will stop getting the Copilot Plugin Almanac weekly digest.</p><form method="post"><button type="submit" style="background:#0f6cbd;color:#fff;border:0;padding:10px 18px;border-radius:4px;font-size:15px;cursor:pointer">Unsubscribe</button></form><p style="margin-top:24px"><a href="${config.site()}/">Back to the site</a></p>`,
+        `<h1 style="font-size:22px">Unsubscribe from the weekly digest?</h1><p>${escapeHtml(subscriber.email)} will stop getting the Copilot Plugin Almanac weekly digest.</p><form method="post"><button type="submit" style="background:#0f6cbd;color:#fff;border:0;padding:10px 18px;border-radius:4px;font-size:15px;cursor:pointer">Unsubscribe</button></form><p style="margin-top:28px;color:#605e5c">Want your address erased too? Unsubscribing keeps it on a do-not-email list so you are not added again by mistake. Erasing removes it completely.</p><form method="post"><input type="hidden" name="action" value="delete"><button type="submit" style="background:none;color:#0f6cbd;border:1px solid #0f6cbd;padding:8px 16px;border-radius:4px;font-size:14px;cursor:pointer">Unsubscribe and erase my address</button></form><p style="margin-top:24px"><a href="${config.site()}/">Back to the site</a></p>`,
       );
     }
 
     if (!subscriber) return html(400, "<p>That unsubscribe link isn't valid.</p>");
+    const form = new URLSearchParams(await request.text());
+    if (form.get("action") === "delete") {
+      await store.deleteSubscriber(id);
+      return redirect("/deleted/");
+    }
     if (subscriber.status !== "unsubscribed") {
       await store.saveSubscriber({ rowKey: id, status: "unsubscribed", unsubscribedAt: new Date().toISOString() });
     }
-    const form = new URLSearchParams(await request.text());
     // Mail apps send the one-click form and expect a plain success, not a redirect.
     if (form.get("List-Unsubscribe") === "One-Click") return { status: 200, body: "Unsubscribed." };
     return redirect("/unsubscribed/");

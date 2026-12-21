@@ -49,6 +49,8 @@ app.http("subscribe", {
       return json(503, { ok: false, message: "Signups are busy right now. Please try again tomorrow." });
     }
 
+    // What the person agreed to is recorded with the signup: which wording they saw, and when. Confirmation by email follows.
+    const consentVersion = typeof body?.consent === "string" ? body.consent.slice(0, 40) : "unknown";
     const confirmToken = store.token();
     await store.saveSubscriber({
       rowKey: id,
@@ -58,6 +60,8 @@ app.http("subscribe", {
       // The unsubscribe token never changes, so an old email's link keeps working.
       unsubToken: existing?.unsubToken ?? store.token(),
       createdAt: existing?.createdAt ?? now.toISOString(),
+      consentVersion,
+      consentAt: now.toISOString(),
       lastConfirmationSentAt: now.toISOString(),
     });
 

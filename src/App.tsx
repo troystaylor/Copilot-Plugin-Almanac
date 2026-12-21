@@ -26,7 +26,7 @@ import { track, trackReferrer } from "./analytics";
 import { usDate, usDateTime } from "./dates";
 import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
-import { SubscribeForm } from "./SubscribeForm";
+import { SubscribeDialog } from "./SubscribeForm";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
 import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType, type Trending } from "./types";
@@ -236,6 +236,7 @@ export function App() {
               </Badge>
             )}
           </span>
+          <SubscribeDialog />
         </div>
       </div>
 
@@ -253,8 +254,6 @@ export function App() {
               <LargeTitle as="h1">Every Copilot plugin, in detail</LargeTitle>
               <Subtitle1 as="p">Browse plugins, connectors and the skills inside them.</Subtitle1>
             </section>
-
-            <SubscribeForm />
 
             {trending && trendingPlugins.length > 0 && !query && !tag && type === "all" && !showRemoved && (
               <section>

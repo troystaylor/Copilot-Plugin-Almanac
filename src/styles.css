@@ -98,10 +98,8 @@ footer p { margin: 0 0 8px; }
   .tree-pane { border-right: 0; border-bottom: 1px solid var(--colorNeutralStroke2); }
 }
 
-.subscribe { margin: 24px 0 8px; padding: 16px 20px; border: 1px solid var(--colorNeutralStroke2); border-radius: var(--borderRadiusLarge); max-width: 560px; }
-.subscribe h2 { display: block; margin: 0 0 4px; }
-.subscribe p { margin: 4px 0; }
-.subscribe-form { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
-.subscribe-form > span { flex: 1 1 220px; }
+.subscribe-form { display: contents; }
+.subscribe-input { width: 100%; margin: 12px 0 4px; }
+.subscribe-consent { display: block; margin: 8px 0; }
 .subscribe-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .subscribe-error { color: var(--colorPaletteRedForeground1); }
