@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:55:38.825Z",
+  "generatedAt": "2026-12-21T22:17:57.303Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -1058,7 +1058,7 @@
       ],
       "skills": [],
       "version": "1.0.0",
-      "updated": "2026-12-21T07:00:43.8305153Z",
+      "updated": "2026-12-21T20:01:05.2536617Z",
       "source": "graph"
     },
     {
@@ -4580,7 +4580,7 @@
       ],
       "skills": [],
       "version": "1.0.1",
-      "updated": "2026-12-18T19:00:26.769799Z",
+      "updated": "2026-12-21T20:00:32.7112389Z",
       "source": "graph"
     },
     {
@@ -8380,7 +8380,7 @@
         }
       ],
       "version": "4.5.2",
-      "updated": "2026-12-21T16:58:40.1107166Z",
+      "updated": "2026-12-21T20:30:54.8792167Z",
       "source": "graph",
       "privacyUrl": "https://www.egnyte.com/corp/privacy_policy.html",
       "termsUrl": "https://www.egnyte.com/corp/terms_of_service.html",
@@ -19165,7 +19165,7 @@
       ],
       "skills": [],
       "version": "1.0.5",
-      "updated": "2026-12-21T15:00:35.4241237Z",
+      "updated": "2026-12-21T20:00:39.9645015Z",
       "source": "graph"
     },
     {
@@ -20592,7 +20592,7 @@
       ],
       "skills": [],
       "version": "1.2.1",
-      "updated": "2026-12-21T13:02:31.6602361Z",
+      "updated": "2026-12-21T20:00:52.2431311Z",
       "source": "graph"
     },
     {
