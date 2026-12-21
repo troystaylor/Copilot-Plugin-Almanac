@@ -10,6 +10,10 @@
 //   MANAGED_IDENTITY      set to 1 so the Graph sync uses the managed identity (the job sets this)
 //   MIN_PLUGINS           smallest plugin count that is accepted as a good sync (default 300)
 //   SKIP_SYNC             set to 1 to publish the files already in public/data (for testing)
+//   DIGEST_TO             comma-separated addresses for the daily change email (leave unset for no email)
+//   DIGEST_FROM           sender address on the Communication Services email domain
+//   ACS_ENDPOINT          https endpoint of the Communication Services resource
+//   DIGEST_BASELINE_REF   git ref to compare against instead of the live branch (for testing the email)
 //
 // Nothing is committed unless the sync succeeds and passes the sanity checks, so a failed or partial sync
 // leaves the live site as it was.
@@ -18,6 +22,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { diffCatalogs, hasChanges, renderDigest, sendDigest, subjectFor } from "./lib/digest.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "public", "data");
@@ -27,6 +32,7 @@ const repo = process.env.GITHUB_REPO ?? "troystaylor/Copilot-Plugin-Almanac";
 const branch = process.env.GITHUB_BRANCH ?? "main";
 const minPlugins = Number(process.env.MIN_PLUGINS ?? 300);
 const author = { name: "Troy Simeon Taylor", email: "44444967+troystaylor@users.noreply.github.com" };
+const digestTo = (process.env.DIGEST_TO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 
 function run(command, args) {
   const r = spawnSync(command, args, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
@@ -117,8 +123,54 @@ async function publish(summary) {
   log(`Committed ${entries.length} changed files to ${repo}@${branch}.`);
 }
 
+/** The catalog as it is in the repo right now, before this run replaces it. */
+async function previousCatalog() {
+  const ref = process.env.DIGEST_BASELINE_REF ?? branch;
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/public/data/catalog.json?ref=${encodeURIComponent(ref)}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github.raw+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "almanac-sync",
+    },
+  });
+  if (!r.ok) throw new Error(`could not read the previous catalog: ${r.status}`);
+  return r.json();
+}
+
+/** Emails what changed since the previous catalog. Sends nothing when nothing changed. */
+async function sendChangeDigest(previous) {
+  const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
+  const changes = diffCatalogs(previous, next);
+  if (!hasChanges(changes)) {
+    log("Digest: no new, updated or removed plugins, so no email.");
+    return;
+  }
+  const date = new Date().toISOString().slice(0, 10);
+  const { html, text } = renderDigest(changes, date, next.generatedAt);
+  await sendDigest({
+    endpoint: process.env.ACS_ENDPOINT,
+    sender: process.env.DIGEST_FROM,
+    recipients: digestTo,
+    subject: subjectFor(changes, date),
+    html,
+    text,
+  });
+  log(`Digest sent to ${digestTo.length} recipients: ${changes.added.length} new, ${changes.updated.length} updated, ${changes.removed.length} removed.`);
+}
+
 async function main() {
   if (!token) throw new Error("GITHUB_PUBLISH_TOKEN is not set.");
+
+  // Read the catalog that is live now, so the digest can say what this run changes.
+  let previous = null;
+  if (digestTo.length) {
+    try {
+      previous = await previousCatalog();
+    } catch (e) {
+      log(`Digest skipped: ${e.message}`);
+    }
+  }
 
   if (process.env.SKIP_SYNC === "1") {
     log("SKIP_SYNC is set; publishing the files already in public/data.");
@@ -131,6 +183,15 @@ async function main() {
   log("Publishing to GitHub...");
   await publish(summary);
   log("Deployed.");
+
+  // The site is already updated, so a failed email must not fail the run.
+  if (previous) {
+    try {
+      await sendChangeDigest(previous);
+    } catch (e) {
+      log(`Digest failed: ${e.message}`);
+    }
+  }
 }
 
 main().catch((e) => {

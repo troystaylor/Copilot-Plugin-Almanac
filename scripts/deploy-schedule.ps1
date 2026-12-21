@@ -9,17 +9,26 @@
     - Microsoft Graph: the CopilotPackages.Read.All application role
     - GitHub: a fine-grained token with Contents read and write on the one repo, stored as a job secret
     - the registry: AcrPull
+    - Communication Services (only with -DigestTo): the "Communication and Email Service Owner" role, so the job can
+      send the daily email of new and updated plugins
 
   Safe to re-run. It rebuilds the image and updates the job in place.
 
 .EXAMPLE
   ./scripts/deploy-schedule.ps1 -Registry acralmanacgkqxhy -GitHubToken $env:ALMANAC_GITHUB_TOKEN
+
+.EXAMPLE
+  ./scripts/deploy-schedule.ps1 -Registry acralmanacgkqxhy -Image almanac-sync:v9 -DigestTo you@example.com,other@example.com
 #>
 param(
   [Parameter(Mandatory)] [string]$Registry,
   # Needed the first time, or to rotate the token. Leave it out on later runs to keep the stored secret.
   [string]$GitHubToken,
   [string]$GitHubRepo = "troystaylor/Copilot-Plugin-Almanac",
+  # Addresses for the daily "new and updated plugins" email. Leave empty to turn the email off.
+  [string[]]$DigestTo = @(),
+  [string]$Communication = "acs-plugin-almanac",
+  [string]$EmailService = "email-plugin-almanac",
   [string]$ResourceGroup = "rg-plugin-almanac",
   [string]$Location = "eastus2",
   [string]$Environment = "cae-plugin-almanac",
@@ -56,6 +65,13 @@ if (-not $envExists) {
 
 $jobExists = Invoke-AzCli containerapp job list -g $ResourceGroup --query "[?name=='$JobName'].name" -o tsv
 $envVars = @("GITHUB_REPO=$GitHubRepo", "GITHUB_PUBLISH_TOKEN=secretref:github-token", "MANAGED_IDENTITY=1", "MIN_PLUGINS=300")
+$acsId = $null
+if ($DigestTo.Count -gt 0) {
+  $acsId = Invoke-AzCli communication show -n $Communication -g $ResourceGroup --query id -o tsv
+  $acsHost = Invoke-AzCli communication show -n $Communication -g $ResourceGroup --query hostName -o tsv
+  $mailDomain = Invoke-AzCli communication email domain show --email-service-name $EmailService -g $ResourceGroup --domain-name AzureManagedDomain --query mailFromSenderDomain -o tsv
+  $envVars += @("DIGEST_TO=$($DigestTo -join ',')", "DIGEST_FROM=DoNotReply@$mailDomain", "ACS_ENDPOINT=https://$acsHost")
+}
 if (-not $jobExists) {
   Write-Host "Creating the job..."
   # A placeholder image lets the job exist before its identity has been granted pull access to the registry.
@@ -76,6 +92,7 @@ function Grant($role, $scope) {
   }
 }
 Grant "AcrPull" $acrId
+if ($acsId) { Grant "Communication and Email Service Owner" $acsId }
 
 # Microsoft Graph application role for the identity.
 $graphSp = Invoke-AzCli ad sp show --id $graphAppId --query id -o tsv
