@@ -87,7 +87,9 @@ const curated = existsSync(curatedPath) ? read(curatedPath).plugins : [];
 const merged = mergeCurated(catalog, curated, (file) => existsSync(join(dist, "curated", "icons", file)));
 // Plugins that have left the catalog stay on the site as history (see scripts/lib/archive.mjs).
 const archivePath = join(dist, "archive", "removed.json");
-const archived = existsSync(archivePath) ? read(archivePath) : [];
+// A product that is still live under the same name is not history, whichever source it now comes from.
+const liveNames = new Set(merged.plugins.map((p) => p.name.trim().toLowerCase()));
+const archived = (existsSync(archivePath) ? read(archivePath) : []).filter((p) => !liveNames.has(p.name.trim().toLowerCase()));
 const { live: plugins, removed } = assignSlugs(merged.plugins, archived);
 write(catalogPath, JSON.stringify({ ...merged, plugins, removed }));
 
@@ -102,6 +104,17 @@ for (const p of [...plugins, ...removed]) {
       path: `/plugins/${p.slug}/`,
       content: pluginContent(p, p.removed ? plugins.find((l) => l.name.toLowerCase() === p.name.toLowerCase()) : undefined),
     }),
+  );
+}
+
+// Addresses that used to be a plugin's page and now belong to a live plugin (public/curated/aliases.json) forward to it.
+const aliasesPath = join(dist, "curated", "aliases.json");
+for (const [from, to] of Object.entries(existsSync(aliasesPath) ? read(aliasesPath) : {})) {
+  if (!plugins.some((p) => p.slug === to)) continue;
+  const target = `${SITE}/plugins/${to}/`;
+  write(
+    join(dist, "plugins", from, "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Moved | Copilot Plugin Almanac</title><link rel="canonical" href="${target}"><meta http-equiv="refresh" content="0; url=/plugins/${to}/"></head><body><p>This page moved to <a href="/plugins/${to}/">${target}</a>.</p></body></html>`,
   );
 }
 

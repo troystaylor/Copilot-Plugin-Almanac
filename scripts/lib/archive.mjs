@@ -6,6 +6,7 @@
 
 const day = (iso) => String(iso ?? "").slice(0, 10);
 const byName = (a, b) => a.name.localeCompare(b.name);
+const nameKey = (name) => String(name ?? "").trim().toLowerCase();
 
 // A sync that returns a fraction of the catalog should not turn the rest into history. Past this many
 // plugins disappearing at once, nothing is archived and the run says so.
@@ -15,13 +16,19 @@ const MAX_SUDDEN_FRACTION = 0.1;
 /**
  * Returns the updated archive, the plugins that just left, and the archived ones that came back.
  * A plugin that comes back (same ID) is taken out of the archive.
+ *
+ * The same product can reappear under a different ID or source, for example a connector that moves between the Graph
+ * catalog and Microsoft Learn. A plugin whose name matches a live one is never archived, and an archived entry whose name
+ * matches a live one is dropped, so a product that is still available is never shown as removed.
  */
 export function updateArchive(previous, next, archive, today) {
   const nextIds = new Set(next.plugins.map((p) => p.id));
-  const returned = archive.filter((p) => nextIds.has(p.id));
-  const kept = archive.filter((p) => !nextIds.has(p.id));
+  const nextNames = new Set(next.plugins.map((p) => nameKey(p.name)));
+  const isLive = (p) => nextIds.has(p.id) || nextNames.has(nameKey(p.name));
+  const returned = archive.filter(isLive);
+  const kept = archive.filter((p) => !isLive(p));
   const known = new Set(kept.map((p) => p.id));
-  const gone = previous.plugins.filter((p) => !nextIds.has(p.id) && !known.has(p.id));
+  const gone = previous.plugins.filter((p) => !isLive(p) && !known.has(p.id));
 
   const suspicious = gone.length > Math.max(MAX_SUDDEN_REMOVALS, previous.plugins.length * MAX_SUDDEN_FRACTION);
   if (suspicious) return { archive, gone, returned: [], suspicious: true };
