@@ -56,8 +56,21 @@ function checkCatalog() {
   return { plugins: plugins.length, skills };
 }
 
+/** fetch that tries again when the connection itself fails, which is not the same as GitHub answering with an error. */
+async function fetchRetry(url, options, attempts = 4) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, options);
+    } catch (e) {
+      if (attempt >= attempts) throw e;
+      log(`Network error talking to GitHub (${e.cause?.code ?? e.cause?.message ?? e.message}); retrying in ${attempt * 2}s.`);
+      await new Promise((r) => setTimeout(r, attempt * 2000));
+    }
+  }
+}
+
 async function github(path, { method = "GET", body } = {}) {
-  const r = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+  const r = await fetchRetry(`https://api.github.com/repos/${repo}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -131,7 +144,7 @@ async function publish(summary) {
 
 /** A JSON file as it is in the repo right now, or null when it does not exist yet. */
 async function repoJson(path, ref) {
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(ref)}`, {
+  const r = await fetchRetry(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(ref)}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github.raw+json",
@@ -226,6 +239,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  log(`Refresh failed: ${e.message}`);
+  log(`Refresh failed: ${e.message}${e.cause ? ` (${e.cause.code ?? e.cause.message})` : ""}`);
   process.exit(1);
 });
