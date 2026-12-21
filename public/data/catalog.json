@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:02:07.278Z",
+  "generatedAt": "2026-12-21T15:31:32.015Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -8324,11 +8324,11 @@
           "folder": "skills/egnyte",
           "name": "egnyte",
           "description": "Work with Egnyte enterprise content - search and browse files, summarize and ask questions about documents, ask Egnyte Agents, manage metadata, create share links, and post comments through the Egnyte MCP server. Triggers for any Egnyte file, folder, search, AI document intelligence, or collaboration task.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/28b871ff-85bf-48a5-9bee-364f2b74d104/64d6883e-0514-5604-b735-e4e59502e0a1/4.5.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/28b871ff-85bf-48a5-9bee-364f2b74d104/64d6883e-0514-5604-b735-e4e59502e0a1/4.5.2",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 12008
+              "size": 12557
             },
             {
               "path": "files/references/agents.md",
@@ -8344,7 +8344,7 @@
             },
             {
               "path": "files/references/collaboration.md",
-              "size": 4321
+              "size": 4530
             },
             {
               "path": "files/references/content-management.md",
@@ -8365,8 +8365,8 @@
           ]
         }
       ],
-      "version": "4.5.1",
-      "updated": "2026-12-11T10:00:39.5169263Z",
+      "version": "4.5.2",
+      "updated": "2026-12-21T15:01:44.0721992Z",
       "source": "graph",
       "privacyUrl": "https://www.egnyte.com/corp/privacy_policy.html",
       "termsUrl": "https://www.egnyte.com/corp/terms_of_service.html",
@@ -8963,7 +8963,7 @@
       ],
       "skills": [],
       "version": "1.0.1",
-      "updated": "2026-12-20T17:00:16.5626804Z",
+      "updated": "2026-12-21T15:00:38.1418031Z",
       "source": "graph"
     },
     {
@@ -10503,6 +10503,30 @@
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_5ee31005-d8c9-26b0-53d0-8e728cb862c9.png"
+    },
+    {
+      "id": "P_4aa82a72-f007-f22a-0557-eee97cd54b12",
+      "name": "Find Your Career",
+      "publisher": "Find Your Career",
+      "publisherType": "partner",
+      "shortDescription": "Search jobs, compare openings and track applications in Copilot.",
+      "description": "Use Find Your Career in Copilot to search job openings from employers’ career sites. Compare pay, locations, requirements and deadlines side by side. Save jobs to your tracker and set up email alerts for new matches. You decide when to apply on the employer’s website. Sign up for a free Find Your Career account or use your existing account. Get started by setting your search preferences. In Copilot, open Find Your Career, select Connect, sign in and approve access. Try asking “Compare two backend engineering jobs in Germany by city and work arrangement.” Free accounts get full details for older jobs and previews for jobs posted in the last seven days. Full details for recent jobs require an…",
+      "tags": [
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "findyourcareer",
+          "displayName": "Find Your Career",
+          "description": "Search current jobs, compare vacancies and track applications.",
+          "mcpServerUrl": "https://findyourcareer.io/mcp/openai",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.2.5",
+      "updated": "2026-12-21T15:03:04.9521724Z",
+      "source": "graph"
     },
     {
       "id": "P_d0ad8bfe-091a-31d3-d809-5c765cc81885",
@@ -12260,6 +12284,45 @@
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_13be5200-5b84-2c9a-1bdf-0e7ae91ad399.png"
+    },
+    {
+      "id": "P_756d1b9e-a4db-01c2-e075-82d2d6f28a0f",
+      "name": "GrantGPT®",
+      "publisher": "GrantExec",
+      "publisherType": "partner",
+      "shortDescription": "Explore funding, manage grant matches, and prepare applications with GrantExec.",
+      "description": "Explore U.S. and federal grant market dashboards, preview funding opportunities, and research foundations and past awards. To use personalized GrantGPT® features, you need an active GrantExec account. Connect your account to review saved matches and deadlines for your organization. Access to personalized grant-writing workflows depends on your GrantExec plan. For help getting started or connecting your account, contact GrantExec support at https://grantexec.com/contact.",
+      "tags": [
+        "Data analytics",
+        "Productivity",
+        "Workflow process management"
+      ],
+      "connectors": [
+        {
+          "id": "grantexec",
+          "displayName": "GrantExec",
+          "description": "Explore grants, market dashboards, foundations and past awards. Connect GrantExec to work with authorized profiles, saved grants, deadlines, matches and applications.",
+          "mcpServerUrl": "https://platform.grantexec.com/grantgpt",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/grantgpt",
+          "name": "grantgpt",
+          "description": "Open the GrantGPT® getting-started guide on request, explore the public U.S. and federal grant market dashboards, preview and search grants, start a GrantExec organization profile, review saved foundations, research past awards, choose from saved grants and matches, check eligibility, and prepare a grant application. Use the funder’s notice and your own materials to build checklists, draft proposal sections and staff résumés, or review a draft before submission.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/98ba8eb6-fbca-49d1-975d-3ae6163779a1/38c091c5-61e1-5fc0-bb82-af0c618e1bc0/1.13.10",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 31375
+            }
+          ]
+        }
+      ],
+      "version": "1.13.10",
+      "updated": "2026-12-21T15:03:17.81606Z",
+      "source": "graph"
     },
     {
       "id": "P_32a7b125-afa3-dd55-b533-b906dd5bd4ab",
@@ -15073,7 +15136,7 @@
         {
           "id": "Kowalah",
           "displayName": "Kowalah",
-          "description": "Your organisation's AI operating model in Kowalah: vision, processes, systems, AI estate, outcomes and opportunities. Sign in with your work email.",
+          "description": "Your organisation's AI operating model in Kowalah: vision, processes, systems, AI estate, outcomes and ideas. Sign in with your work email.",
           "mcpServerUrl": "https://mcp.kowalah.com/api/mcp",
           "authType": "DynamicClientRegistration"
         }
@@ -15083,7 +15146,7 @@
           "folder": "skills/campaign-planning",
           "name": "campaign-planning",
           "description": "How do we plan a campaign that actually moves pipeline? Who it's for, what it says, which channels, what it costs, who does what, and how you'll know it worked. Not for events (`event-programme`), launches (`product-launch`) or small tests (`growth-experiments`). Use for \"plan a campaign\", \"we need a campaign for Q1\", \"write the campaign brief\", \"which channels should we use\", \"how much should we spend on this\", \"why didn't our last campaign work\", \"run this week's campaign tasks\", or \"set up how we plan campaigns\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/79584e91-f3e7-553d-b28d-b4f448df2a0f/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/79584e91-f3e7-553d-b28d-b4f448df2a0f/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15091,7 +15154,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 10638
+              "size": 10592
             }
           ]
         },
@@ -15099,7 +15162,7 @@
           "folder": "skills/churn-reduction",
           "name": "churn-reduction",
           "description": "Which customers are at risk, and what do we do? Run, improve or set up how your team keeps and grows customers, alongside customer success. Spot the ones at risk of leaving and act in time, treat renewal as year-round work, and find who's ready to buy more. Not for a new customer's first weeks (`customer-onboarding`). Use for \"who's at risk of churning\", \"why are customers leaving\", \"what do we send this at-risk customer\", \"set up a health score\", \"renewals are coming up\", \"build a save play\", \"marketing's role in retention\", \"what did churn cost us last quarter\", \"who should we upsell\", \"why don't customers buy more\", \"who owns expansion\", or \"plan a customer roundtable\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/039ee1eb-1ce8-51d7-986e-b72c59992378/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/039ee1eb-1ce8-51d7-986e-b72c59992378/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15107,7 +15170,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 11967
+              "size": 11960
             }
           ]
         },
@@ -15115,91 +15178,11 @@
           "folder": "skills/content-production",
           "name": "content-production",
           "description": "How do we get more good content out without it all going through me? Run, improve or set up how your team takes content from brief to draft, review, approval, publishing, reuse and measurement, with owners, approval gates and reviewer response times. Not for running the website (`website`) or deciding what the messaging is (`positioning-and-messaging`). Use for \"everything waits for my sign-off\", \"set up our content process\", \"write the brief for this piece\", \"review this draft against our voice\", \"turn this webinar into three pieces\", \"our content calendar keeps slipping\", \"who approves what\", or \"which content actually helps pipeline\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/3084dafc-85be-5f3f-a027-29a062f8f99e/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/3084dafc-85be-5f3f-a027-29a062f8f99e/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
               "size": 1686
-            },
-            {
-              "path": "files/SKILL.md",
-              "size": 10775
-            }
-          ]
-        },
-        {
-          "folder": "skills/customer-advocacy",
-          "name": "customer-advocacy",
-          "description": "We need case studies, references and reviews. Who's asking customers? Run, improve or set up how your team finds happy customers, asks them at the right moment, gets their approval, produces the story, and looks after the reference pool so the same customers aren't asked every time, alongside customer success and sales. Not for referrals (`referrals`) or research interviews (`customer-interviews`). Use for \"we need more case studies\", \"sales keeps asking for references\", \"how do we get reviews\", \"which customers would speak for us\", \"write up this customer story\", \"we keep asking the same three customers\", \"set up a customer advocacy programme\", \"find proof for this launch\", \"where do our buyers talk to each other\", \"our review-site page is out of date\", or \"get customers talking about us in their communities\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/aa8a927e-1cb3-5c0c-b12d-bfa98a37c733/1.1.2",
-          "files": [
-            {
-              "path": "files/references/outputs.md",
-              "size": 1855
-            },
-            {
-              "path": "files/SKILL.md",
-              "size": 12251
-            }
-          ]
-        },
-        {
-          "folder": "skills/customer-onboarding",
-          "name": "customer-onboarding",
-          "description": "Why do new customers take so long to get value, and what do we do about it? Run, improve or set up how your team welcomes new customers and gets them to their first result, alongside customer success. Not for customers at risk, renewals or expansion (`churn-reduction`). Use for \"new customers take too long to get going\", \"what should onboarding look like\", \"write our welcome sequence\", \"plan this customer's first 90 days\", \"who owns onboarding, marketing or CS\", \"customers sign and go quiet\", \"what's our time to value\", or \"which new customers are stuck\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/5e8c4632-a09b-5041-b0b0-ccc88d959c34/1.1.2",
-          "files": [
-            {
-              "path": "files/references/outputs.md",
-              "size": 1337
-            },
-            {
-              "path": "files/SKILL.md",
-              "size": 10157
-            }
-          ]
-        },
-        {
-          "folder": "skills/event-programme",
-          "name": "event-programme",
-          "description": "We're running an event. What do we do before, on the day and after, so it turns into pipeline? Plan, run and follow up events, webinars, roundtables and trade shows. Not for a campaign with no event (`campaign-planning`) or replying to one lead (`inbound-response`). Use for \"we've got a stand at a trade show\", \"plan our webinar\", \"who should we invite\", \"how do we follow up these attendees\", \"our events don't produce pipeline\", \"write the event run sheet\", or \"is this event worth it\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/ce2ed963-a7b4-5029-9204-127bdedb6b51/1.1.2",
-          "files": [
-            {
-              "path": "files/references/outputs.md",
-              "size": 1228
-            },
-            {
-              "path": "files/SKILL.md",
-              "size": 9949
-            }
-          ]
-        },
-        {
-          "folder": "skills/inbound-response",
-          "name": "inbound-response",
-          "description": "How fast should we follow up leads, and who does it? Run, improve or set up your team's inbound response and signal follow-up, from the demo request or pricing-page visit to a meeting handed to sales. Not for lead scoring or the agreement with sales (`lead-handoff`), or leads who aren't ready yet (`nurture`). Use for \"our leads go cold\", \"how quickly should we respond\", \"who should own inbound\", \"set up a lead response SLA\", \"sales say we're slow\", \"what do we do with intent signals\", \"reply to this lead\", \"follow up these webinar attendees\", \"triage this week's inbound\", or \"how good is our speed to lead\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/3c135444-78ee-5a00-919e-c634e9c58c46/1.1.2",
-          "files": [
-            {
-              "path": "files/references/outputs.md",
-              "size": 2890
-            },
-            {
-              "path": "files/SKILL.md",
-              "size": 13592
-            }
-          ]
-        },
-        {
-          "folder": "skills/lead-handoff",
-          "name": "lead-handoff",
-          "description": "Sales says our leads are rubbish. What do we do? Run, improve or set up the handoff between marketing and sales, from how leads are scored and what counts as an MQL or SQL to the agreement both teams sign up to and the feedback that comes back. Not for replying to a single lead (`inbound-response`) or leads who aren't ready yet (`nurture`). Use for \"sales won't follow up our leads\", \"what should count as an MQL\", \"fix our lead scoring\", \"we need an SLA with sales\", \"why are so many leads rejected\", \"what happens to leads sales doesn't want\", or \"prep me for the marketing and sales alignment meeting\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/3344368a-fd0d-5952-9e20-769e80589dbf/1.1.2",
-          "files": [
-            {
-              "path": "files/references/outputs.md",
-              "size": 1491
             },
             {
               "path": "files/SKILL.md",
@@ -15208,10 +15191,90 @@
           ]
         },
         {
+          "folder": "skills/customer-advocacy",
+          "name": "customer-advocacy",
+          "description": "We need case studies, references and reviews. Who's asking customers? Run, improve or set up how your team finds happy customers, asks them at the right moment, gets their approval, produces the story, and looks after the reference pool so the same customers aren't asked every time, alongside customer success and sales. Not for referrals (`referrals`) or research interviews (`customer-interviews`). Use for \"we need more case studies\", \"sales keeps asking for references\", \"how do we get reviews\", \"which customers would speak for us\", \"write up this customer story\", \"we keep asking the same three customers\", \"set up a customer advocacy programme\", \"find proof for this launch\", \"where do our buyers talk to each other\", \"our review-site page is out of date\", or \"get customers talking about us in their communities\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/aa8a927e-1cb3-5c0c-b12d-bfa98a37c733/1.3.0",
+          "files": [
+            {
+              "path": "files/references/outputs.md",
+              "size": 1855
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 12245
+            }
+          ]
+        },
+        {
+          "folder": "skills/customer-onboarding",
+          "name": "customer-onboarding",
+          "description": "Why do new customers take so long to get value, and what do we do about it? Run, improve or set up how your team welcomes new customers and gets them to their first result, alongside customer success. Not for customers at risk, renewals or expansion (`churn-reduction`). Use for \"new customers take too long to get going\", \"what should onboarding look like\", \"write our welcome sequence\", \"plan this customer's first 90 days\", \"who owns onboarding, marketing or CS\", \"customers sign and go quiet\", \"what's our time to value\", or \"which new customers are stuck\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/5e8c4632-a09b-5041-b0b0-ccc88d959c34/1.3.0",
+          "files": [
+            {
+              "path": "files/references/outputs.md",
+              "size": 1337
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 10150
+            }
+          ]
+        },
+        {
+          "folder": "skills/event-programme",
+          "name": "event-programme",
+          "description": "We're running an event. What do we do before, on the day and after, so it turns into pipeline? Plan, run and follow up events, webinars, roundtables and trade shows. Not for a campaign with no event (`campaign-planning`) or replying to one lead (`inbound-response`). Use for \"we've got a stand at a trade show\", \"plan our webinar\", \"who should we invite\", \"how do we follow up these attendees\", \"our events don't produce pipeline\", \"write the event run sheet\", or \"is this event worth it\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/ce2ed963-a7b4-5029-9204-127bdedb6b51/1.3.0",
+          "files": [
+            {
+              "path": "files/references/outputs.md",
+              "size": 1228
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 9903
+            }
+          ]
+        },
+        {
+          "folder": "skills/inbound-response",
+          "name": "inbound-response",
+          "description": "How fast should we follow up leads, and who does it? Run, improve or set up your team's inbound response and signal follow-up, from the demo request or pricing-page visit to a meeting handed to sales. Not for lead scoring or the agreement with sales (`lead-handoff`), or leads who aren't ready yet (`nurture`). Use for \"our leads go cold\", \"how quickly should we respond\", \"who should own inbound\", \"set up a lead response SLA\", \"sales say we're slow\", \"what do we do with intent signals\", \"reply to this lead\", \"follow up these webinar attendees\", \"triage this week's inbound\", or \"how good is our speed to lead\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/3c135444-78ee-5a00-919e-c634e9c58c46/1.3.0",
+          "files": [
+            {
+              "path": "files/references/outputs.md",
+              "size": 2890
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 13575
+            }
+          ]
+        },
+        {
+          "folder": "skills/lead-handoff",
+          "name": "lead-handoff",
+          "description": "Sales says our leads are rubbish. What do we do? Run, improve or set up the handoff between marketing and sales, from how leads are scored and what counts as an MQL or SQL to the agreement both teams sign up to and the feedback that comes back. Not for replying to a single lead (`inbound-response`) or leads who aren't ready yet (`nurture`). Use for \"sales won't follow up our leads\", \"what should count as an MQL\", \"fix our lead scoring\", \"we need an SLA with sales\", \"why are so many leads rejected\", \"what happens to leads sales doesn't want\", or \"prep me for the marketing and sales alignment meeting\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/3344368a-fd0d-5952-9e20-769e80589dbf/1.3.0",
+          "files": [
+            {
+              "path": "files/references/outputs.md",
+              "size": 1491
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 10763
+            }
+          ]
+        },
+        {
           "folder": "skills/marketing-plan",
           "name": "marketing-plan",
           "description": "How do we build next quarter's plan so finance will back it? Run, improve or set up the team's marketing plan, from the number you're asked to deliver to the channels, budget and people that get you there, and the assumptions finance will test. Not for the regular read of where you are against the plan (`pipeline-review`). Use for \"build our Q1 plan\", \"how much pipeline can we deliver with this budget\", \"finance wants a plan by Friday\", \"where should we spend next quarter\", \"we've been given a bigger number\", \"work back from the target\", \"defend our budget\", \"where are we on budget\", \"what's unspent\", or \"re-plan because we're behind\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/54509e9f-2b21-51ad-b826-37bd92c3b5a4/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/54509e9f-2b21-51ad-b826-37bd92c3b5a4/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15219,7 +15282,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 10475
+              "size": 10444
             }
           ]
         },
@@ -15227,7 +15290,7 @@
           "folder": "skills/marketing-team-context",
           "name": "marketing-team-context",
           "description": "What Kowalah knows about you and your team, so nobody has to explain it twice. Starts with three questions (your role, the number you're measured on, your top project) and fills in the rest only as the work needs it, such as what you sell and to whom, who owns what and your tools. Not for getting the top project done (`top-project`) or for positioning and messaging (`positioning-and-messaging`). Use for \"set up my team\", \"here's what we do\", \"what do you know about my team\", \"update our context\", \"we've hired someone\", \"we've changed CRM\", \"our target changed\", or when Kowalah has just been connected.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/bc701f41-de75-5d35-811c-d2cd6af1913d/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/bc701f41-de75-5d35-811c-d2cd6af1913d/1.3.0",
           "files": [
             {
               "path": "files/references/connecting.md",
@@ -15239,7 +15302,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 9756
+              "size": 10593
             }
           ]
         },
@@ -15247,7 +15310,7 @@
           "folder": "skills/nurture",
           "name": "nurture",
           "description": "What do we do with leads who aren't ready? Run, improve or set up nurture for people who fit but aren't buying yet, from who goes in and what they receive to what brings them back to sales. Not for the first reply to a new lead (`inbound-response`) or what counts as an MQL (`lead-handoff`). Use for \"what do we do with leads that aren't ready\", \"our nurture emails don't work\", \"build a nurture programme\", \"what should we send this lead\", \"how do we re-engage old leads\", \"when should a nurtured lead go back to sales\", or \"our database is full of people we never talk to\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/296dcdc0-2b8d-5f41-967e-4a18d54917f4/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/296dcdc0-2b8d-5f41-967e-4a18d54917f4/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15255,7 +15318,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 9620
+              "size": 9529
             }
           ]
         },
@@ -15263,11 +15326,11 @@
           "folder": "skills/outcomes",
           "name": "outcomes",
           "description": "Put your name on a win. Record and report what your team's work with AI has actually delivered, such as hours saved, meetings booked, pipeline won or a faster response, against the goal it counts towards, so you can show it to your CMO. Not for the pipeline review itself (`pipeline-review`). Use for \"log that win\", \"we're saving 5 hours a week on this\", \"that signal turned into a meeting\", \"what has AI done for my team\", \"what has this agent delivered\", \"how are we tracking against our number\", \"I need results for my QBR\", or checking a claimed result before it goes in a board pack.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/03b3cb46-4cbe-5177-898c-1f2b18c8b673/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/03b3cb46-4cbe-5177-898c-1f2b18c8b673/1.3.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 6332
+              "size": 6604
             }
           ]
         },
@@ -15275,7 +15338,7 @@
           "folder": "skills/pipeline-review",
           "name": "pipeline-review",
           "description": "Where are we against plan, and what do we do about it? Run, improve or set up the team's regular pipeline review, from the numbers against target to the decisions that close the gap. Not for building next quarter's plan (`marketing-plan`) or testing new tactics (`growth-experiments`). Use for \"are we on track for the quarter\", \"prep my pipeline review\", \"where's the gap\", \"which channels are working\", \"what should we do to hit the number\", \"build our weekly marketing report\", \"why is pipeline down\", \"what do I tell the CMO on Monday\", \"prep our QBR\", or \"write the board update for marketing\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/267a0276-d46f-5c5f-b253-dbf9303e7d94/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/267a0276-d46f-5c5f-b253-dbf9303e7d94/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15283,7 +15346,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 10617
+              "size": 10552
             }
           ]
         },
@@ -15291,7 +15354,7 @@
           "folder": "skills/positioning-and-messaging",
           "name": "positioning-and-messaging",
           "description": "Is everyone saying the same thing about us? Run, improve or set up your positioning and messaging, from the one line that says what you do and for whom to the pillars, proof points, voice and claims you never make, kept in one place the whole team and every skill reads. Not for why deals are lost (`win-loss-and-competitors`) or a customer interview programme (`customer-interviews`). Use for \"write our positioning\", \"build a messaging house\", \"our website, sales deck and ads all say different things\", \"what's our tone of voice\", \"check this copy is on message\", \"what claims can we make\", \"a new competitor launched, do we need to change our messaging\", or \"update our positioning\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/6917f76b-bc5a-5ffc-835d-a5a91232397f/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/6917f76b-bc5a-5ffc-835d-a5a91232397f/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15299,7 +15362,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 11101
+              "size": 11090
             }
           ]
         },
@@ -15307,7 +15370,7 @@
           "folder": "skills/product-launch",
           "name": "product-launch",
           "description": "We're launching something next month. What needs to happen, who does it, and how do we make sure sales and customers actually use it? Plan and run a product or feature launch from positioning to the first results. Not for the sales assets on their own (`sales-plays`) or a campaign with nothing launching (`campaign-planning`). Use for \"we're launching next month\", \"write the launch brief\", \"plan the launch\", \"how big should this launch be\", \"sales don't know about the new feature\", \"write the launch announcement\", or \"our last launch fell flat\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/caafa30b-b52c-5c49-98a8-1df097829adf/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/caafa30b-b52c-5c49-98a8-1df097829adf/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15315,31 +15378,31 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 9997
+              "size": 9951
             }
           ]
         },
         {
-          "folder": "skills/raise-opportunity",
-          "name": "raise-opportunity",
+          "folder": "skills/raise-idea",
+          "name": "raise-idea",
           "description": "Raise an idea for where AI could help your team, properly. Check what already exists, say what it would move, score it, and put it on your organisation's backlog for triage. Not for testing a growth idea yourself (`growth-experiments`). Use for \"I've got an idea\", \"we should look into\", \"can we get help with\", \"raise this with Kowalah\", \"log this for later\", or when a process review turns up a gap someone wants to act on.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/42a00d41-df5c-5574-9788-d1bbd4092586/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/ba9f3b25-44b7-554b-8044-36419af99efd/1.3.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5250
+              "size": 5287
             }
           ]
         },
         {
-          "folder": "skills/spot-opportunities",
-          "name": "spot-opportunities",
-          "description": "Talk through your team's work and find where AI would actually help you hit your number, starting from what you already run and what already exists, not generic advice. Not for getting your top project done (`top-project`), or work that has its own skill, such as `inbound-response`. Use for \"where could AI help my team\", \"what should we be using AI for\", \"my team's drowning, what can we take off them\", \"what should I automate first\", \"the CEO wants an AI plan for marketing\", or when someone has been asked to find AI opportunities and doesn't know where to start.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/6e87e523-90ea-5a01-9609-542f54915923/1.1.2",
+          "folder": "skills/spot-ideas",
+          "name": "spot-ideas",
+          "description": "Talk through your team's work and find where AI would actually help you hit your number, starting from what you already run and what already exists, not generic advice. Not for getting your top project done (`top-project`), or work that has its own skill, such as `inbound-response`. Use for \"where could AI help my team\", \"what should we be using AI for\", \"my team's drowning, what can we take off them\", \"what should I automate first\", \"the CEO wants an AI plan for marketing\", or when someone has been asked to find where AI could help and doesn't know where to start.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/11abcfd9-4da3-5376-885b-8a3a73ed48fa/1.3.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5769
+              "size": 5882
             }
           ]
         },
@@ -15347,7 +15410,7 @@
           "folder": "skills/target-accounts",
           "name": "target-accounts",
           "description": "How do we run a programme for our top accounts? Which accounts, who in each, what we say, and how marketing and sales work them together. Not for following up a single signal or hand-raiser (`inbound-response`) or a campaign to a wider audience (`campaign-planning`). Use for \"pick our target accounts\", \"set up ABM\", \"which accounts should we focus on\", \"build the account list\", \"plan plays for our top accounts\", \"which target accounts are showing intent\", \"what's happening in our target accounts this week\", or \"our account-based programme isn't working\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/a7c60cb4-cd6c-5f4b-ba3b-641dc1f75c6e/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/a7c60cb4-cd6c-5f4b-ba3b-641dc1f75c6e/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15355,7 +15418,7 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 9981
+              "size": 9935
             }
           ]
         },
@@ -15363,19 +15426,27 @@
           "folder": "skills/top-project",
           "name": "top-project",
           "description": "What's the one thing I can help you with? Start here. Tell it the project at the top of your list, such as a campaign, an event, leads going cold, next year's plan or a board update, and it gets to work, bringing in your team's context, what good teams do, benchmarks with their source, templates your organisation has already proven and the right skill for the job. Not for a job you've already named that has its own skill, such as `campaign-planning` or `inbound-response`. Use for \"what can you help with\", \"help me get started\", \"here's what I'm working on\", \"I've got this to do this week\", \"where do I start\", \"what should I do first\", or when Kowalah has just been connected.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/1567329d-1eb5-5448-9f12-ab2cccf0279b/1.1.2",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/1567329d-1eb5-5448-9f12-ab2cccf0279b/1.3.0",
           "files": [
             {
+              "path": "files/references/diagrams.md",
+              "size": 3914
+            },
+            {
+              "path": "files/references/project-kit.md",
+              "size": 4732
+            },
+            {
               "path": "files/SKILL.md",
-              "size": 6860
+              "size": 10885
             }
           ]
         },
         {
           "folder": "skills/website",
           "name": "website",
-          "description": "Who owns the website, and is it doing its job? Run, improve or set up how your team owns and changes the website, from who owns which pages and how change requests come in to a monthly review of what converts, what's stale and what no longer matches your positioning. Not for writing the content (`content-production`) or deciding the messaging (`positioning-and-messaging`). Use for \"who owns the website\", \"everyone wants changes to the site\", \"our website's out of date\", \"set up how we handle website requests\", \"review the website this month\", \"does our site match our messaging\", or \"where should our case studies and tools live on the site\".",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/5d9bb5c7-f620-5773-8482-e8be0dd0d3e5/1.1.2",
+          "description": "Who owns the website, and is it doing its job? Run, improve or set up how your team owns and changes the website, from who owns which pages and how change requests come in to a monthly review of what converts, what's stale and what no longer matches your positioning. Not for writing the content (`content-production`) or deciding the messaging (`positioning-and-messaging`). Use for \"who owns the website\", \"everyone wants changes to the site\", \"our website's out of date\", \"set up how we handle website requests\", \"review the website this month\", \"does our site match our messaging\", or \"where should our case studies and tools live on the site\", or \"we need to rebuild our website\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/311f4638-5395-4c43-bc92-76b6a85274b9/5d9bb5c7-f620-5773-8482-e8be0dd0d3e5/1.3.0",
           "files": [
             {
               "path": "files/references/outputs.md",
@@ -15383,13 +15454,13 @@
             },
             {
               "path": "files/SKILL.md",
-              "size": 10509
+              "size": 11278
             }
           ]
         }
       ],
-      "version": "1.1.2",
-      "updated": "2026-12-08T14:02:00.4137227Z",
+      "version": "1.3.0",
+      "updated": "2026-12-21T14:02:28.4231671Z",
       "source": "graph",
       "privacyUrl": "https://www.kowalah.com/privacy-policy",
       "termsUrl": "https://www.kowalah.com/terms-and-conditions",
@@ -19062,8 +19133,8 @@
       "name": "Mighty",
       "publisher": "Mighty-Maestro",
       "publisherType": "partner",
-      "shortDescription": "Turn your learning idea into a reusable interactive or an entire course with Microsoft 365 Copilot",
-      "description": "Mighty brings interactive e-learning creation into Microsoft 365 Copilot. Describe the activity or course you need, and Copilot builds it in your Mighty account, ready to refine, release and publish. What you can do from Copilot Build Studio blocks. Describe an interaction, such as flip cards, a branching scenario, a drag-and-drop activity or a knowledge check, and Copilot builds it as a Mighty Studio block, complete with a form your authors use to fill in their own content. Edit and release blocks. Find one of your blocks by name, ask for changes in plain language, and release a new version when it's ready for courses. Draft full courses. Share the topic, audience and learning goals, and…",
+      "shortDescription": "Build Mighty Studio blocks and courses from Microsoft 365 Copilot",
+      "description": "Mighty connects Microsoft 365 Copilot to your Mighty account so you can build learning interactives without leaving Copilot. What you can do in Copilot - Build a Studio block. Describe an interaction, such as flip cards, a scenario, a drag-and-drop activity or a knowledge check, and Copilot builds it as a Mighty Studio block, with a form your authors use to fill in the content. Copilot gives you a link to open it in Mighty Studio. - Edit a Studio block. Find one of your blocks by name, ask for changes, and Copilot updates its draft. Release it when it's ready for courses. - Build a course. Describe the topic, audience and learning goals, and Copilot drafts a course in Mighty with lessons…",
       "tags": [
         "Content management",
         "Productivity",
@@ -19080,7 +19151,7 @@
       ],
       "skills": [],
       "version": "1.0.5",
-      "updated": "2026-12-18T18:02:05.6174923Z",
+      "updated": "2026-12-21T15:00:35.4241237Z",
       "source": "graph"
     },
     {
@@ -20490,8 +20561,8 @@
       "name": "Multi Mail",
       "publisher": "Lumman Ltd",
       "publisherType": "partner",
-      "shortDescription": "Gmail, Outlook, Hotmail, Microsoft 365 and iCloud mail in Microsoft 365 Copilot.",
-      "description": "Multi Mail puts all your email accounts in Microsoft 365 Copilot at once. It works with Gmail, Outlook, Hotmail, Microsoft 365, iCloud and other mailboxes. Your work and personal mail sit side by side, and one search covers all of them. Ask Copilot what needs your attention across all your inboxes this week. Ask it to find the invoice your accountant sent and summarise the PDF, or to draft a reply from your personal address. You choose what Multi Mail may do in each mailbox. With sending off, Copilot can only write drafts. Multi Mail never deletes mail for good, blocks hidden commands in your mail, and keeps no copy of it. It is made by Lumman Ltd in London, a publisher that Microsoft has…",
+      "shortDescription": "Professional services firms answer Gmail and Outlook mail in Microsoft Copilot.",
+      "description": "Multi Mail puts all your email accounts in Microsoft Copilot at once. It works with Gmail, Outlook, Hotmail, Microsoft 365, iCloud and other mailboxes. Your work and personal mail sit side by side, and one search covers all of them. Ask Copilot what needs your attention across all your inboxes this week. Ask it to find the invoice your accountant sent and summarise the PDF, or to draft a reply from your personal address. You choose what Multi Mail may do in each mailbox. With sending off, Copilot can only write drafts. Multi Mail never deletes mail for good, blocks hidden commands in your mail, and keeps no copy of it. It is made by Lumman Ltd in London, a publisher that Microsoft has…",
       "tags": [
         "Collaboration",
         "Productivity"
@@ -20506,8 +20577,8 @@
         }
       ],
       "skills": [],
-      "version": "1.2.0",
-      "updated": "2026-12-18T01:01:01.8778443Z",
+      "version": "1.2.1",
+      "updated": "2026-12-21T13:02:31.6602361Z",
       "source": "graph"
     },
     {
@@ -21817,8 +21888,8 @@
       "name": "OpenLandscape",
       "publisher": "OpenLandscape",
       "publisherType": "partner",
-      "shortDescription": "Drug pipelines, clinical trials and catalysts, every answer linked to its source",
-      "description": "OpenLandscape gives Microsoft 365 Copilot up-to-date drug-pipeline and clinical-trial data, so you can ask about any disease, target, drug or company and get an answer with a link to the source for every row. Data comes from public sources in the US and the EU: ClinicalTrials.gov, the EU Clinical Trials Information System (CTIS), openFDA, the European Medicines Agency and company filings. Each row links to the record it came from, so you can check it there. Drug names are merged across codes and brands (for example mazdutide = LY3305677 = IBI362), so a search for any name finds the same drug. Use it in Copilot Chat, Researcher, Word, Excel, PowerPoint and Outlook to: Map every drug in a…",
+      "shortDescription": "Find drugs in development, see who’s developing them and track clinical trials.",
+      "description": "OpenLandscape helps you find drugs in development, see which companies are developing them and track clinical trials directly in Microsoft 365 Copilot. Ask a question about a disease, drug, target or company and get a structured answer with links to the original sources. What you can do with OpenLandscape Find drugs in development for a specific disease or target. Explore a company's drug pipeline and compare it with competitors. Look up a drug's development stage, mechanism of action, other names and approvals. Find clinical trials by drug, sponsor, phase, country or status. Track upcoming trial milestones and regulatory decisions. Identify which companies and research sites are running…",
       "tags": [
         "Data analytics",
         "Reference"
@@ -21827,14 +21898,14 @@
         {
           "id": "openlandscape",
           "displayName": "OpenLandscape",
-          "description": "Drug pipelines, clinical trials and catalysts, every answer linked to its source",
+          "description": "Compare drug pipelines, trial sponsors and upcoming milestones with sources.",
           "mcpServerUrl": "https://openlandscape.app/mcp",
           "authType": "OAuthPluginVault"
         }
       ],
       "skills": [],
-      "version": "1.0.1",
-      "updated": "2026-12-03T12:00:28.0179773Z",
+      "version": "1.0.2",
+      "updated": "2026-12-21T13:02:04.6161777Z",
       "source": "graph",
       "privacyUrl": "https://openlandscape.app/privacy",
       "termsUrl": "https://openlandscape.app/terms",
@@ -28266,7 +28337,7 @@
           "folder": "skills/share-expert-feedback",
           "name": "share-expert-feedback",
           "description": "Review a tuning skill already saved in a tuning environment, its evaluation criteria and selected results. Use for /share-expert-feedback, a named saved-skill or agent review, an owner's prefilled review request, or a selected saved result. Collect expert judgment and propose changes or no change. Also use for saved-skill coverage, missing-example worksheets, evaluation criteria quality and selected new-prompt proposals. Starts no run or evaluation and changes nothing in the tuning environment. Local draft review stays with share-expert-knowledge. Sending feedback needs exact-content and destination approval.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9c436bf5-87ed-48f6-9674-ad7ac28f0732/98d549d5-e6e6-5485-b50f-be430b0fe647/1.1.35",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9c436bf5-87ed-48f6-9674-ad7ac28f0732/98d549d5-e6e6-5485-b50f-be430b0fe647/1.1.36",
           "files": [
             {
               "path": "files/references/review-examples.md",
@@ -28294,7 +28365,7 @@
           "folder": "skills/share-expert-knowledge",
           "name": "share-expert-knowledge",
           "description": "Capture how someone works through an adaptive interview, a selected document or a narrated case. Create and review a useful workflow playbook; optionally make it reusable. Use for interviewing, documenting expertise, correcting local work, workflow suggestions, or help making selected data usable. Also handles explicitly requested invitation-chat reads and replies. Review of a skill already saved for an agent belongs to share-expert-feedback. Sharing selected material or a direct contribution belongs to submit-expertise.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9c436bf5-87ed-48f6-9674-ad7ac28f0732/2c216661-4693-569c-ad0f-140d3dbbc980/1.1.35",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9c436bf5-87ed-48f6-9674-ad7ac28f0732/2c216661-4693-569c-ad0f-140d3dbbc980/1.1.36",
           "files": [
             {
               "path": "files/references/capture-boundaries.md",
@@ -28350,7 +28421,7 @@
           "folder": "skills/submit-expertise",
           "name": "submit-expertise",
           "description": "Share selected expertise, documents or feedback, return a complete reusable contribution bundle, or continue a requested or explicitly accepted canonical tuning environment save. Use for sharing a contribution, sending selected material, returning an already-saved skill reference, or saving selected content to a tuning environment. Direct writes use the KServing connector's actual write tools, require exact-effect approval and verify actual readback. Nothing is sent or saved merely because material was reviewed.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9c436bf5-87ed-48f6-9674-ad7ac28f0732/d5965ac4-9ccc-5422-90d5-e91b452b81b0/1.1.35",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9c436bf5-87ed-48f6-9674-ad7ac28f0732/d5965ac4-9ccc-5422-90d5-e91b452b81b0/1.1.36",
           "files": [
             {
               "path": "files/references/contribution-files.md",
@@ -28383,8 +28454,8 @@
           ]
         }
       ],
-      "version": "1.1.35",
-      "updated": "2026-12-10T22:01:12.1670663Z",
+      "version": "1.1.36",
+      "updated": "2026-12-21T15:03:59.7693103Z",
       "source": "graph"
     },
     {
@@ -30343,6 +30414,55 @@
       "iconUrl": "/data/icons/P_ca980305-d2b2-e91f-ea88-dddb101663d3.png"
     },
     {
+      "id": "P_e38547f5-b329-36a2-1e6f-0918b977bef6",
+      "name": "systolics",
+      "publisher": "systolics GmbH",
+      "publisherType": "partner",
+      "shortDescription": "Query practice KPIs from systolics live or turn them into Excel reports.",
+      "description": "With systolics, you ask questions about the KPIs of your medical practice, medical care center or practice group directly in Microsoft Copilot, in natural language. Copilot answers with live data from your systolics analytics platform. Get started and support New to systolics? Request access or book a demo: https://systolics.de/#kontakt Help and support: hi@systolics.de SYSTOLICS add-in for Excel: https://systolics.de/systolics-fuer-excel/ Who it is for Practice owners, practice managers, controlling teams and the management of medical care centers and practice groups that use systolics. Features Query KPIs: revenue, services, patients and other KPIs by period, provider, fee schedule, age…",
+      "tags": [
+        "Data analytics"
+      ],
+      "connectors": [
+        {
+          "id": "systolics-mcp",
+          "displayName": "systolics MCP Server",
+          "description": "Read-only live access to systolics analytics data via a secure MCP connector.",
+          "mcpServerUrl": "https://mcp.services.systolics.de/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/systolics-assistant",
+          "name": "systolics-assistant",
+          "description": "Use when the user asks about systolics analytics: cubes (Analysemodelle), measures (Kennzahlen), dimensions (Dimensionen), cube queries, SQL previews, data entities, or organization/user context. Trigger on requests like \"list cubes\", \"show cube details for Leistungen\", \"which measures exist\", \"query revenue by month\", \"show me the SQL\", \"list data entities\", \"Cubes auflisten\", \"Kennzahlen anzeigen\". Backed by the read-only \"systolics-mcp\" connector.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/8e1edb7a-9ccd-4884-8338-cffb90700dec/0428c8ff-1efe-5135-a3f6-f15357d18135/1.0.11",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 7810
+            }
+          ]
+        },
+        {
+          "folder": "skills/systolics-excel",
+          "name": "systolics-excel",
+          "description": "Erklärt und nutzt das SYSTOLICS Add-in für Excel: die Formeln SYSTOLICS.KPI, SYSTOLICS.TABLE, SYSTOLICS.FILTER(S), LIST und ORDER, ihre Cube-Query-Logik und die systolics-Kennzahlen (Cubes Leistungen, Patient, Termine …). Verwenden, wenn jemand eine SYSTOLICS-Formel schreiben, erklären oder debuggen will (#NAME?, „Nicht eingeloggt“, leere Zelle, N/A, falsche Zahlen, Cache), eine Berichtsanforderung (Umsatz je Behandler, Monatsverlauf, Top-Ziffern, Vorjahresvergleich, KPI-Übersicht, Diagramm) in Excel-Formeln übersetzen will oder Praxis-Kennzahlen in Excel braucht.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/8e1edb7a-9ccd-4884-8338-cffb90700dec/dd822bc6-d5b0-555b-bcd1-f785ac9c494a/1.0.11",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 55488
+            }
+          ]
+        }
+      ],
+      "version": "1.0.11",
+      "updated": "2026-12-21T15:00:55.7928163Z",
+      "source": "graph"
+    },
+    {
       "id": "P_0a9158e0-aece-1ce0-3722-ba392b8f7a2c",
       "name": "Sytex",
       "publisher": "SytexAI",
@@ -30481,6 +30601,31 @@
       "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_9726b136-f379-20db-ae6c-1078622991c1.png"
+    },
+    {
+      "id": "P_1d572501-1b09-fe21-146d-1886df2d3644",
+      "name": "TapBits",
+      "publisher": "Pepebits",
+      "publisherType": "partner",
+      "shortDescription": "Ask Microsoft Copilot about your TapBits loyalty card: visits, regulars and rewards owed.",
+      "description": "TapBits is a digital loyalty card for small shops: cafés, bakeries, barbers and other local businesses. Customers keep the card in Apple Wallet or Google Wallet and collect stamps or points with a QR code or an NFC tap. The TapBits app is optional. With this agent, a shop owner asks Microsoft 365 Copilot about their own shops in their own words, with the same figures as the TapBits panel: How many customers came, how many are new and how many come back, by day, hour and weekday, compared with the period before. Customer groups: new, frequent, close to a reward, at risk or lost, and how many come back after their first visit, month by month. What the shop owes right now: rewards ready, cards…",
+      "tags": [
+        "Productivity",
+        "Sales marketing"
+      ],
+      "connectors": [
+        {
+          "id": "tapbitsConnector",
+          "displayName": "TapBits",
+          "description": "Live figures of the user's own TapBits loyalty card shops (cafés, bakeries, barbers and other small shops): visits and returning customers by day, hour and weekday against the period before; customer groups (new, frequent, close to a reward, at risk, lost) and return by signup month; rewards ready, cards on the way and unspent balance; the card rules, rewards, gifts and opening hours; the offers and notices sent and how many customers came back; the links to share the card. Counts and totals only, no customer names or contact details. It can also save a draft offer or a hidden menu in the TapBits panel for the owner to review.",
+          "mcpServerUrl": "https://tapbits.app/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.1.0",
+      "updated": "2026-12-21T15:00:19.0642063Z",
+      "source": "graph"
     },
     {
       "id": "P_0ec5a2a3-1add-0267-375d-ddf631ef5d17",
@@ -31490,6 +31635,32 @@
       "privacyUrl": "https://www.upply.com/en/privacy-policy",
       "termsUrl": "https://www.upply.com/en/terms-and-conditions",
       "iconUrl": "/data/icons/P_04f9a103-d37a-8381-1f0c-e3f4d0ce0857.png"
+    },
+    {
+      "id": "P_1f3f3719-1f27-f368-d451-31a9a387ea27",
+      "name": "Uptale MCP",
+      "publisher": "Uptale.io",
+      "publisherType": "partner",
+      "shortDescription": "Build and edit Uptale immersive training experiences from Microsoft Copilot.",
+      "description": "Uptale is the platform to build immersive training in a matter of hours and deploy it to frontline teams. With Uptale for Microsoft 365 Copilot, Microsoft Copilot works in your Uptale workspaces as you would in the Uptale editor. Ask Microsoft Copilot to: - find and review your workspaces and experiences, scene by scene; - create an experience and its scenes, then add tags such as information panels, quizzes, navigation and media; - add tag rules, objectives, skills and stars to score learners; - upload 360 videos, images and sounds, and generate narration with text to speech; - translate an experience into one of its languages. Data and access: Microsoft Copilot only sees and changes what…",
+      "tags": [
+        "Productivity",
+        "Content management",
+        "Utilities tools"
+      ],
+      "connectors": [
+        {
+          "id": "uptale",
+          "displayName": "Uptale",
+          "description": "Reads and edits the Uptale immersive training experiences of the signed-in user: workspaces, experiences, scenes, tags, tag rules, objectives, skills, stars, media and languages.",
+          "mcpServerUrl": "https://mcp.uptale.io/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.6",
+      "updated": "2026-12-21T15:01:08.5664038Z",
+      "source": "graph"
     },
     {
       "id": "P_42a49647-860b-3cf1-3d4a-129d645e0c7c",
