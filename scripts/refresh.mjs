@@ -19,13 +19,15 @@
 // leaves the live site as it was.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { updateArchive } from "./lib/archive.mjs";
 import { diffCatalogs, hasChanges, renderDigest, sendDigest, subjectFor } from "./lib/digest.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "public", "data");
+const archiveFile = join(root, "public", "archive", "removed.json");
 const log = (msg) => console.log(`[${new Date().toISOString()}] ${msg}`);
 const token = process.env.GITHUB_PUBLISH_TOKEN;
 const repo = process.env.GITHUB_REPO ?? "troystaylor/Copilot-Plugin-Almanac";
@@ -72,9 +74,10 @@ async function github(path, { method = "GET", body } = {}) {
 
 const gitBlobSha = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 
-/** Local files that belong in the repo, keyed by repo path: the catalog and its logos. */
+/** Local files that belong in the repo, keyed by repo path: the catalog, its logos and, when this run made one, the archive. */
 function localFiles() {
   const files = new Map([["public/data/catalog.json", readFileSync(join(dataDir, "catalog.json"))]]);
+  if (existsSync(archiveFile)) files.set("public/archive/removed.json", readFileSync(archiveFile));
   for (const f of readdirSync(join(dataDir, "icons"))) {
     files.set(`public/data/icons/${f}`, readFileSync(join(dataDir, "icons", f)));
   }
@@ -89,7 +92,9 @@ async function publish(summary) {
   if (baseTree.truncated) throw new Error("The repo tree is too large to compare. Not publishing.");
 
   const remote = new Map(
-    baseTree.tree.filter((e) => e.type === "blob" && e.path.startsWith("public/data/")).map((e) => [e.path, e.sha]),
+    baseTree.tree
+      .filter((e) => e.type === "blob" && (e.path.startsWith("public/data/") || e.path === "public/archive/removed.json"))
+      .map((e) => [e.path, e.sha]),
   );
   const local = localFiles();
 
@@ -100,7 +105,8 @@ async function publish(summary) {
     entries.push({ path, mode: "100644", type: "blob", sha: blob.sha });
   }
   for (const path of remote.keys()) {
-    if (!local.has(path)) entries.push({ path, mode: "100644", type: "blob", sha: null });
+    // Only the catalog and logos are replaced wholesale. The archive is kept unless this run rewrote it.
+    if (path.startsWith("public/data/") && !local.has(path)) entries.push({ path, mode: "100644", type: "blob", sha: null });
   }
   if (entries.length === 0) {
     log("Nothing changed in the repo.");
@@ -123,10 +129,9 @@ async function publish(summary) {
   log(`Committed ${entries.length} changed files to ${repo}@${branch}.`);
 }
 
-/** The catalog as it is in the repo right now, before this run replaces it. */
-async function previousCatalog() {
-  const ref = process.env.DIGEST_BASELINE_REF ?? branch;
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/public/data/catalog.json?ref=${encodeURIComponent(ref)}`, {
+/** A JSON file as it is in the repo right now, or null when it does not exist yet. */
+async function repoJson(path, ref) {
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(ref)}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github.raw+json",
@@ -134,14 +139,35 @@ async function previousCatalog() {
       "User-Agent": "almanac-sync",
     },
   });
-  if (!r.ok) throw new Error(`could not read the previous catalog: ${r.status}`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`could not read ${path}: ${r.status}`);
   return r.json();
 }
 
+/**
+ * Moves plugins that left the catalog into the archive, which the site keeps as history. Returns whether the
+ * archive was updated. Nothing is written when too many plugins vanished at once to be believable.
+ */
+async function archiveRemoved(previous, previousArchive) {
+  const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
+  const today = new Date().toISOString().slice(0, 10);
+  const result = updateArchive(previous, next, previousArchive, today);
+  if (result.suspicious) {
+    log(`Archive skipped: ${result.gone.length} plugins disappeared at once, which looks like a bad sync rather than removals.`);
+    return false;
+  }
+  mkdirSync(dirname(archiveFile), { recursive: true });
+  writeFileSync(archiveFile, JSON.stringify(result.archive, null, 2));
+  log(`Archive: ${result.gone.length} newly removed, ${result.returned.length} came back, ${result.archive.length} kept as history.`);
+  return true;
+}
+
 /** Emails what changed since the previous catalog. Sends nothing when nothing changed. */
-async function sendChangeDigest(previous) {
+async function sendChangeDigest(previous, archived) {
   const next = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
   const changes = diffCatalogs(previous, next);
+  // Removed plugins only have a page once they are in the archive.
+  if (!archived) changes.removed = [];
   if (!hasChanges(changes)) {
     log("Digest: no new, updated or removed plugins, so no email.");
     return;
@@ -162,14 +188,15 @@ async function sendChangeDigest(previous) {
 async function main() {
   if (!token) throw new Error("GITHUB_PUBLISH_TOKEN is not set.");
 
-  // Read the catalog that is live now, so the digest can say what this run changes.
+  // Read the catalog and archive that are live now, to see what this run changes.
   let previous = null;
-  if (digestTo.length) {
-    try {
-      previous = await previousCatalog();
-    } catch (e) {
-      log(`Digest skipped: ${e.message}`);
-    }
+  let previousArchive = [];
+  try {
+    const ref = process.env.DIGEST_BASELINE_REF ?? branch;
+    previous = await repoJson("public/data/catalog.json", ref);
+    previousArchive = (await repoJson("public/archive/removed.json", branch)) ?? [];
+  } catch (e) {
+    log(`Archive and digest skipped: ${e.message}`);
   }
 
   if (process.env.SKIP_SYNC === "1") {
@@ -180,14 +207,18 @@ async function main() {
   }
   const summary = checkCatalog();
 
+  let archived = false;
+  // A baseline from another commit is for testing the email, and must not rewrite history.
+  if (previous && !process.env.DIGEST_BASELINE_REF) archived = await archiveRemoved(previous, previousArchive);
+
   log("Publishing to GitHub...");
   await publish(summary);
   log("Deployed.");
 
   // The site is already updated, so a failed email must not fail the run.
-  if (previous) {
+  if (previous && digestTo.length) {
     try {
-      await sendChangeDigest(previous);
+      await sendChangeDigest(previous, archived);
     } catch (e) {
       log(`Digest failed: ${e.message}`);
     }

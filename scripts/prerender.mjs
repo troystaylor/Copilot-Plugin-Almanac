@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addSlugs, mergeCurated } from "./lib/curated.mjs";
+import { assignSlugs, mergeCurated } from "./lib/curated.mjs";
 
 const SITE = "https://pluginalmanac.com";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,6 +49,9 @@ function page({ title, description, path, content }) {
 }
 
 function pluginContent(p) {
+  const removedNote = p.removed
+    ? `<p><strong>No longer in the catalog.</strong> Last seen ${esc(p.removed.lastSeen)}, noticed missing on ${esc(p.removed.on)}. This page is kept as a record that the plugin existed.</p>`
+    : "";
   const connectors = p.connectors.length
     ? `<h2>MCP servers</h2><ul>${p.connectors
         .map(
@@ -64,7 +67,7 @@ function pluginContent(p) {
         .map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(clip(s.description, 300))}</li>`)
         .join("")}</ul>`
     : "";
-  return `<main><p><a href="/">Copilot Plugin Almanac</a></p><h1>${esc(p.name)}</h1><p>${esc(p.publisher)}</p><p>${esc(
+  return `<main><p><a href="/">Copilot Plugin Almanac</a></p><h1>${esc(p.name)}</h1>${removedNote}<p>${esc(p.publisher)}</p><p>${esc(
     clip(p.description || p.shortDescription, 1500),
   )}</p>${p.docsUrl ? `<p><a href="${esc(p.docsUrl)}">Setup documentation on Microsoft Learn</a></p>` : ""}${connectors}${skills}</main>`;
 }
@@ -74,15 +77,20 @@ const curatedPath = join(dist, "curated", "admin-published-connectors.json");
 const catalog = read(catalogPath);
 const curated = existsSync(curatedPath) ? read(curatedPath).plugins : [];
 const merged = mergeCurated(catalog, curated, (file) => existsSync(join(dist, "curated", "icons", file)));
-const plugins = addSlugs(merged.plugins);
-write(catalogPath, JSON.stringify({ ...merged, plugins }));
+// Plugins that have left the catalog stay on the site as history (see scripts/lib/archive.mjs).
+const archivePath = join(dist, "archive", "removed.json");
+const archived = existsSync(archivePath) ? read(archivePath) : [];
+const { live: plugins, removed } = assignSlugs(merged.plugins, archived);
+write(catalogPath, JSON.stringify({ ...merged, plugins, removed }));
 
-for (const p of plugins) {
+for (const p of [...plugins, ...removed]) {
   write(
     join(dist, "plugins", p.slug, "index.html"),
     page({
-      title: `${p.name} | Copilot Plugin Almanac`,
-      description: clip(p.shortDescription || p.description, 155),
+      title: `${p.name}${p.removed ? " (removed)" : ""} | Copilot Plugin Almanac`,
+      description: p.removed
+        ? `${p.name} is no longer in the Copilot plugin catalog. Last seen ${p.removed.lastSeen}.`
+        : clip(p.shortDescription || p.description, 155),
       path: `/plugins/${p.slug}/`,
       content: pluginContent(p),
     }),
@@ -99,7 +107,7 @@ write(join(dist, "index.html"), page({ title: homeTitle, description: homeDescri
 write(join(dist, "404.html"), page({ title: homeTitle, description: homeDescription, path: "/", content: "" }));
 
 const lastmod = String(catalog.generatedAt ?? "").slice(0, 10);
-const urls = ["/", ...plugins.map((p) => `/plugins/${p.slug}/`)];
+const urls = ["/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
 write(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -107,4 +115,4 @@ write(
     .join("\n")}\n</urlset>\n`,
 );
 
-console.log(`Prerendered ${plugins.length} plugin pages, the home page, 404.html and sitemap.xml.`);
+console.log(`Prerendered ${plugins.length} plugin pages and ${removed.length} removed-plugin pages, the home page, 404.html and sitemap.xml.`);

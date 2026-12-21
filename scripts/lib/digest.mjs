@@ -1,5 +1,5 @@
 // The daily digest: what changed in the catalog since the last sync, and the email that says so.
-import { addSlugs } from "./curated.mjs";
+import { assignSlugs } from "./curated.mjs";
 import { getManagedIdentityToken } from "./azure-auth.mjs";
 
 const SITE = "https://pluginalmanac.com";
@@ -38,7 +38,9 @@ function reasonsChanged(before, after) {
 export function diffCatalogs(previous, next) {
   const before = new Map(previous.plugins.map((p) => [p.id, p]));
   const after = new Map(next.plugins.map((p) => [p.id, p]));
-  const slugs = new Map(addSlugs(next.plugins).map((p) => [p.id, p.slug]));
+  const removedPlugins = [...before].filter(([id]) => !after.has(id)).map(([, p]) => p);
+  const assigned = assignSlugs(next.plugins, removedPlugins);
+  const slugs = new Map(assigned.live.map((p) => [p.id, p.slug]));
   const added = [];
   const updated = [];
   for (const [id, p] of after) {
@@ -49,9 +51,8 @@ export function diffCatalogs(previous, next) {
       if (reasons.length) updated.push({ plugin: p, slug: slugs.get(id), reasons });
     }
   }
-  const removed = [...before].filter(([id]) => !after.has(id)).map(([, p]) => p);
   const byName = (a, b) => a.plugin.name.localeCompare(b.plugin.name);
-  return { added: added.sort(byName), updated: updated.sort(byName), removed: removed.sort((a, b) => a.name.localeCompare(b.name)) };
+  return { added: added.sort(byName), updated: updated.sort(byName), removed: assigned.removed.sort((a, b) => a.name.localeCompare(b.name)) };
 }
 
 export const hasChanges = (d) => d.added.length + d.updated.length + d.removed.length > 0;
@@ -86,9 +87,9 @@ export function renderDigest(d, date, generatedAt) {
     html: `<a href="${link(p, slug)}"><strong>${esc(p.name)}</strong></a> by ${esc(p.publisher)}<br><span style="color:#605e5c">${esc(reasons.join(", "))}</span>`,
     text: `${p.name} (${p.publisher}): ${reasons.join(", ")}\n  ${link(p, slug)}`,
   }));
-  const removedItems = section("Removed plugins", d.removed, (p) => ({
-    html: `${esc(p.name)} by ${esc(p.publisher)}`,
-    text: `${p.name} (${p.publisher})`,
+  const removedItems = section("Removed plugins (kept on the site as history)", d.removed, (p) => ({
+    html: `<a href="${SITE}/plugins/${p.slug}/">${esc(p.name)}</a> by ${esc(p.publisher)}`,
+    text: `${p.name} (${p.publisher}): ${SITE}/plugins/${p.slug}/`,
   }));
   const footer = `Catalog generated ${generatedAt}. This is an unofficial community reference. ${SITE}`;
   return {

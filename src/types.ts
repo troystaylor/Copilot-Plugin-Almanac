@@ -33,6 +33,8 @@ export interface Plugin {
   iconUrl?: string;
   /** URL slug, set by the build (scripts/prerender.mjs). The plugin's page is /plugins/<slug>/. */
   slug?: string;
+  /** Set for a plugin that has left the catalog. Its page is kept as a record. */
+  removed?: { on: string; lastSeen: string };
   privacyUrl?: string;
   termsUrl?: string;
   version?: string;
@@ -48,6 +50,8 @@ export interface Plugin {
 export interface Catalog {
   generatedAt: string;
   plugins: Plugin[];
+  /** Plugins that have left the catalog, kept as history. */
+  removed?: Plugin[];
 }
 
 export const PUBLISHER_LABELS: Record<PublisherType, string> = {

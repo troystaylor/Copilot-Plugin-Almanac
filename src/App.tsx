@@ -68,6 +68,7 @@ export function App() {
   const [tag, setTag] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(slugFromPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [showRemoved, setShowRemoved] = useState(false);
 
   /** Opens a plugin (or the home page for null) at its own address, so it can be linked to and indexed. */
   const select = useCallback((p: Plugin | null) => {
@@ -104,6 +105,8 @@ export function App() {
   }, []);
 
   useEffect(load, [load]);
+  const removedPlugins = catalog?.removed ?? [];
+
   const tags = useMemo(
     () => [...new Set((catalog?.plugins ?? []).flatMap((p) => p.tags))].sort(),
     [catalog],
@@ -111,21 +114,21 @@ export function App() {
 
   const results = useMemo(
     () =>
-      (catalog?.plugins ?? []).filter(
+      (showRemoved ? removedPlugins : catalog?.plugins ?? []).filter(
         (p) =>
           (type === "all" || p.publisherType === type) &&
           (!tag || p.tags.includes(tag)) &&
           matches(p, query),
       ),
-    [catalog, query, type, tag],
+    [catalog, removedPlugins, showRemoved, query, type, tag],
   );
 
-  useEffect(() => setVisible(PAGE_SIZE), [query, type, tag]);
+  useEffect(() => setVisible(PAGE_SIZE), [query, type, tag, showRemoved]);
 
-  const selected = catalog?.plugins.find((p) => slugOf(p) === selectedSlug) ?? null;
+  const selected = [...(catalog?.plugins ?? []), ...removedPlugins].find((p) => slugOf(p) === selectedSlug) ?? null;
 
   useEffect(() => {
-    document.title = selected ? `${selected.name} | Copilot Plugin Almanac` : "Copilot Plugin Almanac";
+    document.title = selected ? `${selected.name}${selected.removed ? " (removed)" : ""} | Copilot Plugin Almanac` : "Copilot Plugin Almanac";
   }, [selected]);
 
   const totals = useMemo(() => {
@@ -217,11 +220,25 @@ export function App() {
                     </option>
                   ))}
                 </Select>
+                {removedPlugins.length > 0 && (
+                  <ToggleButton
+                    shape="circular"
+                    checked={showRemoved}
+                    onClick={() => setShowRemoved(!showRemoved)}
+                  >
+                    Removed ({removedPlugins.length})
+                  </ToggleButton>
+                )}
               </div>
 
               <Text as="h3" weight="semibold" className="sectionhead">
-                {tag ?? "All plugins"} <span className="count">({results.length})</span>
+                {showRemoved ? "Removed plugins" : tag ?? "All plugins"} <span className="count">({results.length})</span>
               </Text>
+              {showRemoved && (
+                <Body1 as="p">
+                  These plugins are no longer in the catalog. Their pages are kept as a record that they existed.
+                </Body1>
+              )}
               {results.length === 0 && <Body1>No plugins match your search.</Body1>}
               <ul className="cards">
                 {results.slice(0, visible).map((p) => (
@@ -230,7 +247,7 @@ export function App() {
                       <CardHeader
                         image={<PluginIcon plugin={p} size={28} />}
                         header={<Text weight="semibold">{p.name}</Text>}
-                        description={<Caption1>{counts(p)}</Caption1>}
+                        description={<Caption1>{p.removed ? `Removed ${p.removed.on}` : counts(p)}</Caption1>}
                       />
                       <Body1 className="desc">{p.shortDescription}</Body1>
                       <Caption1 className="cat">
@@ -297,19 +314,22 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
   const [fileError, setFileError] = useState<string | null>(null);
   const [progress, setProgress] = useState<BuildProgress | null>(null);
   const folder = `${slug(plugin.name)}-plugin`;
+  const removed = plugin.removed;
 
   useEffect(() => {
     let cancelled = false;
     setFiles(null);
     setFileError(null);
     setProgress(null);
+    // A removed plugin is a record, so there is no project to build for it.
+    if (removed) return;
     buildScaffold(plugin, (p) => !cancelled && setProgress(p))
       .then((f) => !cancelled && setFiles(f))
       .catch((e: Error) => !cancelled && setFileError(e.message));
     return () => {
       cancelled = true;
     };
-  }, [plugin]);
+  }, [plugin, removed]);
 
   const download = () => {
     if (!files) return;
@@ -355,6 +375,15 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
           </Link>
         </Body1>
       )}
+      {removed && (
+        <MessageBar intent="warning" className="provenance">
+          <MessageBarBody>
+            <MessageBarTitle>No longer in the catalog</MessageBarTitle>
+            This plugin was last seen on {removed.lastSeen} and was noticed missing on {removed.on}. The page is kept
+            as a record that it existed, and shows what the catalog said when it was last seen.
+          </MessageBarBody>
+        </MessageBar>
+      )}
       {plugin.source === "learn" && (
         <MessageBar intent="info" className="provenance">
           <MessageBarBody>
@@ -365,12 +394,12 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
         </MessageBar>
       )}
 
-      {fileError && (
+      {fileError && !removed && (
         <MessageBar intent="error">
           <MessageBarBody>Could not build the project: {fileError}</MessageBarBody>
         </MessageBar>
       )}
-      {!files && !fileError && (
+      {!removed && !files && !fileError && (
         <Spinner
           label={
             progress && progress.total > 0
@@ -379,7 +408,7 @@ function PluginDetail({ plugin, onBack }: { plugin: Plugin; onBack: () => void }
           }
         />
       )}
-      {files && <FileBrowser key={plugin.id} files={files} rootName={folder} onDownload={download} />}
+      {!removed && files && <FileBrowser key={plugin.id} files={files} rootName={folder} onDownload={download} />}
       <PluginContents plugin={plugin} />
     </main>
   );

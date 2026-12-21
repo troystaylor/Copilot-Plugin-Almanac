@@ -65,3 +65,19 @@ export function addSlugs(plugins) {
     return { ...p, slug: counts.get(base) > 1 ? `${base}-${suffix}` : base };
   });
 }
+
+/**
+ * Slugs for the live plugins first, so a removed plugin never changes a live address, then for the removed ones.
+ * A removed plugin whose name is already taken gets the end of its ID added.
+ */
+export function assignSlugs(live, removed = []) {
+  const withSlugs = addSlugs(live);
+  const taken = new Set(withSlugs.map((p) => p.slug));
+  const archived = removed.map((p) => {
+    const base = slugOf(p.name) || "plugin";
+    const slug = taken.has(base) ? `${base}-${p.id.replace(/[^a-z0-9]/gi, "").toLowerCase().slice(-6)}` : base;
+    taken.add(slug);
+    return { ...p, slug };
+  });
+  return { live: withSlugs, removed: archived };
+}
