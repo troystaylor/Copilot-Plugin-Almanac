@@ -21,7 +21,7 @@ function allowed(): boolean {
   if (!ANALYTICS_ENABLED || !ANALYTICS_KEY) return false;
   if (["localhost", "127.0.0.1"].includes(window.location.hostname)) return false;
   if (nav.doNotTrack === "1" || nav.globalPrivacyControl === true) return false;
-  if (nav.webdriver || /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit/i.test(nav.userAgent)) return false;
+  if (nav.webdriver || /bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|Android 6\.0/i.test(nav.userAgent)) return false;
   try {
     return localStorage.getItem(OPT_OUT_KEY) !== "1";
   } catch {

@@ -30,7 +30,8 @@ export async function queryWorkspace(workspaceId, query) {
 }
 
 const EVENTS = (days, offset = 0) =>
-  `AppEvents | where TimeGenerated between (ago(${days + offset}d) .. ago(${offset}d)) | extend p = Properties`;
+  // Google's crawler renders pages as Chrome on Android 6.0 without saying so, and real Chrome on Android reports 10 or later, so that platform is excluded.
+  `AppEvents | where TimeGenerated between (ago(${days + offset}d) .. ago(${offset}d)) | where ClientOS !startswith "Android 6" | extend p = Properties`;
 
 /** Plugins ranked by distinct visits that viewed them, with downloads counting extra. */
 export const popularityQuery = (days = 7) => `${EVENTS(days)}

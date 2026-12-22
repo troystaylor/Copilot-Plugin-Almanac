@@ -39,7 +39,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name in (\"home_view\", \"plugin_view\", \"scaffold_download\", \"search\")\n| summarize Visits = dcount(session_Id), PluginViews = countif(name == \"plugin_view\"), Downloads = countif(name == \"scaffold_download\"), Searches = countif(name == \"search\")",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name in (\"home_view\", \"plugin_view\", \"scaffold_download\", \"search\")\n| summarize Visits = dcount(session_Id), PluginViews = countif(name == \"plugin_view\"), Downloads = countif(name == \"scaffold_download\"), Searches = countif(name == \"search\")",
         "size": 4,
         "timeContext": { "durationMs": 0 },
         "timeContextFromParameter": "TimeRange",
@@ -58,7 +58,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name in (\"home_view\", \"plugin_view\")\n| summarize Visits = dcount(session_Id), PluginViews = countif(name == \"plugin_view\") by bin(timestamp, 1d)\n| order by timestamp asc",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name in (\"home_view\", \"plugin_view\")\n| summarize Visits = dcount(session_Id), PluginViews = countif(name == \"plugin_view\") by bin(timestamp, 1d)\n| order by timestamp asc",
         "size": 0,
         "title": "Visits and plugin views per day",
         "timeContextFromParameter": "TimeRange",
@@ -72,7 +72,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name in (\"plugin_view\", \"scaffold_download\", \"outbound_click\")\n| extend slug = tostring(customDimensions.slug), host = tostring(customDimensions.host)\n| where isnotempty(slug)\n| summarize Views = countif(name == \"plugin_view\"), Visits = dcountif(session_Id, name == \"plugin_view\"), Downloads = countif(name == \"scaffold_download\"), DocsClicks = countif(name == \"outbound_click\" and host == \"learn.microsoft.com\"), Name = take_anyif(tostring(customDimensions.name), isnotempty(tostring(customDimensions.name))) by slug\n| order by Views desc, Downloads desc\n| take 50",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name in (\"plugin_view\", \"scaffold_download\", \"outbound_click\")\n| extend slug = tostring(customDimensions.slug), host = tostring(customDimensions.host)\n| where isnotempty(slug)\n| summarize Views = countif(name == \"plugin_view\"), Visits = dcountif(session_Id, name == \"plugin_view\"), Downloads = countif(name == \"scaffold_download\"), DocsClicks = countif(name == \"outbound_click\" and host == \"learn.microsoft.com\"), Name = take_anyif(tostring(customDimensions.name), isnotempty(tostring(customDimensions.name))) by slug\n| order by Views desc, Downloads desc\n| take 50",
         "size": 0,
         "title": "Most viewed plugins",
         "timeContextFromParameter": "TimeRange",
@@ -87,7 +87,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"plugin_view\"\n| summarize Views = count() by Publisher = tostring(customDimensions.publisherType)\n| order by Views desc",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"plugin_view\"\n| summarize Views = count() by Publisher = tostring(customDimensions.publisherType)\n| order by Views desc",
         "size": 1,
         "title": "Views by publisher type",
         "timeContextFromParameter": "TimeRange",
@@ -102,7 +102,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"plugin_view\"\n| summarize Views = count() by Path = tostring(customDimensions.via)\n| order by Views desc",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"plugin_view\"\n| summarize Views = count() by Path = tostring(customDimensions.via)\n| order by Views desc",
         "size": 1,
         "title": "How plugin pages were opened (list, search, popular, changelog, direct link)",
         "timeContextFromParameter": "TimeRange",
@@ -117,7 +117,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"search\"\n| summarize Searches = count(), Visits = dcount(session_Id), Results = min(toint(customDimensions.results)) by Term = tostring(customDimensions.term)\n| order by Searches desc\n| take 50",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"search\"\n| summarize Searches = count(), Visits = dcount(session_Id), Results = min(toint(customDimensions.results)) by Term = tostring(customDimensions.term)\n| order by Searches desc\n| take 50",
         "size": 0,
         "title": "What people searched for",
         "timeContextFromParameter": "TimeRange",
@@ -132,7 +132,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"search\" and toint(customDimensions.results) == 0\n| summarize Searches = count() by Term = tostring(customDimensions.term)\n| order by Searches desc\n| take 50",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"search\" and toint(customDimensions.results) == 0\n| summarize Searches = count() by Term = tostring(customDimensions.term)\n| order by Searches desc\n| take 50",
         "size": 0,
         "title": "Searches that found nothing (content gaps)",
         "timeContextFromParameter": "TimeRange",
@@ -147,7 +147,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name in (\"home_view\", \"plugin_view\") and isnotempty(tostring(customDimensions.referrer))\n| summarize Visits = dcount(session_Id) by Referrer = tostring(customDimensions.referrer)\n| order by Visits desc\n| take 25",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name in (\"home_view\", \"plugin_view\") and isnotempty(tostring(customDimensions.referrer))\n| summarize Visits = dcount(session_Id) by Referrer = tostring(customDimensions.referrer)\n| order by Visits desc\n| take 25",
         "size": 0,
         "title": "Where visitors came from",
         "timeContextFromParameter": "TimeRange",
@@ -162,7 +162,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"filter\"\n| summarize Uses = count() by Kind = tostring(customDimensions.kind), Value = tostring(customDimensions.value)\n| order by Uses desc\n| take 25",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"filter\"\n| summarize Uses = count() by Kind = tostring(customDimensions.kind), Value = tostring(customDimensions.value)\n| order by Uses desc\n| take 25",
         "size": 0,
         "title": "Filters used",
         "timeContextFromParameter": "TimeRange",
@@ -177,7 +177,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"outbound_click\"\n| summarize Clicks = count() by Host = tostring(customDimensions.host)\n| order by Clicks desc\n| take 15",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"outbound_click\"\n| summarize Clicks = count() by Host = tostring(customDimensions.host)\n| order by Clicks desc\n| take 15",
         "size": 1,
         "title": "Links that left the site",
         "timeContextFromParameter": "TimeRange",
@@ -192,7 +192,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "customEvents\n| where name == \"plugin_view\" and tostring(customDimensions.removed) == \"true\"\n| summarize Views = count() by Name = tostring(customDimensions.name)\n| order by Views desc",
+        "query": "customEvents\n| where client_OS !startswith \"Android 6\"\n| where name == \"plugin_view\" and tostring(customDimensions.removed) == \"true\"\n| summarize Views = count() by Name = tostring(customDimensions.name)\n| order by Views desc",
         "size": 1,
         "title": "Removed plugins still being viewed",
         "timeContextFromParameter": "TimeRange",
