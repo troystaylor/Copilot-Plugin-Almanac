@@ -18,7 +18,16 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const skillNames = (p) => new Set(p.skills.map((s) => s.name));
 const serverUrls = (p) => new Set(p.connectors.map((c) => c.mcpServerUrl ?? c.mcpUrlPattern).filter(Boolean));
 
-/** Why a plugin counts as updated, or an empty list when it doesn't. Descriptions are left out because they change too often to be news. */
+/** A skill's text as the catalog shows it: its description and the size of each published file. The plugin's own description is deliberately not compared. */
+const skillFingerprint = (s) => JSON.stringify([s.description ?? "", (s.files ?? []).map((f) => `${f.path}:${f.size}`)]);
+
+/** Names of skills present before and after whose description or published files differ. */
+function skillsEdited(before, after) {
+  const old = new Map(before.skills.map((s) => [s.name, skillFingerprint(s)]));
+  return after.skills.filter((s) => old.has(s.name) && old.get(s.name) !== skillFingerprint(s)).map((s) => s.name);
+}
+
+/** Why a plugin counts as updated, or an empty list when it doesn't. Plugin descriptions are left out because they change too often to be news. */
 function reasonsChanged(before, after) {
   const reasons = [];
   if (before.version && after.version && before.version !== after.version) reasons.push(`version ${before.version} to ${after.version}`);
@@ -28,10 +37,15 @@ function reasonsChanged(before, after) {
   const removedSkills = [...prevSkills].filter((s) => !nextSkills.has(s)).length;
   if (addedSkills) reasons.push(`${plural(addedSkills, "skill")} added`);
   if (removedSkills) reasons.push(`${plural(removedSkills, "skill")} removed`);
+  const edited = skillsEdited(before, after);
+  if (edited.length) {
+    const shown = edited.slice(0, 3).join(", ");
+    reasons.push(`skill text changed (${shown}${edited.length > 3 ? ` and ${edited.length - 3} more` : ""})`);
+  }
   const prevUrls = serverUrls(before);
   const nextUrls = serverUrls(after);
   if ([...nextUrls].some((u) => !prevUrls.has(u)) || [...prevUrls].some((u) => !nextUrls.has(u))) reasons.push("MCP server changed");
-  if (reasons.length === 0 && before.updated && after.updated && before.updated !== after.updated) reasons.push("republished");
+  if (reasons.length === 0 && before.updated && after.updated && before.updated !== after.updated) reasons.push(`republished, no change to version, skills or server (updated ${usDate(before.updated)} to ${usDate(after.updated)})`);
   return reasons;
 }
 
