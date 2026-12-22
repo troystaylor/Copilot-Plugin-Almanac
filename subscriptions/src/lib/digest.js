@@ -31,8 +31,11 @@ function aggregate(log, now = new Date(), days = 7) {
   for (const e of recent) {
     for (const p of e.added ?? []) added.set(p.slug, p);
     for (const p of e.updated ?? []) {
+      // A plugin that was only republished, with no change anyone could see, is not news for subscribers.
+      const reasons = (p.reasons ?? []).filter((r) => !/^republished/.test(r));
+      if (reasons.length === 0) continue;
       const prev = updated.get(p.slug);
-      updated.set(p.slug, { ...p, reasons: [...new Set([...(prev?.reasons ?? []), ...(p.reasons ?? [])])] });
+      updated.set(p.slug, { ...p, reasons: [...new Set([...(prev?.reasons ?? []), ...reasons])] });
     }
     for (const p of e.removed ?? []) removed.set(p.slug, p);
   }

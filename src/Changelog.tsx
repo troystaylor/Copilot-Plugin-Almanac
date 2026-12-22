@@ -5,6 +5,9 @@ import type { Catalog, ChangeLogEntry, Plugin } from "./types";
 
 const DAYS_SHOWN = 7;
 
+// A plugin whose only recorded change is that it was republished, with no change to its version, skills or server.
+const republishedOnly = (reasons: string[]) => reasons.length > 0 && reasons.every((r) => r.startsWith("republished"));
+
 /** What changed in the catalog, newest day first, from the log the nightly sync keeps (/archive/changes.json). */
 export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: Plugin) => void }) {
   const [log, setLog] = useState<ChangeLogEntry[] | null>(null);
@@ -23,6 +26,7 @@ export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: P
   );
 
   if (!log || log.length === 0) return null;
+  // Days whose only changes were quiet republishes still get a heading, with those plugins listed on one muted line.
 
   const name = (slug: string, label: string) => {
     const plugin = bySlug.get(slug);
@@ -46,7 +50,10 @@ export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: P
         Changelog
       </Title1>
       <Body1 as="p">New, updated and removed plugins, as seen by the nightly sync.</Body1>
-      {log.slice(0, shown).map((day) => (
+      {log.slice(0, shown).map((entry) => {
+        const day = { ...entry, updated: entry.updated.filter((p) => !republishedOnly(p.reasons)) };
+        const quiet = entry.updated.filter((p) => republishedOnly(p.reasons));
+        return (
         <article key={day.date} className="changelog-day">
           <Title3 as="h3">{usDate(day.date)}</Title3>
           {day.added.length > 0 && (
@@ -92,8 +99,20 @@ export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: P
               </ul>
             </>
           )}
+          {quiet.length > 0 && (
+            <Caption1 as="p" className="changelog-quiet">
+              Also republished with no visible change ({quiet.length}):{" "}
+              {quiet.map((p, i) => (
+                <span key={p.slug}>
+                  {i > 0 && ", "}
+                  {name(p.slug, p.name)}
+                </span>
+              ))}
+            </Caption1>
+          )}
         </article>
-      ))}
+        );
+      })}
       {log.length > shown && (
         <div className="showmore">
           <Button onClick={() => setShown(shown + DAYS_SHOWN)}>Show earlier days ({log.length - shown} more)</Button>
