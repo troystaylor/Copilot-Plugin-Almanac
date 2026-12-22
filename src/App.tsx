@@ -96,7 +96,7 @@ export function App() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(slugFromPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [showRemoved, setShowRemoved] = useState(false);
-  const [sort, setSort] = useState<SortKey>("name");
+  const [sort, setSort] = useState<SortKey>("updated");
   const [popularity, setPopularity] = useState<Popularity | null>(null);
   // How the visitor reached the plugin they are looking at, for usage reporting: the list, a search, the popular section, or a direct link.
   const via = useRef<string>("direct");
@@ -324,14 +324,41 @@ export function App() {
 
               <div className="filterrow">
                 <div className="chips" role="group" aria-label="Categories">
-                  <ToggleButton shape="circular" checked={tag === null} onClick={() => setTag(null)}>
+                  <ToggleButton
+                    shape="circular"
+                    checked={tag === null && !showRemoved}
+                    onClick={() => {
+                      setTag(null);
+                      setShowRemoved(false);
+                    }}
+                  >
                     All
                   </ToggleButton>
                   {tags.map((t) => (
-                    <ToggleButton key={t} shape="circular" checked={t === tag} onClick={() => setTag(t === tag ? null : t)}>
+                    <ToggleButton
+                      key={t}
+                      shape="circular"
+                      checked={t === tag}
+                      onClick={() => {
+                        setTag(t === tag ? null : t);
+                        setShowRemoved(false);
+                      }}
+                    >
                       {t}
                     </ToggleButton>
                   ))}
+                  {removedPlugins.length > 0 && (
+                    <ToggleButton
+                      shape="circular"
+                      checked={showRemoved}
+                      onClick={() => {
+                        setShowRemoved(!showRemoved);
+                        setTag(null);
+                      }}
+                    >
+                      Removed ({removedPlugins.length})
+                    </ToggleButton>
+                  )}
                 </div>
                 <Select
                   aria-label="Publisher type"
@@ -352,15 +379,6 @@ export function App() {
                     </option>
                   ))}
                 </Select>
-                {removedPlugins.length > 0 && (
-                  <ToggleButton
-                    shape="circular"
-                    checked={showRemoved}
-                    onClick={() => setShowRemoved(!showRemoved)}
-                  >
-                    Removed ({removedPlugins.length})
-                  </ToggleButton>
-                )}
               </div>
 
               <Text as="h3" weight="semibold" className="sectionhead">
