@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   The site (src/analytics.ts) posts events straight to this resource's ingestion endpoint. The nightly job
-  (scripts/deploy-schedule.ps1) reads them back to write the Trending list and email the Monday usage report.
+  (scripts/deploy-schedule.ps1) reads them back to write the popularity ranking and email the Monday usage report.
   After running this, copy the connection string's instrumentation key and ingestion endpoint into src/config.ts
   if they changed, then run deploy-schedule.ps1 again so the job gets read access.
 

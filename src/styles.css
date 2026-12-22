@@ -103,3 +103,10 @@ footer p { margin: 0 0 8px; }
 .subscribe-consent { display: block; margin: 8px 0; }
 .subscribe-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .subscribe-error { color: var(--colorPaletteRedForeground1); }
+
+.changelog { margin-top: 48px; }
+.changelog-day { margin: 24px 0; padding-bottom: 8px; border-bottom: 1px solid var(--colorNeutralStroke2); }
+.changelog-day h3 { margin: 0 0 8px; }
+.changelog-day ul { margin-bottom: 12px; }
+.changelog-day p { display: block; margin: 2px 0 0; }
+.changelog-day h3 { display: inline-block; margin-right: 8px; }

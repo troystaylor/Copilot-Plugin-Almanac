@@ -39,6 +39,8 @@ export interface Plugin {
   termsUrl?: string;
   version?: string;
   updated?: string;
+  /** The day the Almanac first saw this plugin, when that was after it started keeping records. */
+  addedOn?: string;
   /** Earlier versions, newest first. Present only when the plugin has more than one recorded version. */
   versionHistory?: { version: string; date: string }[];
   /** The publisher's setup documentation on Microsoft Learn, for admin-published connectors. */
@@ -62,8 +64,19 @@ export const PUBLISHER_LABELS: Record<PublisherType, string> = {
   partner: "Partner",
 };
 
-/** The most viewed plugins of the past week, written nightly to /archive/trending.json. */
-export interface Trending {
+/** How popular plugins have been over the past month, written nightly to /archive/popularity.json. Only the order is published. */
+export interface Popularity {
   generatedAt: string;
-  top: { slug: string }[];
+  /** The plugins to feature near the top of the home page, most popular first. */
+  top: string[];
+  /** Every plugin that has been visited, most popular first. */
+  order: string[];
+}
+
+/** One day of the changelog (/archive/changes.json). */
+export interface ChangeLogEntry {
+  date: string;
+  added: { name: string; publisher: string; slug: string; summary?: string }[];
+  updated: { name: string; publisher: string; slug: string; reasons: string[] }[];
+  removed: { name: string; publisher: string; slug: string }[];
 }

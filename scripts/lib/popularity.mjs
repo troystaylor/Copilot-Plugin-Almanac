@@ -1,11 +1,12 @@
 // Popularity reporting: reads the anonymous usage events the site sends to Application Insights (src/analytics.ts)
-// from the Log Analytics workspace behind it, then produces the public "Trending" list and the weekly owner report.
+// from the Log Analytics workspace behind it, then produces the public popularity ranking and the weekly owner report.
 import { getManagedIdentityToken } from "./azure-auth.mjs";
 
 const SITE = "https://pluginalmanac.com";
-// A plugin needs at least this many separate visits before it can be called trending, so one person can't move the list.
-export const MIN_TRENDING_SESSIONS = 3;
-export const TRENDING_SIZE = 6;
+// A plugin needs at least this many separate visits before it can be called popular, so one person can't move the list.
+export const MIN_POPULAR_SESSIONS = 3;
+export const POPULAR_SIZE = 6;
+export const POPULAR_DAYS = 30;
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -32,18 +33,21 @@ const EVENTS = (days, offset = 0) =>
   `AppEvents | where TimeGenerated between (ago(${days + offset}d) .. ago(${offset}d)) | extend p = Properties`;
 
 /** Plugins ranked by distinct visits that viewed them, with downloads counting extra. */
-export const trendingQuery = (days = 7) => `${EVENTS(days)}
+export const popularityQuery = (days = 7) => `${EVENTS(days)}
 | where Name in ("plugin_view", "scaffold_download") and tostring(p.removed) != "true"
 | summarize pageViews = dcountif(SessionId, Name == "plugin_view"), downloads = dcountif(SessionId, Name == "scaffold_download") by slug = tostring(p.slug)
 | where isnotempty(slug)
 | extend score = pageViews + 2 * downloads
 | order by score desc, pageViews desc`;
 
-export function pickTrending(rows, { min = MIN_TRENDING_SESSIONS, size = TRENDING_SIZE } = {}) {
-  return rows
-    .filter((r) => Number(r.pageViews) >= min)
-    .slice(0, size)
-    .map((r) => ({ slug: r.slug }));
+/**
+ * The ranking the site publishes: every plugin with any visits, best first (used for sorting), and the few with enough
+ * visits to be featured. Only the order is published, never the counts.
+ */
+export function rankPopularity(rows, { min = MIN_POPULAR_SESSIONS, size = POPULAR_SIZE } = {}) {
+  const order = rows.map((r) => r.slug);
+  const top = rows.filter((r) => Number(r.pageViews) >= min).slice(0, size).map((r) => r.slug);
+  return { order, top };
 }
 
 /** The weekly report's queries, run for the last `days` days and for the same length of time before that. */

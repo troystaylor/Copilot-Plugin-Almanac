@@ -26,23 +26,37 @@ import { track, trackReferrer } from "./analytics";
 import { usDate, usDateTime } from "./dates";
 import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
+import { Changelog } from "./Changelog";
 import { SubscribeDialog } from "./SubscribeForm";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
-import { PUBLISHER_LABELS, type Catalog, type Plugin, type PublisherType, type Trending } from "./types";
+import { PUBLISHER_LABELS, type Catalog, type Plugin, type Popularity, type PublisherType } from "./types";
 
 const PAGE_SIZE = 48;
 
-type SortKey = "name" | "updated" | "skills";
-const SORT_LABELS: Record<SortKey, string> = { name: "Name (A–Z)", updated: "Recently updated", skills: "Most skills" };
+type SortKey = "name" | "updated" | "added" | "popular" | "skills";
+const SORT_LABELS: Record<SortKey, string> = {
+  name: "Name (A–Z)",
+  updated: "Recently updated",
+  added: "Newly added",
+  popular: "Most popular",
+  skills: "Most skills",
+};
 
-function compareBy(sort: SortKey): (a: Plugin, b: Plugin) => number {
+/** Orders plugins for the chosen sort. `rank` maps a slug to its place in the popularity order (0 is the most popular). */
+function compareBy(sort: SortKey, rank: Map<string, number>): (a: Plugin, b: Plugin) => number {
   const byName = (a: Plugin, b: Plugin) => a.name.localeCompare(b.name);
-  if (sort === "updated") return (a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") || byName(a, b);
+  const byUpdated = (a: Plugin, b: Plugin) => (b.updated ?? "").localeCompare(a.updated ?? "");
+  if (sort === "updated") return (a, b) => byUpdated(a, b) || byName(a, b);
+  // Plugins the Almanac has no first-seen date for come after the ones it does, most recently updated first.
+  if (sort === "added") return (a, b) => (b.addedOn ?? "").localeCompare(a.addedOn ?? "") || byUpdated(a, b) || byName(a, b);
+  if (sort === "popular") {
+    const place = (p: Plugin) => rank.get(slugOf(p)) ?? Number.MAX_SAFE_INTEGER;
+    return (a, b) => place(a) - place(b) || byUpdated(a, b) || byName(a, b);
+  }
   if (sort === "skills") return (a, b) => b.skills.length - a.skills.length || byName(a, b);
   return byName;
-}
-const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
+}const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
 
 const slugOf = (p: Plugin) => p.slug ?? p.id;
 
@@ -83,8 +97,8 @@ export function App() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [showRemoved, setShowRemoved] = useState(false);
   const [sort, setSort] = useState<SortKey>("name");
-  const [trending, setTrending] = useState<Trending | null>(null);
-  // How the visitor reached the plugin they are looking at, for usage reporting: the list, a search, the trending section, or a direct link.
+  const [popularity, setPopularity] = useState<Popularity | null>(null);
+  // How the visitor reached the plugin they are looking at, for usage reporting: the list, a search, the popular section, or a direct link.
   const via = useRef<string>("direct");
 
   /** Opens a plugin (or the home page for null) at its own address, so it can be linked to and indexed. */
@@ -126,9 +140,9 @@ export function App() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    fetch("/archive/trending.json")
-      .then((r) => (r.ok ? (r.json() as Promise<Trending>) : null))
-      .then(setTrending)
+    fetch("/archive/popularity.json")
+      .then((r) => (r.ok ? (r.json() as Promise<Popularity>) : null))
+      .then(setPopularity)
       .catch(() => undefined);
   }, []);
 
@@ -139,6 +153,8 @@ export function App() {
     [catalog],
   );
 
+  const popularRank = useMemo(() => new Map((popularity?.order ?? []).map((s, i) => [s, i])), [popularity]);
+
   const results = useMemo(
     () =>
       (showRemoved ? removedPlugins : catalog?.plugins ?? [])
@@ -148,8 +164,8 @@ export function App() {
             (!tag || p.tags.includes(tag)) &&
             matches(p, query),
         )
-        .sort(compareBy(sort)),
-    [catalog, removedPlugins, showRemoved, query, type, tag, sort],
+        .sort(compareBy(sort, popularRank)),
+    [catalog, removedPlugins, showRemoved, query, type, tag, sort, popularRank],
   );
 
   useEffect(() => setVisible(PAGE_SIZE), [query, type, tag, showRemoved, sort]);
@@ -212,10 +228,10 @@ export function App() {
     document.title = selected ? `${selected.name}${selected.removed ? " (removed)" : ""} | Copilot Plugin Almanac` : "Copilot Plugin Almanac";
   }, [selected]);
 
-  const trendingPlugins = useMemo(() => {
+  const popularPlugins = useMemo(() => {
     const bySlug = new Map((catalog?.plugins ?? []).map((p) => [slugOf(p), p]));
-    return (trending?.top ?? []).flatMap((t) => bySlug.get(t.slug) ?? []);
-  }, [catalog, trending]);
+    return (popularity?.top ?? []).flatMap((s) => bySlug.get(s) ?? []);
+  }, [catalog, popularity]);
 
   const totals = useMemo(() => {
     const plugins = catalog?.plugins ?? [];
@@ -271,15 +287,15 @@ export function App() {
               <Subtitle1 as="p">Browse plugins, connectors and the skills inside them.</Subtitle1>
             </section>
 
-            {trending && trendingPlugins.length > 0 && !query && !tag && type === "all" && !showRemoved && (
+            {popularPlugins.length > 0 && !query && !tag && type === "all" && !showRemoved && (
               <section>
                 <Title1 as="h2" className="finder-title">
-                  Trending this week
+                  Popular plugins
                 </Title1>
                 <ul className="cards">
-                  {trendingPlugins.map((p) => (
+                  {popularPlugins.map((p) => (
                     <li key={p.id}>
-                      <Card appearance="outline" className="plugin-card" onClick={() => select(p, "trending")}>
+                      <Card appearance="outline" className="plugin-card" onClick={() => select(p, "popular")}>
                         <CardHeader
                           image={<PluginIcon plugin={p} size={28} />}
                           header={<Text weight="semibold">{p.name}</Text>}
@@ -369,7 +385,9 @@ export function App() {
                               ? `Removed ${usDate(p.removed.on)}`
                               : sort === "updated" && p.updated
                                 ? `Updated ${usDate(p.updated)}${p.version ? ` · v${p.version}` : ""}`
-                                : counts(p)}
+                                : sort === "added" && p.addedOn
+                                  ? `Added ${usDate(p.addedOn)}`
+                                  : counts(p)}
                           </Caption1>
                         }
                       />
@@ -389,6 +407,8 @@ export function App() {
                 </div>
               )}
             </section>
+
+            <Changelog catalog={catalog} onOpen={(p) => select(p, "changelog")} />
           </main>
         )}
 

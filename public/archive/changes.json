@@ -1,5 +1,74 @@
 [
   {
+    "date": "2026-12-19",
+    "added": [
+      {
+        "name": "Netezza Warehouse Modernization",
+        "publisher": "Office Solution AI Labs",
+        "slug": "netezza-warehouse-modernization",
+        "summary": "Compare Fabric, AWS, Databricks & NPS targets to modernize IBM Netezza."
+      }
+    ],
+    "updated": [
+      {
+        "name": "Apollo for Copilot",
+        "publisher": "ZenLeads Inc. dba Apollo.io",
+        "slug": "apollo-for-copilot",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/18/2026 to 12/18/2026)"
+        ]
+      },
+      {
+        "name": "Charter",
+        "publisher": "Five Deep",
+        "slug": "charter",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/18/2026 to 12/18/2026)"
+        ]
+      },
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/18/2026 to 12/18/2026)"
+        ]
+      },
+      {
+        "name": "Success.co",
+        "publisher": "SUCCESS SYNC TECHNOLOGIES LIMITED",
+        "slug": "success-co",
+        "reasons": [
+          "version 1.1.1 to 1.2.0"
+        ]
+      },
+      {
+        "name": "Tape B Cloud",
+        "publisher": "Tape B Cloud",
+        "slug": "tape-b-cloud",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/18/2026 to 12/18/2026)"
+        ]
+      }
+    ],
+    "removed": []
+  },
+  {
+    "date": "2026-12-20",
+    "added": [],
+    "updated": [
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/18/2026 to 12/20/2026)"
+        ]
+      }
+    ],
+    "removed": []
+  },
+  {
     "date": "2026-12-21",
     "added": [
       {

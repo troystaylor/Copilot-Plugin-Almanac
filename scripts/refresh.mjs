@@ -14,7 +14,7 @@
 //   DIGEST_FROM           sender address on the Communication Services email domain
 //   ACS_ENDPOINT          https endpoint of the Communication Services resource
 //   DIGEST_BASELINE_REF   git ref to compare against instead of the live branch (for testing the email)
-//   ANALYTICS_WORKSPACE_ID  Log Analytics workspace ID holding the site's usage events; turns on the Trending list and weekly report
+//   ANALYTICS_WORKSPACE_ID  Log Analytics workspace ID holding the site's usage events; turns on the popularity ranking and weekly report
 //   POPULARITY_TO         comma-separated addresses for the Monday usage report (default: DIGEST_TO)
 //   FORCE_POPULARITY_REPORT  set to 1 to send the usage report today whatever the weekday (for testing)
 //
@@ -30,13 +30,14 @@ import { usDate } from "./lib/dates.mjs";
 import { updateVersions } from "./lib/versions.mjs";
 import { assignSlugs } from "./lib/curated.mjs";
 import { diffCatalogs, hasChanges, renderDigest, sendDigest, subjectFor } from "./lib/digest.mjs";
-import { pickTrending, renderReport, runReport, queryWorkspace, trendingQuery } from "./lib/popularity.mjs";
+import { addEntry, entryFor } from "./lib/changelog.mjs";
+import { POPULAR_DAYS, popularityQuery, queryWorkspace, rankPopularity, renderReport, runReport } from "./lib/popularity.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "public", "data");
 const archiveFile = join(root, "public", "archive", "removed.json");
 const changeLogFile = join(root, "public", "archive", "changes.json");
-const trendingFile = join(root, "public", "archive", "trending.json");
+const popularityFile = join(root, "public", "archive", "popularity.json");
 const versionsFile = join(root, "public", "archive", "versions.json");
 const CHANGE_LOG_DAYS = 120;
 const workspaceId = process.env.ANALYTICS_WORKSPACE_ID;
@@ -104,7 +105,7 @@ function localFiles() {
   const files = new Map([["public/data/catalog.json", readFileSync(join(dataDir, "catalog.json"))]]);
   if (existsSync(archiveFile)) files.set("public/archive/removed.json", readFileSync(archiveFile));
   if (existsSync(changeLogFile)) files.set("public/archive/changes.json", readFileSync(changeLogFile));
-  if (existsSync(trendingFile)) files.set("public/archive/trending.json", readFileSync(trendingFile));
+  if (existsSync(popularityFile)) files.set("public/archive/popularity.json", readFileSync(popularityFile));
   if (existsSync(versionsFile)) files.set("public/archive/versions.json", readFileSync(versionsFile));
   for (const f of readdirSync(join(dataDir, "icons"))) {
     files.set(`public/data/icons/${f}`, readFileSync(join(dataDir, "icons", f)));
@@ -195,46 +196,30 @@ async function archiveRemoved(previous, previousArchive) {
  * entries older than CHANGE_LOG_DAYS. Runs on the same day merge into one entry.
  */
 function writeChangeLog(existing, changes, today) {
-  const item = (p, extra) => ({ name: p.name, publisher: p.publisher, slug: p.slug, ...extra });
-  const todays = {
-    date: today,
-    added: changes.added.map(({ plugin: p, slug }) => item({ ...p, slug }, { summary: p.shortDescription })),
-    updated: changes.updated.map(({ plugin: p, slug, reasons }) => item({ ...p, slug }, { reasons })),
-    removed: changes.removed.map((p) => item(p)),
-  };
-  const merge = (a, b) => [...new Map([...a, ...b].map((x) => [x.slug, x])).values()];
-  const same = existing.find((e) => e.date === today);
-  const entry = same
-    ? { date: today, added: merge(same.added, todays.added), updated: merge(same.updated, todays.updated), removed: merge(same.removed, todays.removed) }
-    : todays;
-  const cutoff = new Date(Date.now() - CHANGE_LOG_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const kept = [...existing.filter((e) => e.date !== today && e.date >= cutoff), entry]
-    .filter((e) => e.added.length + e.updated.length + e.removed.length > 0)
-    .sort((a, b) => a.date.localeCompare(b.date));
+  const { log: kept, entry } = addEntry(existing, entryFor(changes, today), { keepDays: CHANGE_LOG_DAYS });
   mkdirSync(dirname(changeLogFile), { recursive: true });
   writeFileSync(changeLogFile, JSON.stringify(kept, null, 2));
   log(`Change log: ${entry.added.length} new, ${entry.updated.length} updated, ${entry.removed.length} removed today; ${kept.length} days kept.`);
 }
-
 /**
- * Writes the public Trending list (public/archive/trending.json) from the past week's usage. The file is only rewritten when
- * the list changes, and a failed or empty query leaves the current list alone.
+ * Writes the public popularity ranking (public/archive/popularity.json) from the past month's usage: the order of every
+ * plugin that has been visited, and the few to feature. Only the order is published. The file is rewritten only when it
+ * changes, and a failed query leaves the current one alone.
  */
-async function writeTrending(previousTrending) {
+async function writePopularity(previous) {
   const catalog = JSON.parse(readFileSync(join(dataDir, "catalog.json"), "utf8"));
   const live = new Set(assignSlugs(catalog.plugins, []).live.map((p) => p.slug));
-  const top = pickTrending(await queryWorkspace(workspaceId, trendingQuery(7))).filter((t) => live.has(t.slug));
-  const same = JSON.stringify(top) === JSON.stringify(previousTrending?.top ?? []);
-  // A first run writes the file even when empty, so the site's request for it succeeds.
-  if (same && previousTrending) {
-    log(`Trending: unchanged (${top.length} plugins).`);
+  const ranked = rankPopularity(await queryWorkspace(workspaceId, popularityQuery(POPULAR_DAYS)));
+  const order = ranked.order.filter((s) => live.has(s));
+  const top = ranked.top.filter((s) => live.has(s));
+  if (previous && JSON.stringify({ order, top }) === JSON.stringify({ order: previous.order, top: previous.top })) {
+    log(`Popularity: unchanged (${order.length} ranked, ${top.length} featured).`);
     return;
   }
-  mkdirSync(dirname(trendingFile), { recursive: true });
-  writeFileSync(trendingFile, JSON.stringify({ generatedAt: new Date().toISOString(), top }, null, 2));
-  log(`Trending: ${top.map((t) => t.slug).join(", ") || "none"}.`);
+  mkdirSync(dirname(popularityFile), { recursive: true });
+  writeFileSync(popularityFile, JSON.stringify({ generatedAt: new Date().toISOString(), days: POPULAR_DAYS, top, order }, null, 2));
+  log(`Popularity: ${order.length} ranked; featured ${top.join(", ") || "none"}.`);
 }
-
 /** Emails the usage report on Mondays (UTC), or whenever FORCE_POPULARITY_REPORT is 1. */
 async function sendUsageReport() {
   const to = (process.env.POPULARITY_TO ?? process.env.DIGEST_TO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -277,14 +262,14 @@ async function main() {
   let previous = null;
   let previousArchive = [];
   let previousChangeLog = [];
-  let previousTrending = null;
+  let previousPopularity = null;
   let previousVersions = null;
   try {
     const ref = process.env.DIGEST_BASELINE_REF ?? branch;
     previous = await repoJson("public/data/catalog.json", ref);
     previousArchive = (await repoJson("public/archive/removed.json", branch)) ?? [];
     previousChangeLog = (await repoJson("public/archive/changes.json", branch)) ?? [];
-    previousTrending = await repoJson("public/archive/trending.json", branch);
+    previousPopularity = await repoJson("public/archive/popularity.json", branch);
     previousVersions = await repoJson("public/archive/versions.json", branch);
   } catch (e) {
     log(`Archive and digest skipped: ${e.message}`);
@@ -323,9 +308,9 @@ async function main() {
 
   if (workspaceId) {
     try {
-      await writeTrending(previousTrending);
+      await writePopularity(previousPopularity);
     } catch (e) {
-      log(`Trending skipped: ${e.message}`);
+      log(`Popularity skipped: ${e.message}`);
     }
   }
 

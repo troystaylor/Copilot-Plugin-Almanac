@@ -104,7 +104,7 @@
         "version": "KqlItem/1.0",
         "query": "customEvents\n| where name == \"plugin_view\"\n| summarize Views = count() by Path = tostring(customDimensions.via)\n| order by Views desc",
         "size": 1,
-        "title": "How plugin pages were opened (list, search, trending, direct link)",
+        "title": "How plugin pages were opened (list, search, popular, changelog, direct link)",
         "timeContextFromParameter": "TimeRange",
         "queryType": 0,
         "resourceType": "microsoft.insights/components",

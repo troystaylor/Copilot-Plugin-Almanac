@@ -120,7 +120,14 @@ const withHistory = (p) => {
   const versionHistory = historyFor(versions, p.id);
   return versionHistory ? { ...p, versionHistory } : p;
 };
-const plugins = assigned.live.map(withHistory);
+// A plugin's first sighting is only a real "added" date if it came after record-keeping began.
+const firstSeen = (id) => versions[id]?.[0]?.seen;
+const recordsBegan = Object.keys(versions).map(firstSeen).filter(Boolean).sort()[0];
+const withAddedOn = (p) => {
+  const seen = firstSeen(p.id);
+  return seen && seen > recordsBegan ? { ...p, addedOn: seen } : p;
+};
+const plugins = assigned.live.map(withHistory).map(withAddedOn);
 const removed = assigned.removed.map(withHistory);
 write(catalogPath, JSON.stringify({ ...merged, plugins, removed }));
 
@@ -218,7 +225,7 @@ simplePage({
 <p>Don't type personal details into the search box. Search words are recorded, and I read them in aggregate to see what is missing from the catalog.</p>
 <p>Nothing is recorded if your browser sends Do Not Track or Global Privacy Control. Visiting <a href="/?notrack=1">pluginalmanac.com/?notrack=1</a> turns counting off in this browser (<a href="/?notrack=0">?notrack=0</a> turns it back on).</p>
 <p>The site is hosted on GitHub Pages, which keeps its own server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
-<p>The most-viewed plugins are shown in a Trending list on the home page. It shows only rankings, never visitor counts or anything about individuals.</p>
+<p>The most-viewed plugins of the past month are shown in a Popular plugins list on the home page, and the catalog can be sorted by popularity. These show only rankings, never visitor counts or anything about individuals.</p>
 <h2>The weekly digest</h2>
 <p><strong>Who is responsible:</strong> Troy Taylor, an individual, runs this site and decides how your data is used (the data controller). Contact: <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a>.</p>
 <p><strong>What I collect:</strong> your email address, when you signed up and confirmed, which version of the signup wording you saw, and whether you are subscribed. To limit abuse of the form, a count of recent requests is kept against a short one-way hash of your IP address for up to two days. The address itself is not stored.</p>
