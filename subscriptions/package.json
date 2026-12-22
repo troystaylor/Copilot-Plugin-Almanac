@@ -4,6 +4,7 @@
   "private": true,
   "description": "Weekly digest signup for the Copilot Plugin Almanac: subscribe, confirm, unsubscribe and the Sunday send.",
   "main": "src/functions/*.js",
+  "scripts": { "test": "node --test \"test/**/*.test.js\"" },
   "engines": { "node": ">=20" },
   "dependencies": {
     "@azure/data-tables": "^13.2.2",
