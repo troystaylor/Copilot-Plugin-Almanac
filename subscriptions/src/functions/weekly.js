@@ -13,7 +13,7 @@ async function loadChangeLog() {
 
 /**
  * Sends the weekly digest to every confirmed subscriber, once per day at most. With `to`, sends only to that address
- * and records nothing, which is how to test it.
+ * and records nothing, which is how to test it. If that address is a confirmed subscriber, its unsubscribe links work.
  */
 async function sendWeekly(context, { to, days = 7, force = false } = {}) {
   const week = aggregate(await loadChangeLog(), new Date(), days);
@@ -27,7 +27,12 @@ async function sendWeekly(context, { to, days = 7, force = false } = {}) {
   }
 
   const recipients = [];
-  if (to) recipients.push({ email: to, id: "0".repeat(32), unsubToken: "test" });
+  if (to) {
+    // If the address is a confirmed subscriber, its unsubscribe link is the real one, so the whole flow can be tested.
+    const known = await store.getSubscriber(store.idFor(to));
+    const real = known?.status === "confirmed";
+    recipients.push({ email: to, id: real ? known.rowKey : "0".repeat(32), unsubToken: real ? known.unsubToken : "test" });
+  }
   else for await (const s of store.confirmedSubscribers()) recipients.push({ email: s.email, id: s.rowKey, unsubToken: s.unsubToken });
 
   let sent = 0;
@@ -63,12 +68,12 @@ app.timer("weeklyDigest", {
   },
 });
 
-// For testing: POST /api/admin/send-weekly?to=you@example.com&days=30 sends one copy to that address and nothing else.
+// For testing: POST /api/ops/send-weekly?to=you@example.com&days=30 sends one copy to that address and nothing else.
 // It needs the function key, so only the owner can call it.
 app.http("sendWeekly", {
   methods: ["POST"],
   authLevel: "function",
-  route: "admin/send-weekly",
+  route: "ops/send-weekly",
   handler: async (request, context) => {
     const to = request.query.get("to") ?? undefined;
     const days = Number(request.query.get("days") ?? 7);
