@@ -94,5 +94,59 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-22",
+    "added": [
+      {
+        "name": "PolicyCortex Evidence Review",
+        "publisher": "PolicyCortex",
+        "slug": "policycortex-evidence-review",
+        "summary": "Find open POA&M items and trace each one to its source record."
+      }
+    ],
+    "updated": [
+      {
+        "name": "Dovetail",
+        "publisher": "DOVETAIL RESEARCH PTY. LTD.",
+        "slug": "dovetail",
+        "reasons": [
+          "republished"
+        ]
+      },
+      {
+        "name": "Egnyte",
+        "publisher": "Egnyte, Inc.",
+        "slug": "egnyte",
+        "reasons": [
+          "republished"
+        ]
+      },
+      {
+        "name": "Intelligo",
+        "publisher": "Intelligo",
+        "slug": "intelligo",
+        "reasons": [
+          "version 1.0.3 to 1.1.0"
+        ]
+      },
+      {
+        "name": "Mighty",
+        "publisher": "Mighty-Maestro",
+        "slug": "mighty",
+        "reasons": [
+          "republished"
+        ]
+      },
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]

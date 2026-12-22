@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:17:57.303Z",
+  "generatedAt": "2026-12-22T11:02:08.439Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -7555,7 +7555,7 @@
       ],
       "skills": [],
       "version": "1.2.7",
-      "updated": "2026-12-01T05:16:22.2217404Z",
+      "updated": "2026-12-22T10:01:53.479034Z",
       "source": "graph",
       "privacyUrl": "https://dovetail.com/help/privacy-policy",
       "termsUrl": "https://dovetail.com/help/master-subscription-agreement",
@@ -8380,7 +8380,7 @@
         }
       ],
       "version": "4.5.2",
-      "updated": "2026-12-21T20:30:54.8792167Z",
+      "updated": "2026-12-22T01:58:53.665886Z",
       "source": "graph",
       "privacyUrl": "https://www.egnyte.com/corp/privacy_policy.html",
       "termsUrl": "https://www.egnyte.com/corp/terms_of_service.html",
@@ -14250,7 +14250,7 @@
       "name": "Intelligo",
       "publisher": "Intelligo",
       "publisherType": "partner",
-      "shortDescription": "Intelligo brings AI-powered risk intelligence into Copilot",
+      "shortDescription": "Search Intelligo due-diligence reports, red and yellow flags, and monitoring alerts in Copilot.",
       "description": "Intelligo is a due-diligence and background-screening platform. This app connects your Intelligo account to Microsoft 365 Copilot, so analysts can work with their reports in the tools they already use instead of switching to another application. Copilot would be able to answer questions such as: Which projects and subjects am I working on, and what stage is each report at? What are the red and yellow flags on a given person or company? What do the regulatory, litigation, sanctions and adverse-media findings say? What changed between two report levels, or since the last refresh? Which ongoing monitoring alerts and open action items need attention? Built for compliance, legal and investment…",
       "tags": [
         "Accounting and finance",
@@ -14271,7 +14271,7 @@
           "folder": "skills/intelligo-compare-reports",
           "name": "intelligo-compare-reports",
           "description": "Compare Intelligo background-check reports and report what changed or what overlaps. Use this skill whenever the user wants to compare, diff, or cross-reference Intelligo reports or profiles — including \"what changed since the last report\", \"refresh comparison\", \"compare this profile's new and old report\", \"what's common between these two profiles\", \"do these subjects share anything\", or comparing every profile in an Intelligo project against each other. Trigger on phrases like \"compare reports\", \"what's new in this refresh\", \"diff these profiles\", \"shared connections between profiles\", \"what did the upgrade add\", \"compare the two report levels\", and on any request that names two or more Intelligo profiles/reports and asks how they relate. Three modes: REFRESH (same profile over time, same level), LEVEL CHANGE (same profile, two different report levels — upgrade or interim), and CROSS-PROFILE (two or more distinct profiles, including a whole project). Read-only — never writes back to Intelligo.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/de5fc7fc-892d-5276-9a9d-479a346b86c3/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/de5fc7fc-892d-5276-9a9d-479a346b86c3/1.1.0",
           "files": [
             {
               "path": "files/references/profile-resolution.md",
@@ -14295,7 +14295,7 @@
           "folder": "skills/intelligo-export-pdf",
           "name": "intelligo-export-pdf",
           "description": "Guided PDF export from Intelligo — walks the user through scope and content options before calling exportPdf.  Trigger whenever the user wants to download, export, or get a PDF of a report or project in Intelligo,  or says things like \"download this report\", \"export to PDF\", \"get me the PDF for this project\",  \"download all profiles\", \"export the report for [name]\", or anything implying they want a PDF out of Intelligo. Always use this skill instead of calling exportPdf directly — it ensures the right scope and options are chosen first.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/631d3a1c-4004-5ec5-ab61-ddcb0e6fe7ee/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/631d3a1c-4004-5ec5-ab61-ddcb0e6fe7ee/1.1.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -14307,7 +14307,7 @@
           "folder": "skills/intelligo-legal-explainer",
           "name": "intelligo-legal-explainer",
           "description": "Explains legal and regulatory findings from Intelligo reports — individuals and companies. Four layers: definition, jurisdiction/issuing body context, pattern assessment, internet research. Trigger on: \"explain this finding\", \"what does this mean\", \"is this serious\", \"is this common in [country]\", \"what does the internet say\", \"is this a red flag\", \"explain this lawsuit\", \"what is a lien\", \"what is a bankruptcy filing\", \"explain this sanction\", \"what does this watchlist mean\", \"is this PEP significant\", \"what does SECO mean\", \"what is OFAC\", \"what does CAATSA listing mean\", \"what is OFSI\", \"explain this enforcement action\", \"what does sanctions list mean\", \"I want to know more on the regulatory findings\", \"how significant is this watchlist hit\", \"what does this designation mean\". Do NOT auto-trigger. Do NOT mix Intelligo data with internet data.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/c63a8e6c-e065-5304-b278-e1356fe76f6e/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/c63a8e6c-e065-5304-b278-e1356fe76f6e/1.1.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -14319,7 +14319,7 @@
           "folder": "skills/intelligo-prep-committee-deck",
           "name": "intelligo-prep-committee-deck",
           "description": "Convert Intelligo background-check findings into Investment Committee (IC) ready materials — narrative summaries, slide-ready snippets, polished PDFs, or PPTX decks. Works at any scope — single subject report, full deal/project rollup, or hybrid (project overview with one subject in depth). Use whenever an analyst asks to \"prepare for IC\", \"summarize the deal for committee\", \"roll up findings for project X\", \"build IC slides\", \"make an IC summary\", \"format Intelligo findings\", \"create a project one-pager\", \"write the IC memo section\", or wants to share Intelligo output with partners, board, GC, or risk committee. Different funds have very different IC styles, so this skill always conducts a short intake before generating output. Trigger generously — analysts often describe the destination (their IC, their deal, their project) rather than naming the format.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/d78e3c06-eba3-59a8-bb5c-067d54e48ecc/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/d78e3c06-eba3-59a8-bb5c-067d54e48ecc/1.1.0",
           "files": [
             {
               "path": "files/references/profile-resolution.md",
@@ -14375,7 +14375,7 @@
           "folder": "skills/intelligo-profile-summary",
           "name": "intelligo-profile-summary",
           "description": "High-level factual summary of one Intelligo profile — background check, credit check, and social media analysis, with executive summary, red/yellow flags, and key findings. Summarizes one profile (person or company), not a project; if the query is ambiguous it searches profiles and projects, and hands a project off to the project-summary skill. Use whenever the user wants a summary, recap, key takeaways, risk read, red flags, or major risks on a person or company in due diligence — even without saying \"Intelligo.\" Offers four selectable views (executive summary, flag count, flags + findings, per-tab breakdown) and asks which when unspecified. Triggers: \"summarize X\", \"red flags on X\", \"what did we find on X\", \"how many flags on X\", \"exec summary on X\", \"break X down by tab\". Do NOT use for web research, monitoring, action items, or project-level summaries.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/c6463df5-99ff-5b4d-b25f-b30636a5c25a/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/c6463df5-99ff-5b4d-b25f-b30636a5c25a/1.1.0",
           "files": [
             {
               "path": "files/references/examples.md",
@@ -14403,7 +14403,7 @@
           "folder": "skills/intelligo-project-summary",
           "name": "intelligo-project-summary",
           "description": "Deal/project-level summary across every profile in an Intelligo project — a synthesized project executive summary plus a short risk summary per subject (mini exec summary + red/yellow flags). Summarizes a whole investment (a project with multiple profiles), not a single subject; if the query is ambiguous it searches projects and profiles and hands a single profile off to the profile-summary skill. Can return the whole summary or just one part on request — the subject roster, the project overview, or the per-subject risk summaries. Triggers: \"summarize the X project/investment/deal\", \"roll up X\", \"risk across the X deal\", \"red flags across X\", \"what did we find on the X investment\", \"what should I know about the X deal\", \"who's in the X deal\", \"list the subjects/companies in X\", \"the gist of the X deal\", \"break the X deal down by subject\". Do NOT use for a single person/company (that's profile-summary), web research, monitoring, action items, or comparisons.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/f32aef86-9bc8-5745-b4a8-d7994247c057/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/f32aef86-9bc8-5745-b4a8-d7994247c057/1.1.0",
           "files": [
             {
               "path": "files/references/examples.md",
@@ -14419,7 +14419,7 @@
           "folder": "skills/intelligo-risk-trends",
           "name": "intelligo-risk-trends",
           "description": "Search and surface RISK TRENDS across an Intelligo client's own background-check reports — patterns across many reports, not one. Use when the user wants: flags trending over time by level (Red/Yellow/Info); flags broken down by theme or finding; newly emerging or spiking risks vs a prior period; comparisons across reports, subjects, or products; or a CROSS-PROFILE search for any entity/keyword (e.g. \"which profiles mention China\"). Flag categories are NOT a stored field — derive meaning from each flag's finding content, not its config name. Trigger on \"risk trends\", \"flag trends\", \"what risks are increasing\", \"break our flags down\", \"which reports mention X\", \"search across profiles for…\", even when Intelligo isn't named. Pulls flags and finding content via capabilities, not fixed tool names (see below); returns a chat summary + table, charts, or a dashboard.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/a7cf4cb7-15a2-5904-9084-6bdc749da905/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/a7cf4cb7-15a2-5904-9084-6bdc749da905/1.1.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -14431,7 +14431,7 @@
           "folder": "skills/intelligo-scope-new-project",
           "name": "intelligo-scope-new-project",
           "description": "This skill should be used when the user wants to start, scope, or set up a new Intelligo due-diligence project. Triggers include \"start a new project on X\", \"scope a DD on X\", \"what entities should I include for X\", \"set up due diligence for X\", \"new investigation on X\", \"I want to look into X\", or any message naming a company or fund to run diligence on (the client/org is taken from the user's authenticated session, so they need not name it). Do not use for post-project tracking, library lookups, or general DD questions — those are separate skills.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/86d7905e-51da-51f4-ba50-0d8dd76b0e7b/1.0.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/055df040-bf0c-41f5-baaa-092115aa1f3c/86d7905e-51da-51f4-ba50-0d8dd76b0e7b/1.1.0",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -14452,8 +14452,8 @@
           ]
         }
       ],
-      "version": "1.0.3",
-      "updated": "2026-12-01T05:24:28.705345Z",
+      "version": "1.1.0",
+      "updated": "2026-12-22T10:01:15.7539612Z",
       "source": "graph",
       "privacyUrl": "https://intelligo.ai/privacy",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
@@ -19165,7 +19165,7 @@
       ],
       "skills": [],
       "version": "1.0.5",
-      "updated": "2026-12-21T20:00:39.9645015Z",
+      "updated": "2026-12-22T08:00:28.7093141Z",
       "source": "graph"
     },
     {
@@ -23053,6 +23053,41 @@
       "iconUrl": "/data/icons/P_290983d4-dfcc-df7a-7959-0fe1e781cdae.png"
     },
     {
+      "id": "P_e9a2da8b-96f4-bf37-8718-bbd69420a974",
+      "name": "PolicyCortex Evidence Review",
+      "publisher": "PolicyCortex",
+      "publisherType": "partner",
+      "shortDescription": "Find open POA&M items and trace each one to its source record.",
+      "description": "Review a PolicyCortex Plan of Action and Milestones (POA&M) export in Microsoft Copilot. Add PolicyCortex Evidence Review in Microsoft Teams, attach your file, and ask which high-priority items are still open. See the recorded status, severity, control ID, and scheduled completion date for each finding. Trace the answer to the exact worksheet row or JSON record, even when several findings share a control. Check missing due dates before your next review. Use a PolicyCortex eMASS POA&M Excel workbook (.xlsx) or the native POA&M JSON file from a PolicyCortex ATO or CMMC package. You need access to Microsoft Copilot with file analysis and permission to use the app. File review requires no…",
+      "tags": [
+        "ITAdmin",
+        "Productivity",
+        "Workflow process management"
+      ],
+      "connectors": [],
+      "skills": [
+        {
+          "folder": "skills/policycortex-evidence-review",
+          "name": "policycortex-evidence-review",
+          "description": "Review a PolicyCortex Plan of Action and Milestones (POA&M) export. For active critical items, use the recorded Severity and Status fields. Return exact POA&M IDs, control IDs, dates and source rows.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6b50d2d3-f6d6-4647-8081-1368dd525cf2/2c89654a-9dc7-5cc1-80b3-800de6eaddba/1.0.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4351
+            },
+            {
+              "path": "files/scripts/review_poam.py",
+              "size": 5739
+            }
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "updated": "2026-12-22T10:00:44.0384592Z",
+      "source": "graph"
+    },
+    {
       "id": "P_e109f825-e264-3b79-4727-50e51b4ed274",
       "name": "PopHIVE Health for Copilot",
       "publisher": "Microsoft Corporation",
@@ -25658,7 +25693,7 @@
         }
       ],
       "version": "70.26348.37",
-      "updated": "2026-12-20T14:15:02.7439344Z",
+      "updated": "2026-12-22T09:42:04.1733839Z",
       "source": "graph",
       "privacyUrl": "https://go.microsoft.com/fwlink/p/?linkid=521839",
       "termsUrl": "https://www.microsoft.com/licensing/terms",
