@@ -37,23 +37,35 @@ const httpsUrl = (value) => (typeof value === "string" && /^https:\/\//.test(val
  * The name lookup is for the entries read from Microsoft Learn, which have no Graph title ID.
  */
 async function fetchPublicDetails() {
-  let data;
-  try {
-    data = JSON.parse(await getText(await findSnapshotUrl()));
-  } catch (e) {
-    console.warn(`  Catalog snapshot unavailable (${e.message}); trying the CDN copy`);
-    data = JSON.parse(await getText(CDN_CATALOG));
-  }
-  const titles = Array.isArray(data) ? data : Object.values(data).find(Array.isArray) ?? [];
+  // The website snapshot and the CDN copy are published separately and each lags new plugins by different amounts, so
+  // both are read and a title found in either is used. The snapshot wins when a title is in both.
+  const sources = [
+    ["snapshot", async () => getText(await findSnapshotUrl())],
+    ["CDN copy", () => getText(CDN_CATALOG)],
+  ];
   const byId = new Map();
   const byMicrosoftName = new Map();
-  for (const t of titles) {
-    const id = t.titleId ?? t.id;
-    if (!id) continue;
-    const details = { iconUrl: httpsUrl(t.iconUrl), privacyUrl: httpsUrl(t.privacyUrl), termsUrl: httpsUrl(t.termsOfUseUrl) };
-    byId.set(id, details);
-    if (t.publisher === "Microsoft Corporation" && typeof t.name === "string") byMicrosoftName.set(t.name.toLowerCase(), details);
+  let loaded = 0;
+  for (const [label, read] of sources) {
+    let data;
+    try {
+      data = JSON.parse(await read());
+    } catch (e) {
+      console.warn(`  Catalog ${label} unavailable (${e.message})`);
+      continue;
+    }
+    loaded++;
+    const titles = Array.isArray(data) ? data : Object.values(data).find(Array.isArray) ?? [];
+    for (const t of titles) {
+      const id = t.titleId ?? t.id;
+      if (!id) continue;
+      const details = { iconUrl: httpsUrl(t.iconUrl), privacyUrl: httpsUrl(t.privacyUrl), termsUrl: httpsUrl(t.termsOfUseUrl) };
+      if (!byId.has(id)) byId.set(id, details);
+      const name = typeof t.name === "string" ? t.name.toLowerCase() : "";
+      if (t.publisher === "Microsoft Corporation" && name && !byMicrosoftName.has(name)) byMicrosoftName.set(name, details);
+    }
   }
+  if (loaded === 0) throw new Error("Neither copy of the public Catalog could be read");
   return { byId, byMicrosoftName };
 }
 

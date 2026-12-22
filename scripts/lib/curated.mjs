@@ -21,9 +21,13 @@ function withFullerSkills(skills, curated) {
   ];
 }
 
-/** Learn entries have no logo in the catalogs. A file saved as public/curated/icons/<name>.png is used when present. */
+/**
+ * A plugin with no logo from the catalogs (Learn entries, and new plugins the public Catalog has not listed yet) uses
+ * a file saved as public/curated/icons/<name>.png when there is one. <name> is the plugin name, lowercased, with runs
+ * of other characters turned into hyphens.
+ */
 function withCuratedLogo(plugin, hasLogoFile) {
-  if (plugin.source !== "learn" || plugin.iconUrl) return plugin;
+  if (plugin.iconUrl) return plugin;
   const file = `${slugOf(plugin.name)}.png`;
   return hasLogoFile(file) ? { ...plugin, iconUrl: `/curated/icons/${file}` } : plugin;
 }
