@@ -30,7 +30,7 @@ app.http("unsubscribe", {
     if (!subscriber) return html(400, "<p>That unsubscribe link isn't valid.</p>");
     const form = new URLSearchParams(await request.text());
     if (form.get("action") === "delete") {
-      await store.deleteSubscriber(id);
+      await store.eraseSubscriber(id);
       return redirect("/deleted/");
     }
     if (subscriber.status !== "unsubscribed") {

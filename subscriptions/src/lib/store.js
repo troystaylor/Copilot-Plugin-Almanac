@@ -90,14 +90,33 @@ async function setMeta(key, value) {
   await t.upsertEntity({ partitionKey: "m", rowKey: key, value }, "Replace");
 }
 
-/** Removes a subscriber's row entirely, so nothing about them is kept. */
-async function deleteSubscriber(id) {
+const dayKey = (d) => `erased-${d.toISOString().slice(0, 10)}`;
+
+/**
+ * Removes a subscriber's row entirely, so no address is kept. When the person had confirmed (even if they had already
+ * unsubscribed), a count is kept so the owner's report can still say how many people left. The count holds no address.
+ * A signup that was never confirmed was never a subscriber and is not counted. Returns whether it was counted.
+ */
+async function eraseSubscriber(id, now = new Date()) {
   const t = await getTable();
+  const row = await getSubscriber(id);
+  if (!row) return false;
   await t.deleteEntity("s", id).catch((e) => {
     if (e.statusCode !== 404) throw e;
   });
+  if (row.status === "pending") return false;
+  const bump = async (key) => setMeta(key, String(Number((await getMeta(key)) ?? 0) + 1));
+  await bump("erasedTotal");
+  await bump(dayKey(now));
+  return true;
 }
 
+/** How many confirmed subscribers have been erased in all, and in the `days` days up to `now`. */
+async function erasedCounts(now = new Date(), days = 7) {
+  let recent = 0;
+  for (let i = 0; i < days; i++) recent += Number((await getMeta(dayKey(new Date(now.getTime() - i * 86_400_000)))) ?? 0);
+  return { total: Number((await getMeta("erasedTotal")) ?? 0), recent };
+}
 /**
  * Housekeeping for data that has no reason to stay: signups never confirmed after `pendingDays`, and throttle counters
  * older than two days. Returns how many rows went.
@@ -118,4 +137,4 @@ async function purgeStale(pendingDays = 30) {
   return { pending, counters };
 }
 
-module.exports = { allSubscribers, deleteSubscriber, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };
+module.exports = { allSubscribers, eraseSubscriber, erasedCounts, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };

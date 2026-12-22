@@ -13,8 +13,8 @@ app.http("subscriber", {
     const id = store.idFor(email);
     const row = await store.getSubscriber(id);
     if (request.method === "DELETE") {
-      await store.deleteSubscriber(id);
-      return { status: 200, jsonBody: { erased: Boolean(row) } };
+      const counted = await store.eraseSubscriber(id);
+      return { status: 200, jsonBody: { erased: Boolean(row), countedAsUnsubscribed: counted } };
     }
     return { status: 200, jsonBody: { exists: Boolean(row), status: row?.status ?? null, confirmedAt: row?.confirmedAt ?? null, unsubscribedAt: row?.unsubscribedAt ?? null } };
   },
