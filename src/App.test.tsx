@@ -1,0 +1,335 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+import { App } from "./App";
+import { catalog, day, popularity, stubFetch } from "./test-fixtures";
+import type { Catalog, Popularity } from "./types";
+
+const NAMES = ["Alpha Mail", "Bravo Docs", "Charlie Calendar", "Delta Data", "Echo Old"];
+
+function routes(over: { catalog?: Catalog | null; popularity?: Popularity | null; changes?: unknown } = {}) {
+  return {
+    "/data/catalog.json": over.catalog === undefined ? catalog : over.catalog,
+    "/archive/popularity.json": over.popularity === undefined ? popularity : over.popularity,
+    "/archive/changes.json": over.changes === undefined ? [] : over.changes,
+  };
+}
+
+async function renderApp(over: Parameters<typeof routes>[0] = {}) {
+  stubFetch(routes(over));
+  const view = render(<App />);
+  await screen.findByRole("heading", { name: "Find your next plugin" }, { timeout: 5000 });
+  return view;
+}
+
+/** The plugin cards in the main list (the last list of cards on the page; "Popular plugins" comes before it). */
+function mainCards() {
+  const lists = document.querySelectorAll("ul.cards");
+  return [...lists[lists.length - 1].querySelectorAll("li")];
+}
+const nameOf = (li: Element) => NAMES.find((n) => (li.textContent ?? "").startsWith(n)) ?? li.textContent;
+const order = () => mainCards().map(nameOf);
+
+const sortBy = (value: string) => userEvent.selectOptions(screen.getByLabelText("Sort by"), value);
+const pill = (name: string | RegExp) => screen.getByRole("button", { name });
+
+beforeEach(() => {
+  window.history.replaceState({}, "", "/");
+});
+
+describe("App: catalog", () => {
+  it("loads the catalog and shows a card for each plugin", async () => {
+    await renderApp();
+
+    expect(order().sort()).toEqual(["Alpha Mail", "Bravo Docs", "Charlie Calendar", "Delta Data"]);
+    expect(screen.getByText("All plugins")).toBeTruthy();
+    expect(mainCards()[0].textContent).toContain("short description");
+  });
+
+  it("explains when the catalog can't be loaded", async () => {
+    stubFetch(routes({ catalog: null }));
+    render(<App />);
+    expect((await screen.findByText(/Could not load the catalog: HTTP 404/)).textContent).toBeTruthy();
+  });
+
+  it("shows only dates in US format", async () => {
+    await renderApp();
+    expect(document.body.textContent).toContain("12/15/2026");
+    expect(document.body.textContent).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+  });
+});
+
+describe("App: sorting", () => {
+  it("defaults to Recently updated, newest first, with the date and version", async () => {
+    await renderApp();
+
+    expect((screen.getByLabelText("Sort by") as HTMLSelectElement).value).toBe("updated");
+    expect(order()).toEqual(["Bravo Docs", "Charlie Calendar", "Alpha Mail", "Delta Data"]);
+    expect(mainCards()[0].textContent).toContain("Updated 12/15/2026 · v2.1");
+    expect(mainCards()[3].textContent).toContain("Updated 12/01/2026 · v0.1");
+  });
+
+  it("sorts by name", async () => {
+    await renderApp();
+    await sortBy("name");
+    expect(order()).toEqual(["Alpha Mail", "Bravo Docs", "Charlie Calendar", "Delta Data"]);
+  });
+
+  it("sorts by newly added, using the first-seen date, with plugins that have none last", async () => {
+    await renderApp();
+    await sortBy("added");
+
+    expect(order()).toEqual(["Delta Data", "Bravo Docs", "Alpha Mail", "Charlie Calendar"]);
+    expect(mainCards()[0].textContent).toContain("Added 12/20/2026");
+    expect(mainCards()[1].textContent).toContain("Added 12/18/2026");
+    expect(mainCards()[3].textContent).not.toContain("Added");
+  });
+
+  it("sorts by most popular, with unranked plugins after, most recently updated first", async () => {
+    await renderApp();
+    await sortBy("popular");
+    expect(order()).toEqual(["Charlie Calendar", "Alpha Mail", "Bravo Docs", "Delta Data"]);
+  });
+
+  it("sorts by most popular without a popularity file, falling back to recently updated", async () => {
+    await renderApp({ popularity: null });
+    await sortBy("popular");
+    expect(order()).toEqual(["Bravo Docs", "Charlie Calendar", "Alpha Mail", "Delta Data"]);
+  });
+
+  it("sorts by most skills", async () => {
+    await renderApp();
+    await sortBy("skills");
+    expect(order()).toEqual(["Bravo Docs", "Charlie Calendar", "Alpha Mail", "Delta Data"]);
+    expect(mainCards()[0].textContent).toContain("3 skills");
+  });
+});
+
+describe("App: searching and filtering", () => {
+  it("filters by plugin name", async () => {
+    await renderApp();
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search plugins and skills" }), "bravo");
+    expect(order()).toEqual(["Bravo Docs"]);
+  });
+
+  it("filters by the text of a plugin's skills", async () => {
+    await renderApp();
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search plugins and skills" }), "free slot");
+    expect(order()).toEqual(["Charlie Calendar"]);
+  });
+
+  it("says so when nothing matches", async () => {
+    await renderApp();
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search plugins and skills" }), "zzzz");
+    expect(screen.getByText("No plugins match your search.")).toBeTruthy();
+    expect(mainCards()).toHaveLength(0);
+  });
+
+  it("filters by category pill, and All clears it", async () => {
+    await renderApp();
+    await userEvent.click(pill("Docs"));
+    expect(order()).toEqual(["Bravo Docs", "Delta Data"]);
+
+    await userEvent.click(pill("All"));
+    expect(order()).toHaveLength(4);
+  });
+
+  it("filters by publisher type", async () => {
+    await renderApp();
+    await userEvent.selectOptions(screen.getByLabelText("Publisher type"), "microsoft");
+    expect(order()).toEqual(["Alpha Mail"]);
+  });
+});
+
+describe("App: removed plugins", () => {
+  it("has Removed (N) as the last category pill", async () => {
+    await renderApp();
+    const pills = within(screen.getByRole("group", { name: "Categories" })).getAllByRole("button");
+    expect(pills.map((p) => p.textContent)).toEqual(["All", "Calendar", "Docs", "Email", "Removed (2)"]);
+  });
+
+  it("shows the removed plugins, noting they are no longer in the catalog", async () => {
+    await renderApp();
+    await userEvent.click(pill("Removed (2)"));
+
+    expect(screen.getByText("Removed plugins")).toBeTruthy();
+    expect(screen.getByText(/no longer in the catalog/i)).toBeTruthy();
+    expect(order().sort()).toEqual(["Alpha Mail", "Echo Old"]);
+    expect(mainCards().find((li) => nameOf(li) === "Echo Old")!.textContent).toContain("Removed 12/19/2026");
+  });
+
+  it("is exclusive with the other category pills", async () => {
+    await renderApp();
+    await userEvent.click(pill("Removed (2)"));
+    expect(pill("Removed (2)").getAttribute("aria-pressed")).toBe("true");
+
+    await userEvent.click(pill("Docs"));
+    expect(pill("Removed (2)").getAttribute("aria-pressed")).toBe("false");
+    expect(pill("Docs").getAttribute("aria-pressed")).toBe("true");
+    expect(order()).toEqual(["Bravo Docs", "Delta Data"]);
+
+    await userEvent.click(pill("Removed (2)"));
+    expect(pill("Docs").getAttribute("aria-pressed")).toBe("false");
+    expect(order().sort()).toEqual(["Alpha Mail", "Echo Old"]);
+
+    await userEvent.click(pill("All"));
+    expect(pill("Removed (2)").getAttribute("aria-pressed")).toBe("false");
+    expect(order()).toHaveLength(4);
+    expect(screen.queryByText(/no longer in the catalog/i)).toBeNull();
+  });
+});
+
+describe("App: popular plugins", () => {
+  const popularSection = () => screen.queryByRole("heading", { name: "Popular plugins" });
+
+  it("lists the popular plugins that are in the catalog, in popularity order", async () => {
+    await renderApp();
+
+    expect(popularSection()).toBeTruthy();
+    const popular = document.querySelectorAll("ul.cards")[0];
+    expect([...popular.querySelectorAll("li")].map(nameOf)).toEqual(["Charlie Calendar", "Alpha Mail"]);
+  });
+
+  it("is hidden when no popular plugin is in the catalog", async () => {
+    await renderApp({ popularity: { ...popularity, top: ["ghost", "nobody"] } });
+    expect(popularSection()).toBeNull();
+  });
+
+  it("is hidden without a popularity file", async () => {
+    await renderApp({ popularity: null });
+    expect(popularSection()).toBeNull();
+  });
+
+  it("is hidden while searching, filtering or viewing removed plugins, and returns after", async () => {
+    await renderApp();
+
+    const search = screen.getByRole("searchbox", { name: "Search plugins and skills" });
+    await userEvent.type(search, "mail");
+    expect(popularSection()).toBeNull();
+    await userEvent.clear(search);
+    expect(popularSection()).toBeTruthy();
+
+    await userEvent.click(pill("Docs"));
+    expect(popularSection()).toBeNull();
+    await userEvent.click(pill("All"));
+    expect(popularSection()).toBeTruthy();
+
+    await userEvent.selectOptions(screen.getByLabelText("Publisher type"), "partner");
+    expect(popularSection()).toBeNull();
+    await userEvent.selectOptions(screen.getByLabelText("Publisher type"), "all");
+    expect(popularSection()).toBeTruthy();
+
+    await userEvent.click(pill("Removed (2)"));
+    expect(popularSection()).toBeNull();
+    await userEvent.click(pill("All"));
+    expect(popularSection()).toBeTruthy();
+  });
+});
+
+describe("App: plugin pages", () => {
+  it("opens a plugin at /plugins/<slug>/ when its card is clicked, and returns home", async () => {
+    await renderApp();
+    await userEvent.click(within(mainCards()[0] as HTMLElement).getByText("Bravo Docs"));
+
+    expect(window.location.pathname).toBe("/plugins/bravo/");
+    expect((await screen.findByRole("heading", { level: 1, name: "Bravo Docs" })).textContent).toBe("Bravo Docs");
+    expect(document.title).toBe("Bravo Docs | Copilot Plugin Almanac");
+    expect(document.body.textContent).toContain("Bravo Docs long description");
+    expect(document.body.textContent).toContain("Updated 12/15/2026");
+    expect(document.body.textContent).toContain("v2.1");
+    expect(screen.queryByRole("heading", { name: "Find your next plugin" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Skills (3)" })).toBeTruthy();
+
+    await userEvent.click(screen.getByRole("button", { name: "All plugins" }));
+    expect(window.location.pathname).toBe("/");
+    expect(await screen.findByRole("heading", { name: "Find your next plugin" })).toBeTruthy();
+  });
+
+  it("opens the plugin named in the address when the page loads", async () => {
+    window.history.replaceState({}, "", "/plugins/delta/");
+    stubFetch(routes());
+    render(<App />);
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Delta Data" }, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "MCP servers (1)" })).toBeTruthy();
+  });
+
+  it("lists the version history, newest first, when the plugin has one", async () => {
+    window.history.replaceState({}, "", "/plugins/alpha/");
+    stubFetch(routes());
+    render(<App />);
+
+    const heading = await screen.findByRole("heading", { name: "Version history" }, { timeout: 5000 });
+    const list = heading.closest("section")!.querySelector("ul")!;
+    expect([...list.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["v1.0 · 12/10/2026 (current)", "v0.9 · 11/20/2026"]);
+  });
+
+  it("has no version history section for a plugin without one", async () => {
+    window.history.replaceState({}, "", "/plugins/bravo/");
+    stubFetch(routes());
+    render(<App />);
+
+    await screen.findByRole("heading", { level: 1, name: "Bravo Docs" }, { timeout: 5000 });
+    expect(screen.queryByRole("heading", { name: "Version history" })).toBeNull();
+  });
+
+  it("marks a removed plugin as no longer in the catalog", async () => {
+    window.history.replaceState({}, "", "/plugins/echo/");
+    stubFetch(routes());
+    render(<App />);
+
+    await screen.findByRole("heading", { level: 1, name: "Echo Old" }, { timeout: 5000 });
+    expect(screen.getByText("No longer in the catalog")).toBeTruthy();
+    expect(document.body.textContent).toContain("last seen on 12/18/2026");
+    expect(document.body.textContent).toContain("noticed missing on 12/19/2026");
+    expect(screen.queryByRole("link", { name: "in the catalog" })).toBeNull();
+    expect(document.title).toBe("Echo Old (removed) | Copilot Plugin Almanac");
+  });
+
+  it("links a removed plugin to the live plugin with the same name", async () => {
+    window.history.replaceState({}, "", "/plugins/alpha-old/");
+    stubFetch(routes());
+    render(<App />);
+
+    await screen.findByText("No longer in the catalog", {}, { timeout: 5000 });
+    const link = screen.getByRole("link", { name: "in the catalog" });
+    expect(link.getAttribute("href")).toBe("/plugins/alpha/");
+
+    await userEvent.click(link);
+    expect(window.location.pathname).toBe("/plugins/alpha/");
+    await waitFor(() => expect(screen.queryByText("No longer in the catalog")).toBeNull());
+    expect(screen.getByRole("heading", { level: 1, name: "Alpha Mail" })).toBeTruthy();
+  });
+
+  it("warns when the slug isn't in the catalog", async () => {
+    window.history.replaceState({}, "", "/plugins/nope/");
+    stubFetch(routes());
+    render(<App />);
+
+    expect((await screen.findByText(/That plugin isn't in the catalog/, {}, { timeout: 5000 })).textContent).toContain("removed or renamed");
+
+    await userEvent.click(screen.getByRole("link", { name: "Back to all plugins" }));
+    expect(window.location.pathname).toBe("/");
+    expect(await screen.findByRole("heading", { name: "Find your next plugin" })).toBeTruthy();
+  });
+
+  it("goes back to the previous page with the browser's back button", async () => {
+    await renderApp();
+    await userEvent.click(within(mainCards()[0] as HTMLElement).getByText("Bravo Docs"));
+    await screen.findByRole("heading", { level: 1, name: "Bravo Docs" });
+
+    window.history.back();
+    expect(await screen.findByRole("heading", { name: "Find your next plugin" })).toBeTruthy();
+  });
+});
+
+describe("App: changelog", () => {
+  it("shows the changelog under the list and opens a plugin from it", async () => {
+    await renderApp({ changes: [day("2026-12-20", { added: [{ name: "Delta Data", publisher: "Contoso", slug: "delta" }] })] });
+
+    expect(await screen.findByRole("heading", { name: "Changelog" })).toBeTruthy();
+    await userEvent.click(screen.getByRole("link", { name: "Delta Data" }));
+    expect(window.location.pathname).toBe("/plugins/delta/");
+    expect(await screen.findByRole("heading", { level: 1, name: "Delta Data" })).toBeTruthy();
+  });
+});

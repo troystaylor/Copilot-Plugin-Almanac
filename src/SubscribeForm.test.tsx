@@ -1,0 +1,158 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { SubscribeDialog } from "./SubscribeForm";
+import { stubFetch } from "./test-fixtures";
+
+const config = vi.hoisted(() => ({ enabled: true }));
+vi.mock("./config", () => ({
+  get SUBSCRIBE_ENABLED() {
+    return config.enabled;
+  },
+  SUBSCRIBE_URL: "https://subscribe.test/api/subscribe",
+}));
+
+const URL = "https://subscribe.test/api/subscribe";
+
+// The first open in a run is slow (Fluent's dialog is loaded and animated), so wait longer than the default.
+async function openDialog() {
+  const button = await screen.findByRole("button", { name: "Weekly digest" }, { timeout: 5000 });
+  await userEvent.click(button);
+  return screen.findByRole("dialog", {}, { timeout: 5000 });
+}
+
+async function submitEmail(email = "reader@example.com") {
+  await userEvent.type(screen.getByRole("textbox", { name: "Email address" }), email);
+  await userEvent.click(screen.getByRole("button", { name: "Subscribe" }));
+}
+
+const postedBody = (fetchMock: ReturnType<typeof stubFetch>) => JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string);
+
+describe("SubscribeDialog", () => {
+  it("renders nothing when signup is turned off", () => {
+    config.enabled = false;
+    try {
+      const { container } = render(<SubscribeDialog />);
+      expect(container.innerHTML).toBe("");
+      expect(screen.queryByRole("button", { name: "Weekly digest" })).toBeNull();
+    } finally {
+      config.enabled = true;
+    }
+  });
+
+  it("opens from the Weekly digest button", async () => {
+    render(<SubscribeDialog />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    const dialog = await openDialog();
+    expect(dialog.textContent).toContain("Get the weekly digest");
+    expect(screen.getByRole("textbox", { name: "Email address" })).toBeTruthy();
+  });
+
+  it("links the privacy notice in the consent text", async () => {
+    render(<SubscribeDialog />);
+    const dialog = await openDialog();
+
+    expect(dialog.textContent).toMatch(/you agree to receive a weekly email/);
+    const link = screen.getByRole("link", { name: "privacy notice" });
+    expect(link.getAttribute("href")).toBe("/privacy/");
+  });
+
+  it("keeps the honeypot field out of the accessibility tree and the tab order", async () => {
+    render(<SubscribeDialog />);
+    const dialog = await openDialog();
+
+    const trap = dialog.querySelector<HTMLInputElement>("input[name=website]")!;
+    expect(trap.getAttribute("aria-hidden")).toBe("true");
+    expect(trap.tabIndex).toBe(-1);
+    expect(trap.className).toBe("subscribe-trap");
+    expect(screen.getAllByRole("textbox").map((t) => t.getAttribute("name"))).not.toContain("website");
+  });
+
+  it("posts the email, an empty honeypot and the consent version as JSON", async () => {
+    const fetchMock = stubFetch({ [URL]: { ok: true, message: "Check your email to confirm." } });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail();
+
+    await screen.findByRole("status");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(URL);
+    expect(init.method).toBe("POST");
+    expect((init.headers as Record<string, string>)["Content-Type"]).toBe("application/json");
+    expect(postedBody(fetchMock)).toEqual({ email: "reader@example.com", website: "", consent: "weekly-digest-2026-12-21" });
+  });
+
+  it("sends whatever a bot typed into the honeypot so the server can reject it", async () => {
+    const fetchMock = stubFetch({ [URL]: { ok: true, message: "ok" } });
+    render(<SubscribeDialog />);
+    const dialog = await openDialog();
+    fireEvent.change(dialog.querySelector("input[name=website]")!, { target: { value: "http://spam.example" } });
+    await submitEmail();
+
+    await screen.findByRole("status");
+    expect(postedBody(fetchMock).website).toBe("http://spam.example");
+  });
+
+  it("shows the server's message and a Close button on success", async () => {
+    stubFetch({ [URL]: { ok: true, message: "Check your inbox for a confirmation link." } });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail();
+
+    const status = await screen.findByRole("status");
+    expect(status.textContent).toBe("Check your inbox for a confirmation link.");
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Subscribe" })).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Email address" })).toBeNull();
+  });
+
+  it("resets the form after the success dialog is closed", async () => {
+    stubFetch({ [URL]: { ok: true, message: "Done." } });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail();
+    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+    await openDialog();
+    expect(screen.getByRole("button", { name: "Subscribe" })).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("shows the server's error in an alert when the response is not ok", async () => {
+    stubFetch({ [URL]: () => new Response(JSON.stringify({ ok: false, message: "That email address isn't valid." }), { status: 400 }) });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail("reader@example.com");
+
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toBe("That email address isn't valid.");
+    // The form stays open so the reader can correct it and try again.
+    expect(screen.getByRole("button", { name: "Subscribe" })).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("falls back to a generic error when the failure response has no message", async () => {
+    stubFetch({ [URL]: () => new Response("Bad gateway", { status: 502 }) });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail();
+
+    expect((await screen.findByRole("alert")).textContent).toBe("Something went wrong. Please try again.");
+  });
+
+  it("says the service can't be reached when the request fails", async () => {
+    stubFetch({
+      [URL]: () => {
+        throw new TypeError("Failed to fetch");
+      },
+    });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail();
+
+    expect((await screen.findByRole("alert")).textContent).toContain("Couldn't reach the signup service");
+  });
+});

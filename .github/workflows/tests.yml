@@ -20,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The build-output tests check the finished site, so build it first.
+      - run: npm run build
       - run: npm test
       - name: Subscription Function tests
         working-directory: subscriptions
