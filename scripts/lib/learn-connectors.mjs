@@ -12,7 +12,7 @@ const OVERVIEW = "admin-published-federated-connectors";
 const HEADERS = { "User-Agent": "Copilot-Plugin-Almanac (+https://pluginalmanac.com)" };
 
 // Only for products where the category is obvious. Everything else is left untagged.
-const TAGS = { salesforce: ["CRM"], servicenow: ["ITAdmin"], snowflake: ["Data analytics"] };
+const TAGS = { salesforce: ["CRM"], servicenow: ["IT admin"], snowflake: ["Data analytics"] };
 
 const ENTITIES = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " ", "&amp;": "&" };
 

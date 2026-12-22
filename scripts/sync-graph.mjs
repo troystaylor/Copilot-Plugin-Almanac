@@ -16,6 +16,7 @@ import { addPublicDetails } from "./lib/icons.mjs";
 import { addSkillSources } from "./lib/skill-sources.mjs";
 import { fetchAdminPublishedConnectors, mergeAdminPublished } from "./lib/learn-connectors.mjs";
 import { getManagedIdentityToken } from "./lib/azure-auth.mjs";
+import { labelTags } from "./lib/categories.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = parseArgs(process.argv.slice(2));
@@ -207,7 +208,7 @@ function normalize(detail) {
     publisherType,
     shortDescription,
     description: plainText(detail.longDescription, 700) || shortDescription,
-    tags: (detail.categories ?? []).map(humanize),
+    tags: labelTags((detail.categories ?? []).map(humanize)),
     connectors,
     skills,
     version: detail.version ?? undefined,

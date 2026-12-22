@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assignSlugs, mergeCurated } from "./lib/curated.mjs";
+import { labelTags } from "./lib/categories.mjs";
 import { usDate } from "./lib/dates.mjs";
 import { historyFor } from "./lib/versions.mjs";
 
@@ -123,12 +124,13 @@ const withHistory = (p) => {
 // A plugin's first sighting is only a real "added" date if it came after record-keeping began.
 const firstSeen = (id) => versions[id]?.[0]?.seen;
 const recordsBegan = Object.keys(versions).map(firstSeen).filter(Boolean).sort()[0];
+const withLabels = (p) => ({ ...p, tags: labelTags(p.tags) });
 const withAddedOn = (p) => {
   const seen = firstSeen(p.id);
   return seen && seen > recordsBegan ? { ...p, addedOn: seen } : p;
 };
-const plugins = assigned.live.map(withHistory).map(withAddedOn);
-const removed = assigned.removed.map(withHistory);
+const plugins = assigned.live.map(withHistory).map(withAddedOn).map(withLabels);
+const removed = assigned.removed.map(withHistory).map(withLabels);
 write(catalogPath, JSON.stringify({ ...merged, plugins, removed }));
 
 for (const p of [...plugins, ...removed]) {
