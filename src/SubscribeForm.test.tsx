@@ -17,8 +17,15 @@ const URL = "https://subscribe.test/api/subscribe";
 // The first open in a run is slow (Fluent's dialog is loaded and animated), so wait longer than the default.
 async function openDialog() {
   const button = await screen.findByRole("button", { name: "Weekly digest" }, { timeout: 5000 });
-  await userEvent.click(button);
-  return screen.findByRole("dialog", {}, { timeout: 5000 });
+  // After a dialog has just closed, the first click can land before its exit animation has finished, so try again.
+  for (let attempt = 1; ; attempt++) {
+    await userEvent.click(button);
+    try {
+      return await screen.findByRole("dialog", {}, { timeout: 2500 });
+    } catch (e) {
+      if (attempt >= 3) throw e;
+    }
+  }
 }
 
 async function submitEmail(email = "reader@example.com") {
