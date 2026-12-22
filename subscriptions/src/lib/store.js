@@ -47,6 +47,12 @@ async function saveSubscriber(entity) {
   await t.upsertEntity({ partitionKey: "s", ...entity }, "Merge");
 }
 
+/** Every subscriber row, whatever its status. */
+async function* allSubscribers() {
+  const t = await getTable();
+  for await (const e of t.listEntities({ queryOptions: { filter: "PartitionKey eq 's'" } })) yield e;
+}
+
 async function* confirmedSubscribers() {
   const t = await getTable();
   for await (const e of t.listEntities({ queryOptions: { filter: "PartitionKey eq 's' and status eq 'confirmed'" } })) yield e;
@@ -112,4 +118,4 @@ async function purgeStale(pendingDays = 30) {
   return { pending, counters };
 }
 
-module.exports = { deleteSubscriber, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };
+module.exports = { allSubscribers, deleteSubscriber, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };
