@@ -113,6 +113,13 @@ test("a moved page forwards to a live plugin, and the app shell is available for
   }
 });
 
+test("the IndexNow key file is served from the site root and is not listed in the sitemap", opts, () => {
+  const key = readdirSync(dist).find((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+  assert.ok(key, "a <key>.txt file is in the build");
+  assert.equal(read(join(dist, key)).trim(), key.replace(".txt", ""));
+  assert.ok(!read(join(dist, "sitemap.xml")).includes(key));
+});
+
 // ---------------------------------------------------------------- the data files the build reads
 
 test("the committed catalog and archive files have the shape the site expects", () => {

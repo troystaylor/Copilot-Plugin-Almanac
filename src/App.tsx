@@ -172,6 +172,15 @@ export function App() {
 
   const selected = [...(catalog?.plugins ?? []), ...removedPlugins].find((p) => slugOf(p) === selectedSlug) ?? null;
 
+  // After moving between the list and a plugin page, put focus on the new page heading so keyboard and screen reader users
+  // are not left on an element that has gone. Not done for the first page load.
+  const shownSlug = useRef(selectedSlug);
+  useEffect(() => {
+    if (shownSlug.current === selectedSlug) return;
+    shownSlug.current = selectedSlug;
+    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
+  }, [selectedSlug]);
+
   // Usage counts. A plugin view is recorded once each time a different plugin page opens.
   const lastView = useRef<string | null>(null);
   useEffect(() => {
@@ -244,7 +253,17 @@ export function App() {
 
   return (
     <>
-      <div className="topbar">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <header className="topbar">
         <div className="topbar-inner">
           <span className="brand">
             <Button
@@ -270,20 +289,36 @@ export function App() {
           </span>
           <SubscribeDialog />
         </div>
-      </div>
+      </header>
 
       <div className="page">
-        {error && (
-          <MessageBar intent="error">
-            <MessageBarBody>Could not load the catalog: {error}</MessageBarBody>
-          </MessageBar>
+        {!catalog && (
+          <main id="main" tabIndex={-1}>
+            {error && (
+              <MessageBar intent="error">
+                <MessageBarBody>Could not load the catalog: {error}</MessageBarBody>
+              </MessageBar>
+            )}
+            {!error && <Spinner label="Loading…" />}
+          </main>
         )}
-        {!catalog && !error && <Spinner label="Loading…" />}
 
         {catalog && !selected && (
-          <main>
+          <main id="main" tabIndex={-1}>
+            {selectedSlug && (
+              <MessageBar intent="warning">
+                <MessageBarBody>
+                  That plugin isn't in the catalog. It may have been removed or renamed.{" "}
+                  <Link href="/" onClick={(e) => { e.preventDefault(); select(null); }}>
+                    Back to all plugins
+                  </Link>
+                </MessageBarBody>
+              </MessageBar>
+            )}
             <section className="hero">
-              <LargeTitle as="h1">Every Copilot plugin, in detail</LargeTitle>
+              <LargeTitle as="h1" tabIndex={-1}>
+                Every Copilot plugin, in detail
+              </LargeTitle>
               <Subtitle1 as="p">Browse plugins, connectors and the skills inside them.</Subtitle1>
             </section>
 
@@ -295,14 +330,7 @@ export function App() {
                 <ul className="cards">
                   {popularPlugins.map((p) => (
                     <li key={p.id}>
-                      <Card appearance="outline" className="plugin-card" onClick={() => select(p, "popular")}>
-                        <CardHeader
-                          image={<PluginIcon plugin={p} size={28} />}
-                          header={<Text weight="semibold">{p.name}</Text>}
-                          description={<Caption1>{counts(p)}</Caption1>}
-                        />
-                        <Body1 className="desc">{p.shortDescription}</Body1>
-                      </Card>
+                      <PluginCard plugin={p} subtitle={counts(p)} onOpen={() => select(p, "popular")} />
                     </li>
                   ))}
                 </ul>
@@ -381,7 +409,7 @@ export function App() {
                 </Select>
               </div>
 
-              <Text as="h3" weight="semibold" className="sectionhead">
+              <Text as="h3" weight="semibold" className="sectionhead" aria-live="polite" aria-atomic="true">
                 {showRemoved ? "Removed plugins" : tag ?? "All plugins"} <span className="count">({results.length})</span>
               </Text>
               {showRemoved && (
@@ -393,27 +421,20 @@ export function App() {
               <ul className="cards">
                 {results.slice(0, visible).map((p) => (
                   <li key={p.id}>
-                    <Card appearance="outline" className="plugin-card" onClick={() => select(p, query.trim() ? "search" : "list")}>
-                      <CardHeader
-                        image={<PluginIcon plugin={p} size={28} />}
-                        header={<Text weight="semibold">{p.name}</Text>}
-                        description={
-                          <Caption1>
-                            {p.removed
-                              ? `Removed ${usDate(p.removed.on)}`
-                              : sort === "updated" && p.updated
-                                ? `Updated ${usDate(p.updated)}${p.version ? ` · v${p.version}` : ""}`
-                                : sort === "added" && p.addedOn
-                                  ? `Added ${usDate(p.addedOn)}`
-                                  : counts(p)}
-                          </Caption1>
-                        }
-                      />
-                      <Body1 className="desc">{p.shortDescription}</Body1>
-                      <Caption1 className="cat">
-                        {p.tags[0] ?? PUBLISHER_LABELS[p.publisherType]} · {PUBLISHER_LABELS[p.publisherType]}
-                      </Caption1>
-                    </Card>
+                    <PluginCard
+                      plugin={p}
+                      subtitle={
+                        p.removed
+                          ? `Removed ${usDate(p.removed.on)}`
+                          : sort === "updated" && p.updated
+                            ? `Updated ${usDate(p.updated)}${p.version ? ` · v${p.version}` : ""}`
+                            : sort === "added" && p.addedOn
+                              ? `Added ${usDate(p.addedOn)}`
+                              : counts(p)
+                      }
+                      showCategory
+                      onOpen={() => select(p, query.trim() ? "search" : "list")}
+                    />
                   </li>
                 ))}
               </ul>
@@ -442,17 +463,6 @@ export function App() {
             onOpen={select}
           />
         )}
-        {catalog && selectedSlug && !selected && (
-          <MessageBar intent="warning">
-            <MessageBarBody>
-              That plugin isn't in the catalog. It may have been removed or renamed.{" "}
-              <Link href="/" onClick={(e) => { e.preventDefault(); select(null); }}>
-                Back to all plugins
-              </Link>
-            </MessageBarBody>
-          </MessageBar>
-        )}
-
         {catalog && (
           <footer>
             <p>
@@ -479,6 +489,56 @@ export function App() {
         )}
       </div>
     </>
+  );
+}
+
+/**
+ * One plugin in a list. The name is a real link (so it can be reached and opened from the keyboard, and opened in a new
+ * tab), and its ::after stretches over the whole card so the whole card can be clicked.
+ */
+function PluginCard({ plugin, subtitle, showCategory = false, onOpen }: { plugin: Plugin; subtitle: string; showCategory?: boolean; onOpen: () => void }) {
+  return (
+    <Card appearance="outline" className="plugin-card">
+      <CardHeader
+        image={<PluginIcon plugin={plugin} size={28} />}
+        header={
+          <Link
+            className="card-link"
+            href={`/plugins/${encodeURIComponent(slugOf(plugin))}/`}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onOpen();
+            }}
+          >
+            <Text weight="semibold">{plugin.name}</Text>
+          </Link>
+        }
+        description={<Caption1>{subtitle}</Caption1>}
+      />
+      <Body1 className="desc">{plugin.shortDescription}</Body1>
+      {showCategory && (
+        <Caption1 className="cat">
+          {plugin.tags[0] ?? PUBLISHER_LABELS[plugin.publisherType]} · {PUBLISHER_LABELS[plugin.publisherType]}
+        </Caption1>
+      )}
+    </Card>
+  );
+}
+
+/** A pre-filled GitHub issue form (or an email) for a wrong logo, description, category or anything else on a plugin page. */
+function ReportProblem({ plugin }: { plugin: Plugin }) {
+  const page = `https://pluginalmanac.com/plugins/${encodeURIComponent(slugOf(plugin))}/`;
+  const issue = `${REPO_URL}/issues/new?template=plugin-data.yml&title=${encodeURIComponent(`Plugin data: ${plugin.name}`)}&plugin=${encodeURIComponent(page)}`;
+  const mail = `mailto:troy@troystaylor.com?subject=${encodeURIComponent(`Almanac: ${plugin.name}`)}&body=${encodeURIComponent(`About ${page}\n\nWhat is wrong:\n`)}`;
+  return (
+    <Caption1 as="p" className="report-problem">
+      Something wrong with this entry, such as the logo, description or category?{" "}
+      <Link href={issue} target="_blank" rel="noopener noreferrer">
+        Report it on GitHub
+      </Link>{" "}
+      or <Link href={mail}>email me</Link>.
+    </Caption1>
   );
 }
 
@@ -527,7 +587,7 @@ function PluginDetail({
   };
 
   return (
-    <main className="detail">
+    <main className="detail" id="main" tabIndex={-1}>
       <Button appearance="subtle" icon={<ArrowLeft20Regular />} onClick={onBack}>
         All plugins
       </Button>
@@ -535,7 +595,9 @@ function PluginDetail({
       <div className="detail-head">
         <PluginIcon plugin={plugin} size={48} />
         <div>
-          <Title1 as="h1">{plugin.name}</Title1>
+          <Title1 as="h1" tabIndex={-1}>
+            {plugin.name}
+          </Title1>
           <Body1 as="p" className="meta">
             {plugin.publisher} · {PUBLISHER_LABELS[plugin.publisherType]} · {counts(plugin)}
             {plugin.version && ` · v${plugin.version}`}
@@ -631,6 +693,7 @@ function PluginDetail({
       )}
       {!removed && files && <FileBrowser key={plugin.id} files={files} rootName={folder} onDownload={download} />}
       <PluginContents plugin={plugin} />
+      <ReportProblem plugin={plugin} />
     </main>
   );
 }

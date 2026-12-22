@@ -19,7 +19,9 @@ async function openDialog() {
   const button = await screen.findByRole("button", { name: "Weekly digest" }, { timeout: 5000 });
   // After a dialog has just closed, the first click can land before its exit animation has finished, so try again.
   for (let attempt = 1; ; attempt++) {
-    await userEvent.click(button);
+    // A plain click event is used because it is synchronous; a simulated pointer sequence occasionally lost the click
+    // while Fluent was still setting up its focus handling.
+    fireEvent.click(button);
     try {
       return await screen.findByRole("dialog", {}, { timeout: 2500 });
     } catch (e) {

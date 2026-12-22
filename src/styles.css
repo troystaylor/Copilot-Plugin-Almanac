@@ -111,3 +111,18 @@ footer p { margin: 0 0 8px; }
 .changelog-day p { display: block; margin: 2px 0 0; }
 .changelog-day h3 { display: inline-block; margin-right: 8px; }
 .changelog-quiet { color: var(--colorNeutralForeground3); }
+
+/* Keyboard and screen reader access */
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 16px; background: var(--colorNeutralBackground1); color: var(--colorBrandForeground1); border: 2px solid var(--colorStrokeFocus2); border-radius: var(--borderRadiusMedium); }
+.skip-link:focus { left: 8px; }
+.plugin-card { position: relative; cursor: pointer; }
+.plugin-card:hover { background: var(--colorNeutralBackground1Hover); }
+.card-link { color: inherit; text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-link:focus-visible { outline: none; }
+.card-link:focus-visible::after { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px; }
+main:focus, h1:focus { outline: none; }
+.doc:focus-visible, .md-table:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: -2px; }
+
+.report-problem { display: block; margin: 32px 0 8px; color: var(--colorNeutralForeground3); }

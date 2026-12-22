@@ -1,0 +1,44 @@
+name: Plugin data problem
+description: Report a wrong logo, description, category, version or anything else on a plugin page.
+title: "Plugin data: "
+labels: ["plugin-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the Almanac accurate. Most of the data comes straight from Microsoft's plugin catalog, so a fix may need to be made by the plugin's publisher. I'll say so if that is the case.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin page
+      description: The address of the plugin's page on pluginalmanac.com.
+      placeholder: https://pluginalmanac.com/plugins/example/
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - Logo is wrong or missing
+        - Description is wrong
+        - Category is wrong
+        - Version or update date is wrong
+        - Skills or MCP server are wrong or missing
+        - Plugin is missing from the catalog, or shown as removed by mistake
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should it say or show instead? A link to the publisher's own page or logo helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: publisher
+    attributes:
+      label: Are you the plugin's publisher?
+      options:
+        - label: Yes, I publish this plugin

@@ -171,7 +171,7 @@ export function FileBrowser({ files, rootName, onDownload }: Props) {
                   <Body1>This is a binary file and can't be previewed. Use Download to save it.</Body1>
                 </div>
               ) : isDoc && !showRaw ? (
-                <div className="doc">
+                <div className="doc" tabIndex={0} role="region" aria-label="File preview">
                   <Markdown source={selected.text ?? ""} />
                 </div>
               ) : (

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { App } from "./App";
@@ -328,8 +328,83 @@ describe("App: changelog", () => {
     await renderApp({ changes: [day("2026-12-20", { added: [{ name: "Delta Data", publisher: "Contoso", slug: "delta" }] })] });
 
     expect(await screen.findByRole("heading", { name: "Changelog" })).toBeTruthy();
-    await userEvent.click(screen.getByRole("link", { name: "Delta Data" }));
+    await userEvent.click(within(screen.getByRole("region", { name: "Changelog" })).getByRole("link", { name: "Delta Data" }));
     expect(window.location.pathname).toBe("/plugins/delta/");
     expect(await screen.findByRole("heading", { level: 1, name: "Delta Data" })).toBeTruthy();
+  });
+});
+
+describe("App: keyboard and screen reader access", () => {
+  it("lists every plugin as a real link to its own page", async () => {
+    await renderApp();
+    const links = mainCards().map((li) => li.querySelector("a")!);
+    expect(links.map((a) => a.getAttribute("href")).sort()).toEqual(["/plugins/alpha/", "/plugins/bravo/", "/plugins/charlie/", "/plugins/delta/"]);
+  });
+
+  it("opens a plugin with the keyboard and moves focus to its heading", async () => {
+    await renderApp();
+    const link = within(mainCards()[0] as HTMLElement).getByRole("link");
+    link.focus();
+    await userEvent.keyboard("{Enter}");
+
+    const heading = await screen.findByRole("heading", { level: 1, name: "Bravo Docs" });
+    expect(window.location.pathname).toBe("/plugins/bravo/");
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+  });
+
+  it("leaves the browser alone when a card link is opened in a new tab", async () => {
+    await renderApp();
+    const link = within(mainCards()[0] as HTMLElement).getByRole("link");
+    // jsdom cannot navigate, so stop the browser default after the app has had its say.
+    document.addEventListener("click", (e) => e.preventDefault(), { once: true });
+    fireEvent.click(link, { ctrlKey: true });
+    expect(window.location.pathname).toBe("/");
+  });
+
+  it("returns focus to the page heading when going back to the list", async () => {
+    await renderApp();
+    await userEvent.click(within(mainCards()[0] as HTMLElement).getByRole("link"));
+    await screen.findByRole("heading", { level: 1, name: "Bravo Docs" });
+    await userEvent.click(screen.getByRole("button", { name: "All plugins" }));
+
+    const heading = await screen.findByRole("heading", { level: 1, name: "Every Copilot plugin, in detail" });
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+  });
+
+  it("has a header, a main landmark and a skip link that moves focus to the content", async () => {
+    await renderApp();
+    expect(screen.getByRole("banner")).toBeTruthy();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    await userEvent.click(screen.getByRole("link", { name: "Skip to content" }));
+    expect(document.activeElement).toBe(screen.getByRole("main"));
+  });
+
+  it("announces how many plugins match when searching", async () => {
+    await renderApp();
+    const status = screen.getByText("All plugins").closest("[aria-live]");
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+  });
+});
+
+describe("App: reporting a problem", () => {
+  it("offers a pre-filled GitHub issue and an email on a plugin page", async () => {
+    await renderApp();
+    await userEvent.click(within(mainCards()[0] as HTMLElement).getByRole("link"));
+    await screen.findByRole("heading", { level: 1, name: "Bravo Docs" });
+
+    const issue = new URL(screen.getByRole("link", { name: "Report it on GitHub" }).getAttribute("href")!);
+    expect(issue.origin + issue.pathname).toBe("https://github.com/troystaylor/Copilot-Plugin-Almanac/issues/new");
+    expect(issue.searchParams.get("template")).toBe("plugin-data.yml");
+    expect(issue.searchParams.get("title")).toBe("Plugin data: Bravo Docs");
+    expect(issue.searchParams.get("plugin")).toBe("https://pluginalmanac.com/plugins/bravo/");
+
+    const mail = screen.getByRole("link", { name: "email me" }).getAttribute("href")!;
+    expect(mail.startsWith("mailto:troy@troystaylor.com?")).toBe(true);
+    expect(decodeURIComponent(mail)).toContain("https://pluginalmanac.com/plugins/bravo/");
+  });
+
+  it("is not on the home page", async () => {
+    await renderApp();
+    expect(screen.queryByRole("link", { name: "Report it on GitHub" })).toBeNull();
   });
 });

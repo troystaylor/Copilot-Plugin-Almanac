@@ -35,6 +35,7 @@ export function Markdown({ source }: { source: string }) {
   const blocks: ReactNode[] = [];
   let i = 0;
   let key = 0;
+  let tableCount = 0;
 
   while (i < lines.length) {
     const line = lines[i];
@@ -51,7 +52,7 @@ export function Markdown({ source }: { source: string }) {
       while (i < lines.length && lines[i].trimStart().startsWith("|")) rows.push(lines[i++]);
       const [head, , ...body] = rows;
       blocks.push(
-        <div className="md-table" key={key++}>
+        <div className="md-table" key={key++} tabIndex={0} role="region" aria-label={`Table ${++tableCount}`}>
           <table>
             <thead>
               <tr>{cells(head).map((c, j) => <th key={j}>{inline(c)}</th>)}</tr>

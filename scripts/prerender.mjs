@@ -187,10 +187,10 @@ a{color:#0f6cbd}h1{font-size:26px}h2{font-size:18px;margin-top:28px}
 @media (prefers-color-scheme:dark){body{background:#1b1a19;color:#f3f2f1}a{color:#6cb8f6}}
 </style>
 </head>
-<body>
+<body><main>
 <p><a href="/">Copilot Plugin Almanac</a></p>
 ${body}
-</body>
+</main></body>
 </html>
 `,
   );

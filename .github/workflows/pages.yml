@@ -34,3 +34,8 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Only after the nightly catalog commit, and only once the new pages are live. Never fails the deployment.
+      - name: Tell Bing and other search engines about changed pages (IndexNow)
+        if: startsWith(github.event.head_commit.message, 'Update catalog')
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
