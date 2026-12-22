@@ -13,6 +13,7 @@ import { readFileSync, mkdirSync, writeFileSync, renameSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { addPublicDetails } from "./lib/icons.mjs";
+import { addSiteIcons } from "./lib/site-icons.mjs";
 import { addSkillSources } from "./lib/skill-sources.mjs";
 import { fetchAdminPublishedConnectors, mergeAdminPublished } from "./lib/learn-connectors.mjs";
 import { getManagedIdentityToken } from "./lib/azure-auth.mjs";
@@ -288,6 +289,8 @@ async function main() {
     try {
       const icons = await addPublicDetails(plugins, outDir);
       console.log(`  ${icons.saved} logos saved, ${icons.withoutLogo} plugins without a logo`);
+      const site = await addSiteIcons(plugins, outDir);
+      console.log(`  ${site.found} of ${site.tried} remaining plugins got their publisher's website icon`);
     } catch (e) {
       console.warn(`  Logos skipped: ${e.message}`);
     }
