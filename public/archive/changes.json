@@ -172,6 +172,36 @@
         "publisher": "PolicyCortex",
         "slug": "policycortex-evidence-review",
         "summary": "Find open POA&M items and trace each one to its source record."
+      },
+      {
+        "name": "Legal 500",
+        "publisher": "Legal 500",
+        "slug": "legal-500",
+        "summary": "Answers questions about Legal 500's published rankings of law firms and lawyers."
+      },
+      {
+        "name": "Microsoft Power BI Authoring",
+        "publisher": "Microsoft Corporation",
+        "slug": "microsoft-power-bi-authoring",
+        "summary": "Create, edit, and manage Power BI semantic models in Microsoft Fabric workspaces"
+      },
+      {
+        "name": "Sellforte MCP",
+        "publisher": "Sellforte",
+        "slug": "sellforte-mcp",
+        "summary": "Ask Microsoft 365 Copilot about your Sellforte MMM, incrementality tests and media plans."
+      },
+      {
+        "name": "Validity Engage",
+        "publisher": "Validity Inc",
+        "slug": "validity-engage",
+        "summary": "Enterprise email intelligence and pre-send QA"
+      },
+      {
+        "name": "Workshop",
+        "publisher": "Workshop Software, Inc.",
+        "slug": "workshop",
+        "summary": "Post Workshop emails to Microsoft Teams and ask Microsoft 365 Copilot about them"
       }
     ],
     "updated": [
@@ -213,6 +243,14 @@
         "slug": "sales",
         "reasons": [
           "republished"
+        ]
+      },
+      {
+        "name": "IDC",
+        "publisher": "Microsoft Corporation",
+        "slug": "idc",
+        "reasons": [
+          "version 1.2.1 to 1.3.1"
         ]
       }
     ],

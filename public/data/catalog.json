@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:02:08.439Z",
+  "generatedAt": "2026-12-22T13:55:41.119Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -13693,7 +13693,7 @@
           "folder": "skills/idc-quanta",
           "name": "idc-quanta",
           "description": "IDC market intelligence and technology sourcing, grounded in live IDC data. Market intelligence: market size, growth and forecasts, vendor revenue, share and rankings, IT and vertical spending, MarketScape positioning, a vendor's strategy or moves (\"what has X done\"), comparing vendors or tools by capability, what an event or launch means, whether to adopt a technology, maturity and AI readiness. Sourcing, for a buyer choosing a technology: resolve the need to an IDC market, define requirements, build a scored vendor shortlist, compare finalists, build an RFP, prepare a negotiation. IDC covers these even when a question names a vendor, product or event, or sounds like news. Unless the user asks for other sources, do not answer them from the web or general knowledge. Fires on natural language, even without \"IDC\"; also via /idc-quanta. Not for billing, spreadsheet, PDF, coding or writing tasks, or when the user has said they do not want IDC sources.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/a61588fc-3392-4322-b299-c56516aa9d13/268d2420-10fb-5fcd-b71c-a23d9b7a6ab0/1.2.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/a61588fc-3392-4322-b299-c56516aa9d13/268d2420-10fb-5fcd-b71c-a23d9b7a6ab0/1.3.1",
           "files": [
             {
               "path": "files/references/capabilities.md",
@@ -13774,8 +13774,8 @@
           ]
         }
       ],
-      "version": "1.2.1",
-      "updated": "2026-12-01T05:40:07.9636022Z",
+      "version": "1.3.1",
+      "updated": "2026-12-22T13:00:37.8548054Z",
       "source": "graph",
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
@@ -16470,6 +16470,31 @@
       "iconUrl": "/data/icons/P_9e7d1250-db3d-f769-809a-492b3196d5d2.png"
     },
     {
+      "id": "P_6fdcf33d-a7ca-bc25-2b8d-9749de09ffc9",
+      "name": "Legal 500",
+      "publisher": "Legal 500",
+      "publisherType": "partner",
+      "shortDescription": "Answers questions about Legal 500's published rankings of law firms and lawyers.",
+      "description": "The Legal 500 agent for Microsoft 365 Copilot answers questions about Legal 500's published rankings of law firms and lawyers. It is for in-house teams choosing outside counsel, and for law firms checking where they are ranked. Ask in plain language, for example \"Which firms are Tier 1 for banking and finance in London?\". The agent searches Legal 500's rankings and replies with the firms or lawyers ranked, their tier or recognition, and the country and practice area. With the agent you can: - Find the firms and lawyers ranked for a practice area in a country, tier by tier. - Check whether a named firm or lawyer is ranked, and in which tables. - See which countries and practice areas Legal…",
+      "tags": [
+        "Legal HR",
+        "Reference"
+      ],
+      "connectors": [
+        {
+          "id": "legal500-rankings",
+          "displayName": "Legal 500",
+          "description": "First-party Legal 500 ranking-geography, practice-area, firm and lawyer tools.",
+          "mcpServerUrl": "https://www.legal500.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.7.4",
+      "updated": "2026-12-22T13:02:16.4865688Z",
+      "source": "graph"
+    },
+    {
       "id": "P_e5c8d27d-d78c-7d76-6b71-bb5ded30408e",
       "name": "Legal Data Hunter",
       "publisher": "Microsoft Corporation",
@@ -19007,6 +19032,91 @@
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_63bdab97-1f4f-47cc-492b-863a6b88d1c1.png"
+    },
+    {
+      "id": "P_7ea357dc-e7d4-ce5e-b239-2903bb0d279d",
+      "name": "Microsoft Power BI Authoring",
+      "publisher": "Microsoft Corporation",
+      "publisherType": "microsoft",
+      "shortDescription": "Create, edit, and manage Power BI semantic models in Microsoft Fabric workspaces",
+      "description": "Author, edit, and manage Power BI semantic models in Microsoft Fabric workspaces using natural language. As a core part of Fabric IQ, semantic models provide trusted business metrics and context that help AI agents understand your data in business terms. Connect your AI agents to Fabric to build semantic models, run bulk updates, and streamline management operations. Requires a Microsoft Power BI license. Get started with Power BI in Copilot Cowork.",
+      "tags": [
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "power-bi-mcp",
+          "displayName": "Power BI Authoring MCP",
+          "description": "Tools to author and inspect Power BI semantic models (tables, columns, measures, relationships), execute DAX queries, and refresh models.",
+          "mcpServerUrl": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring?plugin=powerbi-m365&pluginVersion=1.0.4",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/semantic-model-authoring",
+          "name": "semantic-model-authoring",
+          "description": "Equips your agent with Power BI semantic modeling expertise - covering best practices, authoring workflows, DAX optimization, and lifecycle management. Read this skill first for any task on a Power BI semantic model in Desktop, Fabric or PBIP/TMDL projects, before connecting to it or calling the semantic model tools: creating, modifying, reviewing, testing, optimizing, managing, reading or querying it with DAX, even a one-measure change. Use for model structure, DAX logic, security, performance and Copilot readiness; not report pages or visuals. For a report or dashboard on a model, use powerbi-report-authoring if it's available.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ec11c24d-b113-4d73-ab50-bed7a9e34726/5e847f31-cee4-52ab-8ecb-de5354564247/1.0.4",
+          "files": [
+            {
+              "path": "files/references/create-model.md",
+              "size": 5641
+            },
+            {
+              "path": "files/references/kb/dax.md",
+              "size": 19443
+            },
+            {
+              "path": "files/references/kb/modeling-standards.md",
+              "size": 17094
+            },
+            {
+              "path": "files/references/kb/pbip.md",
+              "size": 7859
+            },
+            {
+              "path": "files/references/kb/service-apis.md",
+              "size": 15655
+            },
+            {
+              "path": "files/references/kb/tmdl.md",
+              "size": 8624
+            },
+            {
+              "path": "files/references/manage-model.md",
+              "size": 9539
+            },
+            {
+              "path": "files/references/modify-model.md",
+              "size": 6575
+            },
+            {
+              "path": "files/references/optimize-for-ai.md",
+              "size": 5201
+            },
+            {
+              "path": "files/references/optimize-performance.md",
+              "size": 5381
+            },
+            {
+              "path": "files/references/review-model.md",
+              "size": 6273
+            },
+            {
+              "path": "files/references/test-model.md",
+              "size": 7804
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 21484
+            }
+          ]
+        }
+      ],
+      "version": "1.0.4",
+      "updated": "2026-12-22T13:05:02.6528149Z",
+      "source": "graph"
     },
     {
       "id": "P_fbfbc503-4759-a1fd-b737-7a030234d165",
@@ -27866,6 +27976,31 @@
       "iconUrl": "/data/icons/P_35d5617a-6e36-0610-9a94-eaaad26c1206.png"
     },
     {
+      "id": "P_f377fcaf-56ef-f25f-2976-0fa41b21e439",
+      "name": "Sellforte MCP",
+      "publisher": "Sellforte",
+      "publisherType": "partner",
+      "shortDescription": "Ask Microsoft 365 Copilot about your Sellforte MMM, incrementality tests and media plans.",
+      "description": "Bring Sellforte's independent marketing measurement into the decisions you already make in Microsoft 365 Copilot. Sellforte connects marketing mix modeling (MMM), incrementality testing and performance recommendations; this connector lets you ask about these in plain language. Sellforte provides the measurement and planning, Copilot handles the conversation, and answers link to the matching view in the Sellforte app so you can check the figures. What you can do: - Understand what drove performance: incremental contribution of campaigns, ROI and contribution by channel or media group, base vs. media vs. promotions, week over week or year over year. - Analyze promotions: incremental uplift by…",
+      "tags": [
+        "Data analytics",
+        "Sales marketing"
+      ],
+      "connectors": [
+        {
+          "id": "sellforte-mcp",
+          "displayName": "Sellforte",
+          "description": "Sellforte marketing mix modeling results, promotions, media-planning scenarios, campaign recommendations and performance, and experiments for the signed-in user's Sellforte tenant.",
+          "mcpServerUrl": "https://mcp.sellforte.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.3",
+      "updated": "2026-12-22T13:03:13.1937326Z",
+      "source": "graph"
+    },
+    {
       "id": "P_0a06fd8b-459d-5e02-f72e-82c07f2342ce",
       "name": "SEN Energy Data by Sherpas",
       "publisher": "Sherpas",
@@ -31849,6 +31984,32 @@
       "iconUrl": "/data/icons/P_42a49647-860b-3cf1-3d4a-129d645e0c7c.png"
     },
     {
+      "id": "P_c41b9dd1-c2bb-29af-c77d-efee5bf16a45",
+      "name": "Validity Engage",
+      "publisher": "Validity Inc",
+      "publisherType": "partner",
+      "shortDescription": "Enterprise email intelligence and pre-send QA",
+      "description": "Validity Engage brings email intelligence into your Microsoft Copilot conversations. Connect your Engage account and ask Microsoft Copilot about your email program in plain language, without switching tools or building reports by hand. What you can do: - Run pre-send checks. Have Microsoft Copilot run Engage Pre-Send QA on your email drafts before they go out. - Verify email addresses. Have Microsoft Copilot check whether addresses on your list are valid, risky, or invalid using BriteVerify email verification before you send to clean your contact data and protect your sender reputation. - Understand your deliverability. Ask about your spam placement and inbox placement trends and get…",
+      "tags": [
+        "Data analytics",
+        "Productivity",
+        "Sales marketing"
+      ],
+      "connectors": [
+        {
+          "id": "validity-engage",
+          "displayName": "Validity Engage",
+          "description": "Pre-send QA, email verification, deliverability and competitive insights from Validity Engage.",
+          "mcpServerUrl": "https://engage-api.vfe-prod.validityhq.net/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.1.4",
+      "updated": "2026-12-22T13:01:55.2060072Z",
+      "source": "graph"
+    },
+    {
       "id": "P_b05dcb4c-647c-6ebe-dfb8-524ea28fa2c0",
       "name": "Vena Finance Skills",
       "publisher": "Vena Solutions M365 and Copilot",
@@ -33916,6 +34077,32 @@
       "privacyUrl": "https://workpoint365.com/about/legal-compliance-centre/privacy-policy",
       "termsUrl": "https://workpoint365.com/about/legal-compliance-centre/end-user-license-agreement",
       "iconUrl": "/data/icons/P_9d193169-e20b-386b-6730-e21fbd057f47.png"
+    },
+    {
+      "id": "P_94239c60-c12c-ce53-e4cb-32b351c8802f",
+      "name": "Workshop",
+      "publisher": "Workshop Software, Inc.",
+      "publisherType": "partner",
+      "shortDescription": "Post Workshop emails to Microsoft Teams and ask Microsoft 365 Copilot about them",
+      "description": "Bring Workshop’s internal comms experience into Microsoft Teams and Microsoft 365 Copilot. Share clear, beautifully formatted employee updates right where people already work, and ask Cici, Workshop’s AI agent, how your comms are landing without leaving Copilot. What the Workshop app does In Microsoft Teams Cross-post internal email to Teams channels. When you publish an email in Workshop, it posts automatically to the Teams channels that need to see it. No copy/paste, screenshots, or extra formatting. Workshop posts to standard channels. Shared and private channels aren’t supported. Keep communication consistent. Your message design, content, and context carry over cleanly. Meet employees…",
+      "tags": [
+        "Content management",
+        "Legal HR",
+        "Sales marketing"
+      ],
+      "connectors": [
+        {
+          "id": "workshop",
+          "displayName": "Workshop",
+          "description": "Ask Cici about your internal communications and draft emails in Workshop.",
+          "mcpServerUrl": "https://mcp.useworkshop.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.3.3",
+      "updated": "2026-12-22T13:01:25.4751373Z",
+      "source": "graph"
     },
     {
       "id": "P_5641c644-ee5f-2ccb-09f0-bc7157d4e62b",
