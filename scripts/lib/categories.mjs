@@ -7,6 +7,12 @@ const LABELS = new Map([
   ["newsweather", "News and weather"],
   ["utilities tools", "Utilities and tools"],
   ["utilitiestools", "Utilities and tools"],
+  ["legal hr", "Legal and HR"],
+  ["legalhr", "Legal and HR"],
+  ["sales marketing", "Sales and marketing"],
+  ["salesmarketing", "Sales and marketing"],
+  ["workflow process management", "Workflow and process management"],
+  ["workflowprocessmanagement", "Workflow and process management"],
 ]);
 
 export const categoryLabel = (name) => LABELS.get(String(name).trim().toLowerCase()) ?? name;
