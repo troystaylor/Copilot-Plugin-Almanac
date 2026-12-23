@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T15:40:03.445Z",
+  "generatedAt": "2026-12-23T11:02:39.950Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -1060,7 +1060,7 @@
       ],
       "skills": [],
       "version": "1.0.0",
-      "updated": "2026-12-21T20:01:05.2536617Z",
+      "updated": "2026-12-23T02:01:02.6124445Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_3a948a77-616d-41b8-ce7e-ceaf178e4750.png"
     },
@@ -1454,7 +1454,7 @@
       ],
       "skills": [],
       "version": "1.0.6",
-      "updated": "2026-11-30T22:43:33.2286622Z",
+      "updated": "2026-12-22T22:03:04.6285714Z",
       "source": "graph",
       "privacyUrl": "https://amperity.com/legal/privacy-notice",
       "termsUrl": "https://amperity.com/legal",
@@ -2125,6 +2125,130 @@
       "updated": "2026-12-22T15:00:40.262866Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_d1dfb4df-9a02-5833-7fd7-6586e812bf7f.png"
+    },
+    {
+      "id": "P_876674aa-c493-3df8-9729-905a7d5f4bc9",
+      "name": "AZExecute",
+      "publisher": "Dyntora",
+      "publisherType": "partner",
+      "shortDescription": "Find your apps, request permissions and run IT services with your work account.",
+      "description": "Use AZExecute in Microsoft 365 Copilot to manage applications, run automation tasks and handle everyday IT requests through natural language. Ask “Who owns the Payroll app?”, “Which tasks can I run?” or “Which requests are waiting for my answer?” With AZExecute, you can: - Find applications, identify owners and review API permissions. - Request new application registrations and additional permissions. - Discover and run automation tasks published by your IT team. - Track requests, answer outstanding questions and investigate failed tasks. - Draft and validate reusable automation workflows if you have the required permissions. Your organization must enable AZExecute and grant access to the…",
+      "tags": [
+        "IT admin",
+        "Productivity",
+        "Utilities and tools"
+      ],
+      "connectors": [
+        {
+          "id": "azexecute",
+          "displayName": "AZExecute",
+          "description": "Find AZExecute resources, request permissions, manage automation tasks and run services with your own access.",
+          "mcpServerUrl": "https://api.azexecute.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/complete-service-request",
+          "name": "complete-service-request",
+          "description": "Find and run an accessible AZExecute service, answer outstanding questions, and follow the same task run to completion.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/90b21f9b-9ea8-5ccc-9dfe-c61a01ae7ae1/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2121
+            }
+          ]
+        },
+        {
+          "folder": "skills/find-applications",
+          "name": "find-applications",
+          "description": "Find the AZExecute applications I can see, identify an app by name, or look up a particular application's owners, identifiers, and configuration.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/f93a4d36-f386-51dd-a3db-1e085b30f78a/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1716
+            }
+          ]
+        },
+        {
+          "folder": "skills/find-my-work",
+          "name": "find-my-work",
+          "description": "Show what I can do in AZExecute, which service requests are mine, and which questions are waiting for my answer.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/01b1f60d-dc0b-57a8-abe2-e2122c1f8722/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2024
+            }
+          ]
+        },
+        {
+          "folder": "skills/inspect-azexecute-resources",
+          "name": "inspect-azexecute-resources",
+          "description": "Answer AZExecute inventory, status and reporting questions about schedules, machines, runbooks, certificates, VM shutdown, events, groups and tenant settings using the employee's accessible data.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/8943f325-8c03-557c-824d-a29ef84ba0fe/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2067
+            }
+          ]
+        },
+        {
+          "folder": "skills/investigate-failed-run",
+          "name": "investigate-failed-run",
+          "description": "Investigate a failed AZExecute automation run when an employee asks what failed or requests a run status report.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/bc0af791-2e4a-524c-ab4e-a2632888ac23/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1535
+            }
+          ]
+        },
+        {
+          "folder": "skills/prepare-application-request",
+          "name": "prepare-application-request",
+          "description": "Prepare and validate a new AZExecute application request when an employee asks to register an application or submit a creation request.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/22511ce0-e091-53a3-b11c-4c36b5d758c7/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1561
+            }
+          ]
+        },
+        {
+          "folder": "skills/propose-automation-workflow",
+          "name": "propose-automation-workflow",
+          "description": "Create or edit AZExecute automation tasks. Add, copy, retarget, group and validate steps, configure inputs and approvals, or save a new workflow proposal.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/df9d627a-f55d-5f66-98d8-557d81a851e1/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4605
+            }
+          ]
+        },
+        {
+          "folder": "skills/review-application-access",
+          "name": "review-application-access",
+          "description": "Review an existing application's API permissions, track a permission request, or request a delegated scope or application role for an app the user manages.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/ab739dfd-5b67-5221-a057-2235f440db6c/1.6.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1898
+            }
+          ]
+        }
+      ],
+      "version": "1.6.3",
+      "updated": "2026-12-22T20:01:10.6467308Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_876674aa-c493-3df8-9729-905a7d5f4bc9.png"
     },
     {
       "id": "P_6cbda397-d8b8-8963-f769-5ed0a27b3448",
@@ -7501,6 +7625,8 @@
       "version": "1.0.0",
       "updated": "2026-12-01T05:15:06.641823Z",
       "source": "graph",
+      "privacyUrl": "https://www.docusign.com/privacy",
+      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_b53e6da7-9033-8896-7f03-9bfac7eb28e6.png"
     },
     {
@@ -7868,6 +7994,30 @@
       "privacyUrl": "https://trust.drugbank.com/drugbank-trust-center/drugbank-privacy-policy",
       "termsUrl": "https://trust.drugbank.com/drugbank-trust-center/drugbank-terms-of-service",
       "iconUrl": "/data/icons/P_74f1242d-5963-6a1e-f21f-b8d2a37a628e.png"
+    },
+    {
+      "id": "P_52ddac1e-6c20-aadf-035e-ff15f79bc96c",
+      "name": "Duett MCP",
+      "publisher": "Duett AS",
+      "publisherType": "partner",
+      "shortDescription": "Ask questions about your Duett accounting data directly in Microsoft 365 Copilot",
+      "description": "Duett MCP connects Microsoft 365 Copilot to Duett, the accounting system for small and medium-sized businesses and accounting firms in Norway. Ask in plain language, and Copilot answers with current figures from the clients you have access to. What you can ask about Balances and changes on general ledger accounts Open customer and supplier invoices, due dates and outstanding amounts Vouchers and voucher lines, such as the largest postings in a period Customers, suppliers, sales orders and registered hours Projects, departments and other dimensions What terms in Duett and Norwegian accounting mean Examples Which customer invoices are unpaid, largest first? What is the balance on account…",
+      "tags": [
+        "Accounting and finance"
+      ],
+      "connectors": [
+        {
+          "id": "duett-mcp",
+          "displayName": "Duett MCP",
+          "description": "Read-only access to accounting data and reported tax filings for the clients the signed-in user has access to in Duett.",
+          "mcpServerUrl": "https://mcp.duett.no/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-22T22:04:01.7695907Z",
+      "source": "graph"
     },
     {
       "id": "P_f3d5e8d2-5764-3bd2-565b-133fe346dc4c",
@@ -8433,7 +8583,7 @@
         }
       ],
       "version": "4.5.2",
-      "updated": "2026-12-22T01:58:53.665886Z",
+      "updated": "2026-12-23T10:11:24.5036783Z",
       "source": "graph",
       "privacyUrl": "https://www.egnyte.com/corp/privacy_policy.html",
       "termsUrl": "https://www.egnyte.com/corp/terms_of_service.html",
@@ -13735,7 +13885,7 @@
     {
       "id": "P_63a23e57-8e9c-c7d8-2637-aefedc5fb5e9",
       "name": "IDC",
-      "publisher": "Microsoft Corporation",
+      "publisher": "International Data Corporation, Inc.",
       "publisherType": "partner",
       "shortDescription": "Access IDC market research, datasets, forecasts, trackers, and documents.",
       "description": "IDC provides technology market intelligence through analyst-backed research, proprietary datasets, market forecasts, vendor analysis, technology-spending data, trackers, and data products. The IDC connector can retrieve research documents, datasets, profiles, entity details, query results, and export files in supported workflows. IDC's terms state that premium research, data, and analysis require an active paid subscription, and access may depend on the user's subscription status. An IDC Research, Inc. account is required. Available in Microsoft 365 Copilot. An IDC account is required. To sign up, visit https://www.idc.com.",
@@ -13838,7 +13988,7 @@
         }
       ],
       "version": "1.3.1",
-      "updated": "2026-12-22T13:00:37.8548054Z",
+      "updated": "2026-12-22T22:03:20.2838023Z",
       "source": "graph",
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
@@ -19324,6 +19474,8 @@
       "version": "1.0.2",
       "updated": "2026-12-01T05:41:08.8412816Z",
       "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
+      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_2fbcec16-b6bb-9d5a-887a-1a8266d24ab0.png"
     },
     {
@@ -19512,6 +19664,33 @@
       "iconUrl": "/data/icons/P_3b7af06c-492d-bc33-166d-852e51b91961.png"
     },
     {
+      "id": "P_32149786-867a-712e-a8a0-db7f31573a92",
+      "name": "Mitratech Legal",
+      "publisher": "Mitratech Holdings, Inc.",
+      "publisherType": "partner",
+      "shortDescription": "Find, summarize and update your TeamConnect matters, invoices and tasks.",
+      "description": "Marketplace description (paste into Partner Center > Marketplace listings > Description; same text as the manifest): Connect Microsoft 365 Copilot to the Mitratech Legal Platform with ARIES to find information, summarize matters, and take action across your legal work in TeamConnect. With Mitratech Legal, Copilot can: - Find and summarize matters, contacts and other TeamConnect records. - Review invoices and their line items, and look up timekeeper rates and hours. - List approval requests waiting on you. - Create records and update fields, after you approve each change. Most tools only read data. Copilot asks for your approval before any tool that creates, changes or deletes a record in…",
+      "tags": [
+        "Legal and HR",
+        "Productivity",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "mitratech-legal-teamconnect",
+          "displayName": "Mitratech Legal (TeamConnect)",
+          "description": "Find, summarize and update TeamConnect matters, contacts, tasks, invoices and approvals using your own TeamConnect sign-in and permissions.",
+          "mcpServerUrl": "https://api.aries.ai/api/v1/mcp/teamconnect",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-22T17:00:55.0169084Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_32149786-867a-712e-a8a0-db7f31573a92.png"
+    },
+    {
       "id": "P_beeb910d-e352-12cf-6809-7bd5d1f3a787",
       "name": "Mixpanel",
       "publisher": "Microsoft Corporation",
@@ -19636,7 +19815,7 @@
         }
       ],
       "version": "1.0.35",
-      "updated": "2026-12-02T19:01:03.7961637Z",
+      "updated": "2026-12-23T07:00:39.7627231Z",
       "source": "graph",
       "privacyUrl": "https://app.mobyanalytics.com/privacy-policy",
       "termsUrl": "https://app.mobyanalytics.com/terms-of-use",
@@ -20777,7 +20956,7 @@
       ],
       "skills": [],
       "version": "1.2.1",
-      "updated": "2026-12-21T20:00:52.2431311Z",
+      "updated": "2026-12-23T02:00:45.580392Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_39b06a97-4a51-4bff-113c-1df40f6fa4a7.png"
     },
@@ -22194,6 +22373,33 @@
       "iconUrl": "/data/icons/P_4900466d-1b60-ddd3-454b-ddb547f5e044.png"
     },
     {
+      "id": "P_10396c17-18b4-28b9-6928-ac01cddccc86",
+      "name": "Octus",
+      "publisher": "Octus",
+      "publisherType": "partner",
+      "shortDescription": "Verified credit intelligence, covenants and deal terms from Octus.",
+      "description": "Octus MCP Connector brings Octus verified credit intelligence directly into Microsoft 365 Copilot. Ask about issuers, capital structures, covenants, deal terms and court filings in plain language, and get answers drawn from Octus source documents with links back to them. WHAT YOU CAN DO - Resolve any company name, ticker or security identifier (LoanX, CUSIP, ISIN, FIGI, Bloomberg) to its Octus company record. - Pull company fundamentals, both standardized for cross-company comparison and exactly as the company reported them. - Inspect a full capital structure: the instrument-level debt stack with maturities, rates and amounts, plus leverage multiples, liquidity, reconciliations and hedging…",
+      "tags": [
+        "Accounting and finance",
+        "Data analytics",
+        "News and weather"
+      ],
+      "connectors": [
+        {
+          "id": "octus-mcp",
+          "displayName": "Octus MCP",
+          "description": "Access Octus verified credit intelligence: issuer fundamentals, capital structures, public and private covenant analysis, deal-term analytics, SEC filings, earnings transcripts, US court filings and your own data rooms. Requires an active Octus account with the MCP Connector feature enabled; results are limited to your existing entitlements.",
+          "mcpServerUrl": "https://mcp.octus.com/mcp/",
+          "authType": "ConnectionVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-23T07:00:51.2017379Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_10396c17-18b4-28b9-6928-ac01cddccc86.png"
+    },
+    {
       "id": "P_a124c8af-5022-be2f-eaeb-45abdd96feda",
       "name": "Omniteam.ai",
       "publisher": "Omniteam.ai",
@@ -22780,6 +22986,30 @@
       "privacyUrl": "https://osmosis.fm/privacy",
       "termsUrl": "https://osmosis.fm/terms",
       "iconUrl": "/data/icons/P_645dbc7b-337f-98e7-7fc4-c531dff05068.png"
+    },
+    {
+      "id": "P_1e48e646-6784-51bb-ca28-fd529d98ecf0",
+      "name": "Outset",
+      "publisher": "Outset",
+      "publisherType": "partner",
+      "shortDescription": "Create studies and explore customer and market research with Outset.",
+      "description": "Outset is an AI-native customer understanding platform for learning what people need, how they think, and why they choose. Teams use Outset for customer and market research, product discovery, concept and message testing, usability research, and customer experience insights. The Outset platform brings together AI interviews, live interviews, AI surveys, and other research methods. With Outset in Microsoft 365 Copilot, create and edit research studies, including interview guides, questions, and study goals. Find existing projects, studies, and reports in your connected account. Explore available findings, retrieve interview transcripts, and find supporting participant evidence to inform…",
+      "tags": [
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "outset",
+          "displayName": "Outset",
+          "description": "Create and edit research studies, explore customer and market insights, and retrieve interview results, reports, transcripts, and supporting evidence from Outset.",
+          "mcpServerUrl": "https://api.outset.ai/mcp/",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.4",
+      "updated": "2026-12-18T18:01:16.3952587Z",
+      "source": "graph"
     },
     {
       "id": "P_d90631ed-1255-422a-ef7d-a6dfcf478957",
@@ -25150,6 +25380,32 @@
       "iconUrl": "/data/icons/P_50afb265-f7ad-1d3a-f90a-94644cba5c04.png"
     },
     {
+      "id": "P_7798aaa2-0287-23d8-ed4e-c533809d5ac1",
+      "name": "Runnr.ai",
+      "publisher": "Runnr.ai",
+      "publisherType": "partner",
+      "shortDescription": "Run your Runnr.ai hotel account from Copilot: users, roles, settings and the audit log.",
+      "description": "Use Runnr.ai in Microsoft 365 Copilot to manage your Runnr.ai account. Runnr.ai is the AI platform that accommodations use to answer their guests. What you can ask Copilot: Find your accommodations and organizations. See who has access to an accommodation or an organization, and with which role. Invite a colleague, give or take away a role, and change a user's name, notifications, working hours and two-factor authentication. See in the audit log who invited a user, changed a role or sent a broadcast. Read and change an accommodation's basic settings, such as its name, time zone, currency and date format. Read and change an accommodation's advanced settings. You need a Runnr.ai account. When…",
+      "tags": [
+        "Content management",
+        "Productivity",
+        "Utilities and tools"
+      ],
+      "connectors": [
+        {
+          "id": "runnr-ai",
+          "displayName": "Runnr.ai",
+          "description": "Manages a Runnr.ai account: finds accommodations and organizations, lists and invites users, gives and takes away roles, and reads and changes accommodation settings and advanced settings.",
+          "mcpServerUrl": "https://app.runnr.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-23T06:00:27.0229579Z",
+      "source": "graph"
+    },
+    {
       "id": "P_d70fd620-6fae-37aa-2e6c-68de3b25817d",
       "name": "Runway",
       "publisher": "Runway AI",
@@ -26816,7 +27072,10 @@
           "description": "Analyze closed opportunities, win rates, loss stages, objections, and deal patterns for coaching and process improvements."
         }
       ],
-      "source": "learn"
+      "source": "learn",
+      "privacyUrl": "https://aka.ms/WorkIQPrivacy",
+      "termsUrl": "https://aka.ms/AboutWorkIQ",
+      "iconUrl": "/data/icons/learn-salesforce.png"
     },
     {
       "id": "P_4b6fa199-1916-3955-8d87-29459f88814b",
@@ -30665,7 +30924,7 @@
       ],
       "skills": [],
       "version": "3.5.2",
-      "updated": "2026-12-04T20:04:19.4010496Z",
+      "updated": "2026-12-22T22:28:02.7317792Z",
       "source": "graph",
       "privacyUrl": "https://www.strety.com/privacy-policy",
       "termsUrl": "https://www.strety.com/terms-of-use",
@@ -34062,7 +34321,7 @@
         }
       ],
       "version": "1.0.23",
-      "updated": "2026-11-30T22:46:46.4018264Z",
+      "updated": "2026-12-22T22:03:47.209781Z",
       "source": "graph",
       "privacyUrl": "https://www.wordsmith.ai/privacy-policy",
       "termsUrl": "https://www.wordsmith.ai/terms-of-service",
@@ -34090,7 +34349,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T21:00:09.3799835Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_93f58b48-2e51-6ec4-e922-4b4d12da897a.png"
     },
     {
       "id": "P_7c1b045d-7a9c-275a-b8df-6b54093a48a8",
@@ -34114,7 +34376,10 @@
       "skills": [],
       "version": "2.2.0",
       "updated": "2026-12-01T05:17:29.780944Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://aka.ms/workiq/mcp",
+      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
+      "iconUrl": "/data/icons/P_7c1b045d-7a9c-275a-b8df-6b54093a48a8.png"
     },
     {
       "id": "P_c2c1d75c-3852-6c56-e413-05f0c19401b2",
@@ -34138,7 +34403,10 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-12T15:00:14.3343784Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_c2c1d75c-3852-6c56-e413-05f0c19401b2.png"
     },
     {
       "id": "P_fc24652e-b60b-018d-229b-517302e9c027",
@@ -34162,7 +34430,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T19:00:17.298998Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_fc24652e-b60b-018d-229b-517302e9c027.png"
     },
     {
       "id": "P_0f9ae8d1-0177-9b2a-b184-459697d4eca3",
@@ -34186,7 +34457,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T14:00:16.0757064Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_0f9ae8d1-0177-9b2a-b184-459697d4eca3.png"
     },
     {
       "id": "P_14a5f18d-e15e-82fe-7c39-fb733feef5ed",
@@ -34210,7 +34484,10 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-12T16:00:36.5863875Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_14a5f18d-e15e-82fe-7c39-fb733feef5ed.png"
     },
     {
       "id": "P_2f09d026-a7bc-e548-8337-15eab3628a86",
@@ -34234,7 +34511,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T19:00:12.9933107Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_2f09d026-a7bc-e548-8337-15eab3628a86.png"
     },
     {
       "id": "P_801df142-bd1b-ea04-0523-210425c78c6a",
@@ -34258,7 +34538,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T17:00:28.243363Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_801df142-bd1b-ea04-0523-210425c78c6a.png"
     },
     {
       "id": "P_dcde1cdb-8ef4-7e0a-9499-80b12d7d5f43",
@@ -34282,7 +34565,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T18:00:15.0255727Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_dcde1cdb-8ef4-7e0a-9499-80b12d7d5f43.png"
     },
     {
       "id": "P_905c64a0-03f7-95a3-7639-39e1d4f31e2d",
@@ -34726,7 +35012,10 @@
       "skills": [],
       "version": "1.0.1",
       "updated": "2026-12-01T05:37:02.8050655Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_89c83dcb-e7e5-4082-a6c6-e9442141bb8b.png"
     },
     {
       "id": "P_bcd66b85-c763-5135-e899-973bb6d235c9",
@@ -35636,7 +35925,10 @@
       "skills": [],
       "version": "1.0.1",
       "updated": "2026-12-01T05:15:59.1028513Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_048f5135-b4f6-f53d-b239-69a3c81aaadb.png"
     },
     {
       "id": "P_6a174b82-2501-ce20-a37b-8aeb3b9008ff",

@@ -279,5 +279,113 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-23",
+    "added": [
+      {
+        "name": "AZExecute",
+        "publisher": "Dyntora",
+        "slug": "azexecute",
+        "summary": "Find your apps, request permissions and run IT services with your work account."
+      },
+      {
+        "name": "Duett MCP",
+        "publisher": "Duett AS",
+        "slug": "duett-mcp",
+        "summary": "Ask questions about your Duett accounting data directly in Microsoft 365 Copilot"
+      },
+      {
+        "name": "Mitratech Legal",
+        "publisher": "Mitratech Holdings, Inc.",
+        "slug": "mitratech-legal",
+        "summary": "Find, summarize and update your TeamConnect matters, invoices and tasks."
+      },
+      {
+        "name": "Octus",
+        "publisher": "Octus",
+        "slug": "octus",
+        "summary": "Verified credit intelligence, covenants and deal terms from Octus."
+      },
+      {
+        "name": "Outset",
+        "publisher": "Outset",
+        "slug": "outset",
+        "summary": "Create studies and explore customer and market research with Outset."
+      },
+      {
+        "name": "Runnr.ai",
+        "publisher": "Runnr.ai",
+        "slug": "runnr-ai",
+        "summary": "Run your Runnr.ai hotel account from Copilot: users, roles, settings and the audit log."
+      }
+    ],
+    "updated": [
+      {
+        "name": "Airstream",
+        "publisher": "Airstream",
+        "slug": "airstream",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/21/2026 to 12/23/2026)"
+        ]
+      },
+      {
+        "name": "Amperity Customer Data Platform",
+        "publisher": "Amperity MCP",
+        "slug": "amperity-customer-data-platform",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 11/30/2026 to 12/22/2026)"
+        ]
+      },
+      {
+        "name": "Egnyte",
+        "publisher": "Egnyte, Inc.",
+        "slug": "egnyte",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/22/2026 to 12/23/2026)"
+        ]
+      },
+      {
+        "name": "IDC",
+        "publisher": "International Data Corporation, Inc.",
+        "slug": "idc",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/22/2026 to 12/22/2026)"
+        ]
+      },
+      {
+        "name": "Moby for Copilot",
+        "publisher": "Moby Analytics",
+        "slug": "moby-for-copilot",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/02/2026 to 12/23/2026)"
+        ]
+      },
+      {
+        "name": "Multi Mail",
+        "publisher": "Lumman Ltd",
+        "slug": "multi-mail",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/21/2026 to 12/23/2026)"
+        ]
+      },
+      {
+        "name": "Strety",
+        "publisher": "Strety",
+        "slug": "strety",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/04/2026 to 12/22/2026)"
+        ]
+      },
+      {
+        "name": "Wordsmith AI",
+        "publisher": "Wordsmith AI",
+        "slug": "wordsmith-ai",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 11/30/2026 to 12/22/2026)"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]
