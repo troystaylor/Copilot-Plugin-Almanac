@@ -27,7 +27,7 @@ Start a new session after installing. Then ask, for example, "Is there already a
 
 ## Ways the skills reach the data
 
-The skills use the first of these that is available: the Almanac MCP server (`https://func-almanac-subs.azurewebsites.net/api/mcp`), the `wiqd almanac` commands from the WIQD extension, or the public JSON files at `https://pluginalmanac.com/data/catalog.json`. Nothing here needs you to sign in.
+The skills use the first of these that is available: the Almanac MCP server (`https://mcp.pluginalmanac.com/api/mcp`), the `wiqd almanac` commands from the WIQD extension, or the public JSON files at `https://pluginalmanac.com/data/catalog.json`. Nothing here needs you to sign in.
 
 ## About the data
 

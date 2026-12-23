@@ -262,11 +262,11 @@ simplePage({
 <p>The Almanac is built to be used from tools as well as from a browser. Everything here is read-only, needs no sign-in, and is <strong>unofficial</strong>: it is not affiliated with or endorsed by Microsoft, it is best-effort with no service-level agreement, and the data can lag the live catalog by a day. For anything that matters, check the publisher's own documentation.</p>
 
 <h2>Ask it from an AI assistant (MCP)</h2>
-<p>A public MCP server answers questions about the catalog. Endpoint: <code>https://func-almanac-subs.azurewebsites.net/api/mcp</code> (Streamable HTTP, no authentication). Tools: <code>search_plugins</code>, <code>get_plugin</code>, <code>list_changes</code>, <code>list_categories</code> and <code>popular_plugins</code>.</p>
+<p>A public MCP server answers questions about the catalog. Endpoint: <code>https://mcp.pluginalmanac.com/api/mcp</code> (Streamable HTTP, no authentication). Tools: <code>search_plugins</code>, <code>get_plugin</code>, <code>list_changes</code>, <code>list_categories</code> and <code>popular_plugins</code>.</p>
 <p>Visual Studio Code, in <code>.vscode/mcp.json</code>:</p>
-<pre><code>{ "servers": { "plugin-almanac": { "type": "http", "url": "https://func-almanac-subs.azurewebsites.net/api/mcp" } } }</code></pre>
+<pre><code>{ "servers": { "plugin-almanac": { "type": "http", "url": "https://mcp.pluginalmanac.com/api/mcp" } } }</code></pre>
 <p>Claude Code:</p>
-<pre><code>claude mcp add --transport http plugin-almanac https://func-almanac-subs.azurewebsites.net/api/mcp</code></pre>
+<pre><code>claude mcp add --transport http plugin-almanac https://mcp.pluginalmanac.com/api/mcp</code></pre>
 <p>Any other MCP client that supports remote HTTP servers can use the same address.</p>
 
 <h2>Teach your coding assistant to use it</h2>

@@ -114,7 +114,7 @@ test("the developers page is indexable and names the MCP endpoint, the data file
   const html = read(join(dist, "developers", "index.html"));
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/developers/">`));
   assert.ok(!html.includes('content="noindex"'));
-  for (const phrase of ["https://func-almanac-subs.azurewebsites.net/api/mcp", "search_plugins", "/data/catalog.json", "/archive/changes.json", "copilot plugin marketplace add troystaylor/Copilot-Plugin-Almanac", "wiqd plugin validate --mode source --env dev", "unofficial"]) {
+  for (const phrase of ["https://mcp.pluginalmanac.com/api/mcp", "search_plugins", "/data/catalog.json", "/archive/changes.json", "copilot plugin marketplace add troystaylor/Copilot-Plugin-Almanac", "wiqd plugin validate --mode source --env dev", "unofficial"]) {
     assert.ok(html.includes(phrase), `the developers page mentions: ${phrase}`);
   }
   assert.ok(read(join(dist, "sitemap.xml")).includes(`${SITE}/developers/`));
