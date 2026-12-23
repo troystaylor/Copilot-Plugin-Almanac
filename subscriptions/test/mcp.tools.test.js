@@ -192,6 +192,154 @@ test("get_plugin shares a name across plugins by naming the others", async () =>
   assert.deepEqual(r.structuredContent.otherPluginsWithSameName, ["contoso-mail-2"]);
 });
 
+// ---------- get_plugin: related ----------
+
+test("get_plugin lists related plugins and more from the publisher, only ones that are live", async () => {
+  const doc = s.catalogFixture();
+  doc.plugins[0].related = ["northwind-calendar", "old-plugin", "not-in-catalog"];
+  doc.plugins[0].morePublisher = ["adatum-sales"];
+  network.docs.catalog = doc;
+  const r = await run("get_plugin", { slug: "contoso-mail" });
+  assert.deepEqual(r.structuredContent.related, [{ name: "Northwind Calendar", slug: "northwind-calendar", url: `${s.SITE}/plugins/northwind-calendar/` }]);
+  assert.deepEqual(r.structuredContent.morePublisher.map((p) => p.slug), ["adatum-sales"]);
+  assert.match(r.content[0].text, /Related plugins: Northwind Calendar \[northwind-calendar\]/);
+  assert.match(r.content[0].text, /More from Contoso Ltd: Adatum Sales/);
+});
+
+test("get_plugin has empty related lists when the catalog has none, and for a removed plugin", async () => {
+  const plain = await run("get_plugin", { slug: "fabrikam-docs" });
+  assert.deepEqual([plain.structuredContent.related, plain.structuredContent.morePublisher], [[], []]);
+  assert.ok(!/Related plugins:/.test(plain.content[0].text));
+  const doc = s.catalogFixture();
+  doc.removed[0].related = ["contoso-mail"];
+  network.docs.catalog = doc;
+  assert.deepEqual((await run("get_plugin", { slug: "old-plugin" })).structuredContent.related, []);
+});
+
+// ---------- search_plugins: hasMcpServer, hasSkills ----------
+
+test("search: hasMcpServer and hasSkills keep only plugins that ship one, and combine with other filters", async () => {
+  assert.deepEqual(slugs(await run("search_plugins", { hasMcpServer: true, sort: "name" })), ["adatum-sales", "contoso-mail", "fabrikam-docs", "woodgrove-finance"]);
+  assert.deepEqual(slugs(await run("search_plugins", { hasSkills: true, sort: "name" })), ["adatum-sales", "contoso-mail", "litware-bulk", "northwind-calendar", "wingtip-hr"]);
+  assert.deepEqual(slugs(await run("search_plugins", { hasSkills: true, hasMcpServer: true, sort: "name" })), ["adatum-sales", "contoso-mail"]);
+  assert.deepEqual(slugs(await run("search_plugins", { hasSkills: true, publisherType: "microsoft" })), ["adatum-sales"]);
+  const r = await run("search_plugins", { hasMcpServer: true });
+  assert.match(r.content[0].text, /has an MCP server/);
+  assert.equal((await run("search_plugins", { hasMcpServer: false })).structuredContent.total, 8, "false means no filter");
+  await assert.rejects(() => run("search_plugins", { hasSkills: "yes" }), /true or false/);
+});
+
+// ---------- get_skill_file ----------
+
+const CDN = "https://res.cdn.office.net/s01/skills/abc/1.0";
+function withSkillSources() {
+  const doc = s.catalogFixture();
+  doc.plugins[0].skills[0].sourceUrl = CDN;
+  doc.plugins[2].skills[0].sourceUrl = "/curated/skills/northwind";
+  doc.plugins[2].skills[0].files = [{ path: "SKILL.md", size: 10 }];
+  network.docs.catalog = doc;
+}
+
+test("get_skill_file reads SKILL.md by default, from the publisher's CDN, and names the other files", async () => {
+  withSkillSources();
+  network.files[`${CDN}/files/SKILL.md`] = "# Triage\nSort mail by urgency.";
+  const r = await run("get_skill_file", { slug: "contoso-mail", skill: "Triage-Inbox" });
+  assert.equal(r.isError, undefined);
+  assert.equal(r.structuredContent.content, "# Triage\nSort mail by urgency.");
+  assert.equal(r.structuredContent.path, "files/SKILL.md");
+  assert.equal(r.structuredContent.truncated, false);
+  assert.deepEqual(r.structuredContent.otherFiles, ["files/references/rules.md"]);
+  assert.match(r.content[0].text, /^Contoso Mail \/ triage-inbox \/ files\/SKILL\.md/);
+  assert.match(r.content[0].text, /Sort mail by urgency\./);
+  assert.ok(!JSON.stringify(r).includes("res.cdn.office.net"), "the CDN address is not exposed");
+  assert.equal(network.fileCalls.length, 1);
+  assert.equal(network.fileCalls[0].init.redirect, "error");
+});
+
+test("get_skill_file reads another listed file by path, matched in any case", async () => {
+  withSkillSources();
+  network.files[`${CDN}/files/references/rules.md`] = "rules";
+  const r = await run("get_skill_file", { slug: "contoso-mail", skill: "triage-inbox", path: "FILES/references/Rules.md" });
+  assert.equal(r.structuredContent.content, "rules");
+  assert.equal(r.structuredContent.path, "files/references/rules.md");
+});
+
+test("get_skill_file reads the instruction files the Almanac serves itself", async () => {
+  withSkillSources();
+  network.files[`${s.SITE}/curated/skills/northwind/SKILL.md`] = "Book a room.";
+  const r = await run("get_skill_file", { slug: "northwind-calendar", skill: "schedule-meeting" });
+  assert.equal(r.structuredContent.content, "Book a room.");
+});
+
+test("get_skill_file accepts the skill's folder name", async () => {
+  withSkillSources();
+  network.files[`${CDN}/files/SKILL.md`] = "x";
+  assert.equal((await run("get_skill_file", { slug: "contoso-mail", skill: "skills/triage-inbox".split("/").pop() })).structuredContent.skill, "triage-inbox");
+});
+
+test("get_skill_file will not read a file the catalog does not list, or one outside the skill", async () => {
+  withSkillSources();
+  for (const path of ["files/secret.md", "../other/SKILL.md", "files/../SKILL.md", "https://evil.example.test/x"]) {
+    const r = await run("get_skill_file", { slug: "contoso-mail", skill: "triage-inbox", path });
+    assert.equal(r.isError, true, path);
+    assert.match(r.content[0].text, /has no file/);
+  }
+  assert.equal(network.fileCalls.length, 0);
+});
+
+test("get_skill_file refuses skills whose files are not on a trusted host", async () => {
+  const doc = s.catalogFixture();
+  doc.plugins[0].skills[0].sourceUrl = "https://evil.example.test/skills";
+  doc.plugins[2].skills[0].sourceUrl = "/curated/skills/../../etc";
+  doc.plugins[2].skills[0].files = [{ path: "SKILL.md", size: 1 }];
+  network.docs.catalog = doc;
+  for (const [slug, skill] of [["contoso-mail", "triage-inbox"], ["northwind-calendar", "schedule-meeting"]]) {
+    const r = await run("get_skill_file", { slug, skill });
+    assert.equal(r.isError, true);
+    assert.match(r.content[0].text, /not hosted anywhere the Almanac can read/);
+  }
+  assert.equal(network.unexpected.length, 0);
+});
+
+test("get_skill_file says what is wrong when the plugin or skill is missing, or the skill has no files", async () => {
+  withSkillSources();
+  assert.match((await run("get_skill_file", { slug: "nope", skill: "x" })).content[0].text, /No plugin found/);
+  const missing = await run("get_skill_file", { slug: "contoso-mail", skill: "nope" });
+  assert.equal(missing.isError, true);
+  assert.match(missing.content[0].text, /Its skills: triage-inbox, draft-reply/);
+  assert.match((await run("get_skill_file", { slug: "contoso-mail", skill: "draft-reply" })).content[0].text, /no published files/);
+  assert.match((await run("get_skill_file", { slug: "fabrikam-docs", skill: "x" })).content[0].text, /publishes no skills/);
+});
+
+test("get_skill_file turns fetch failures, binary files and big files into a tool error without leaking the cause", async () => {
+  withSkillSources();
+  const url = `${CDN}/files/SKILL.md`;
+  for (const body of [404, "throw", new Uint8Array([0xff, 0xfe, 0xfd, 0x80]), "x".repeat(1_000_001)]) {
+    network.files[url] = body;
+    const r = await run("get_skill_file", { slug: "contoso-mail", skill: "triage-inbox" });
+    assert.equal(r.isError, true);
+    assert.match(r.content[0].text, /Could not read files\/SKILL\.md/);
+    assert.ok(!/HTTP 404|network down/.test(r.content[0].text));
+  }
+});
+
+test("get_skill_file cuts a long file at 25,000 bytes on a character boundary, and stays under the size limit", async () => {
+  withSkillSources();
+  network.files[`${CDN}/files/SKILL.md`] = "é".repeat(40_000);
+  const r = await run("get_skill_file", { slug: "contoso-mail", skill: "triage-inbox" });
+  assert.equal(r.structuredContent.truncated, true);
+  assert.equal(r.structuredContent.bytes, 80_000);
+  assert.ok(Buffer.byteLength(r.structuredContent.content) <= 25_000);
+  assert.ok(!r.structuredContent.content.includes("\uFFFD"));
+  assert.ok(size(r) <= lib.MAX_RESPONSE_BYTES, `size ${size(r)}`);
+  assert.match(r.content[0].text, /first 25000 bytes of 80000/);
+});
+
+test("get_skill_file requires slug and skill", async () => {
+  await assert.rejects(() => run("get_skill_file", { slug: "contoso-mail" }), /skill is required/);
+  await assert.rejects(() => run("get_skill_file", { skill: "x" }), /slug is required/);
+});
+
 // ---------- list_changes ----------
 
 const names = (r) => r.structuredContent.changes.flatMap((d) => [...d.added, ...d.updated, ...d.removed].map((p) => p.slug));

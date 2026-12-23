@@ -143,9 +143,14 @@ const network = {
   /** Plain-text body to serve instead of the document, e.g. to test invalid JSON. */
   raw: {},
   unexpected: [],
+  /** Skill file URL -> body text, HTTP status number, or "throw". Anything else is an unexpected call. */
+  files: {},
+  fileCalls: [],
   reset(now = new Date()) {
     this.calls.length = 0;
     this.unexpected.length = 0;
+    this.files = {};
+    this.fileCalls.length = 0;
     this.fail = {};
     this.raw = {};
     this.docs = { catalog: catalogFixture(), changes: changesFixture(now), popularity: popularityFixture() };
@@ -156,6 +161,13 @@ const network = {
 async function fakeFetch(url, init = {}) {
   const u = String(url);
   const method = (init.method ?? "GET").toUpperCase();
+  if (method === "GET" && u in network.files) {
+    network.fileCalls.push({ url: u, init });
+    const f = network.files[u];
+    if (f === "throw") throw new Error("network down");
+    if (typeof f === "number") return new Response("", { status: f });
+    return new Response(f, { status: 200 });
+  }
   const path = u.startsWith(SITE) ? u.slice(SITE.length) : null;
   const name = path && PATHS[path];
   if (method !== "GET" || !name) {

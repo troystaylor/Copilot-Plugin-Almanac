@@ -55,7 +55,7 @@ test("each skill folder has a SKILL.md whose name matches the folder and whose d
 test("the skills only name commands, files and addresses that exist", () => {
   const text = ["find-copilot-plugins", "build-on-an-existing-plugin"].map((s) => read(`plugins/plugin-almanac/skills/${s}/SKILL.md`)).join("\n");
   for (const url of ["https://pluginalmanac.com/data/catalog.json", "https://pluginalmanac.com/archive/changes.json", "https://pluginalmanac.com/archive/popularity.json"]) assert.ok(text.includes(url), url);
-  for (const tool of ["search_plugins", "get_plugin", "list_changes", "list_categories", "popular_plugins"]) assert.ok(text.includes(tool), tool);
+  for (const tool of ["search_plugins", "get_plugin", "get_skill_file", "list_changes", "list_categories", "popular_plugins"]) assert.ok(text.includes(tool), tool);
   for (const cmd of ["wiqd plugin validate --mode source --env dev", "wiqd plugin provision --env dev", "wiqd plugin share --env dev --scope users", "wiqd almanac scaffold"]) assert.ok(text.includes(cmd), cmd);
   assert.ok(!/wiqd\.plugin\.json/.test(text), "wiqd.plugin.json is ignored by WIQD");
 });

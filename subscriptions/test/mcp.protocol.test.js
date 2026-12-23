@@ -27,7 +27,7 @@ test("initialize answers with tools-only capabilities, server info and instructi
   assert.deepEqual(Object.keys(r.capabilities), ["tools"]);
   assert.equal(r.serverInfo.name, "copilot-plugin-almanac");
   assert.equal(r.serverInfo.title, "Copilot Plugin Almanac");
-  assert.equal(r.serverInfo.version, "1.0.0");
+  assert.equal(r.serverInfo.version, "1.1.0");
   assert.ok(r.instructions.length > 20 && r.instructions.length < 800);
   assert.equal(res.headers["Access-Control-Allow-Origin"], "*");
   assert.equal(res.headers["Mcp-Session-Id"], undefined);
@@ -104,17 +104,19 @@ test("invalid requests are -32600", async () => {
   }
 });
 
-test("tools/list returns the five read-only tools with schemas and annotations", async () => {
+test("tools/list returns the six read-only tools with schemas and annotations", async () => {
   const res = await rpc("tools/list");
   const tools = res.json.result.tools;
-  assert.deepEqual(tools.map((t) => t.name), ["search_plugins", "get_plugin", "list_changes", "list_categories", "popular_plugins"]);
+  assert.deepEqual(tools.map((t) => t.name), ["search_plugins", "get_plugin", "get_skill_file", "list_changes", "list_categories", "popular_plugins"]);
   for (const t of tools) {
     assert.ok(t.description.length > 30, t.name);
+    assert.ok(!t.description.includes("365"), `${t.name} uses the product name Microsoft Copilot`);
     assert.equal(t.inputSchema.type, "object");
     assert.equal(t.annotations.readOnlyHint, true);
     assert.equal(t.annotations.openWorldHint, false);
   }
   assert.deepEqual(tools.find((t) => t.name === "get_plugin").inputSchema.required, ["slug"]);
+  assert.deepEqual(tools.find((t) => t.name === "get_skill_file").inputSchema.required, ["slug", "skill"]);
   assert.equal(tools.find((t) => t.name === "search_plugins").inputSchema.properties.limit.maximum, 25);
   assert.equal(network.calls.length, 0, "listing tools needs no data");
 });

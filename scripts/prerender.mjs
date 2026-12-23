@@ -262,7 +262,7 @@ simplePage({
 <p>The Almanac is built to be used from tools as well as from a browser. Everything here is read-only, needs no sign-in, and is <strong>unofficial</strong>: it is not affiliated with or endorsed by Microsoft, it is best-effort with no service-level agreement, and the data can lag the live catalog by a day. For anything that matters, check the publisher's own documentation.</p>
 
 <h2>Ask it from an AI assistant (MCP)</h2>
-<p>A public MCP server answers questions about the catalog. Endpoint: <code>https://mcp.pluginalmanac.com/api/mcp</code> (Streamable HTTP, no authentication). Tools: <code>search_plugins</code>, <code>get_plugin</code>, <code>list_changes</code>, <code>list_categories</code> and <code>popular_plugins</code>.</p>
+<p>A public MCP server answers questions about the catalog. Endpoint: <code>https://mcp.pluginalmanac.com/api/mcp</code> (Streamable HTTP, no authentication). Tools: <code>search_plugins</code>, <code>get_plugin</code>, <code>get_skill_file</code> (reads a skill's SKILL.md or another listed file as text), <code>list_changes</code>, <code>list_categories</code> and <code>popular_plugins</code>.</p>
 <p>Visual Studio Code, in <code>.vscode/mcp.json</code>:</p>
 <pre><code>{ "servers": { "plugin-almanac": { "type": "http", "url": "https://mcp.pluginalmanac.com/api/mcp" } } }</code></pre>
 <p>Claude Code:</p>

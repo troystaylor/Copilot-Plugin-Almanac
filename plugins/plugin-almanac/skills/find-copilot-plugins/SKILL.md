@@ -11,7 +11,7 @@ The [Copilot Plugin Almanac](https://pluginalmanac.com) is an unofficial, public
 
 Use the first of these that is available. Do not ask the user to install anything just to answer a lookup question.
 
-1. **The Almanac MCP server**, if its tools (`search_plugins`, `get_plugin`, `list_changes`, `list_categories`, `popular_plugins`) are connected. The endpoint is `https://mcp.pluginalmanac.com/api/mcp` (public, read-only, no sign-in).
+1. **The Almanac MCP server**, if its tools (`search_plugins`, `get_plugin`, `get_skill_file`, `list_changes`, `list_categories`, `popular_plugins`) are connected. The endpoint is `https://mcp.pluginalmanac.com/api/mcp` (public, read-only, no sign-in).
 2. **The `wiqd almanac` commands**, if the WIQD extension is installed: `wiqd almanac search <text>`, `wiqd almanac show <slug>`, `wiqd almanac changes`. Add `--json` when you need to read the result.
 3. **The public data files**, which need nothing installed:
    - `https://pluginalmanac.com/data/catalog.json` has every plugin (`plugins`) and every removed plugin (`removed`), roughly 3 MB. Download it once and filter it locally with a script instead of reading it into the conversation.

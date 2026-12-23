@@ -1,12 +1,13 @@
 // A public, read-only, stateless MCP server over the Almanac's published data (catalog, change log, popularity).
-// This module holds the data layer (cached fetches of the three public JSON files), the five tools and the JSON-RPC
+// This module holds the data layer (cached fetches of the three public JSON files), the six tools and the JSON-RPC
 // protocol handling. src/functions/mcp.js is the thin HTTP wrapper around it. No storage, no secrets, no new dependencies.
 
-const SERVER_INFO = { name: "copilot-plugin-almanac", title: "Copilot Plugin Almanac", version: "1.0.0" };
+const SERVER_INFO = { name: "copilot-plugin-almanac", title: "Copilot Plugin Almanac", version: "1.1.0" };
 const SUPPORTED_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const INSTRUCTIONS =
-  "Read-only directory of Microsoft 365 Copilot plugins (their MCP connectors and skills), from pluginalmanac.com. " +
-  "Use search_plugins to find plugins, get_plugin for full detail on one, list_changes for what is new or updated, " +
+  "Read-only directory of Microsoft Copilot plugins (their MCP connectors and skills), from pluginalmanac.com. " +
+  "Use search_plugins to find plugins, get_plugin for full detail on one (including related plugins), " +
+  "get_skill_file to read a skill's instructions, list_changes for what is new or updated, " +
   "list_categories for the category names and popular_plugins for the most visited plugins.";
 
 const CACHE_TTL_MS = 5 * 60_000;
@@ -17,6 +18,13 @@ const MAX_DOCUMENT_BYTES = 25 * 1024 * 1024;
 const MAX_RESPONSE_BYTES = 60_000;
 const MAX_STRING = 200;
 const DAY_MS = 86_400_000;
+
+// Skill files are read only from places the Almanac already trusts: the Microsoft CDN that hosts publishers' skill
+// files, and the instruction files the Almanac itself serves.
+const SKILL_FILE_HOSTS = ["https://res.cdn.office.net/"];
+const CURATED_SKILLS_PATH = "/curated/skills/";
+const MAX_SKILL_FILE_BYTES = 1_000_000;
+const MAX_SKILL_CONTENT_BYTES = 25_000;
 
 const PUBLISHER_TYPES = ["microsoft", "partner", "fcc"];
 const SORTS = ["updated", "name", "popular", "added", "skills"];
@@ -96,6 +104,21 @@ function createDataSource({ fetchImpl, now = () => Date.now(), baseUrl, ttlMs = 
     getCatalog: () => load("catalog"),
     getChanges: () => load("changes"),
     getPopularity: () => load("popularity"),
+    /** One skill file as UTF-8 text. Redirects are refused so a trusted address cannot lead somewhere else. */
+    async getText(url) {
+      const doFetch = fetchImpl ?? globalThis.fetch;
+      const res = await doFetch(url, {
+        method: "GET",
+        headers: { "User-Agent": USER_AGENT, Accept: "text/markdown, text/plain, */*" },
+        redirect: "error",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (Number(res.headers?.get?.("content-length")) > MAX_SKILL_FILE_BYTES) throw new Error("file too large");
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes.byteLength > MAX_SKILL_FILE_BYTES) throw new Error("file too large");
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    },
     now: () => new Date(now()),
     reset() {
       cache.clear();
@@ -253,6 +276,8 @@ async function searchPlugins(args, ds) {
     sort: { type: "string", enum: SORTS, default: "updated" },
     limit: { type: "integer", min: 1, max: 25, default: 10 },
     includeRemoved: { type: "boolean", default: false },
+    hasMcpServer: { type: "boolean" },
+    hasSkills: { type: "boolean" },
   });
   const catalog = await ds.getCatalog();
   const { live, removed } = indexCatalog(catalog);
@@ -266,6 +291,8 @@ async function searchPlugins(args, ds) {
     (p) =>
       (!a.publisherType || p.publisherType === a.publisherType) &&
       (!category || arr(p.tags).some((t) => typeof t === "string" && t.toLowerCase() === category)) &&
+      (!a.hasMcpServer || arr(p.connectors).length > 0) &&
+      (!a.hasSkills || arr(p.skills).length > 0) &&
       matchesQuery(p, a.query ?? ""),
   );
   let popularityNote = "";
@@ -276,7 +303,7 @@ async function searchPlugins(args, ds) {
     if (order.length === 0) popularityNote = "Popularity data is not available, so ties fall back to most recently updated.";
   }
   const top = matched.sort(comparator(a.sort, rank)).slice(0, a.limit).map(summarize);
-  const filters = [a.query && `query "${a.query}"`, a.publisherType && `publisherType ${a.publisherType}`, a.category && `category "${a.category}"`]
+  const filters = [a.query && `query "${a.query}"`, a.publisherType && `publisherType ${a.publisherType}`, a.category && `category "${a.category}"`, a.hasMcpServer && "has an MCP server", a.hasSkills && "has skills"]
     .filter(Boolean)
     .join(", ");
 
@@ -358,6 +385,19 @@ function describePlugin(p, level) {
   return d;
 }
 
+/** The plugins the catalog lists as related to `p` and as more from its publisher, as name, slug and page URL. Live plugins only. */
+function relatedLinks(p, live) {
+  const bySlug = new Map(live.map((x) => [slugOf(x), x]));
+  const pick = (slugs) =>
+    arr(slugs)
+      .filter((s) => typeof s === "string")
+      .flatMap((s) => bySlug.get(s) ?? [])
+      .slice(0, 10)
+      .map((x) => ({ name: str(x.name), slug: slugOf(x), url: pageUrl(slugOf(x)) }));
+  if (p.removed) return { related: [], morePublisher: [] };
+  return { related: pick(p.related), morePublisher: pick(p.morePublisher) };
+}
+
 function pluginText(d) {
   const lines = [
     `${d.name} [${d.slug}] - ${d.publisher} (${d.publisherType})${d.removed ? ` - REMOVED${d.removed.on ? ` ${d.removed.on}` : ""}` : ""}`,
@@ -372,6 +412,8 @@ function pluginText(d) {
     `Skills (${d.skills.length}):`,
     ...d.skills.map((s) => `- ${s.name}: ${s.description}${s.files.length ? `\n  files: ${s.files.join(", ")}` : ""}`),
     d.versionHistory.length ? `Version history: ${d.versionHistory.map((v) => `${v.version} (${dateOnly(v.date)})`).join(", ")}` : "",
+    d.related?.length ? `Related plugins: ${d.related.map((r) => `${r.name} [${r.slug}]`).join(", ")}` : "",
+    d.morePublisher?.length ? `More from ${d.publisher}: ${d.morePublisher.map((r) => `${r.name} [${r.slug}]`).join(", ")}` : "",
     d.docsUrl ? `Docs: ${d.docsUrl}` : "",
     d.privacyUrl ? `Privacy: ${d.privacyUrl}` : "",
     d.termsUrl ? `Terms: ${d.termsUrl}` : "",
@@ -390,7 +432,8 @@ const DETAIL_LEVELS = [
 
 async function getPlugin(args, ds) {
   const a = readArgs(args, { slug: { type: "string", required: true } });
-  const found = findPlugin(await ds.getCatalog(), a.slug);
+  const catalog = await ds.getCatalog();
+  const found = findPlugin(catalog, a.slug);
   if (!found.plugin) {
     const key = a.slug.toLowerCase();
     const near = found.all
@@ -401,8 +444,11 @@ async function getPlugin(args, ds) {
     return result(msg, { error: msg, suggestions: near }, true);
   }
   let out;
+  const links = relatedLinks(found.plugin, indexCatalog(catalog).live);
   for (const level of DETAIL_LEVELS) {
     const d = describePlugin(found.plugin, level);
+    d.related = links.related;
+    d.morePublisher = links.morePublisher;
     if (found.others.length) d.otherPluginsWithSameName = found.others.map(slugOf);
     out = result(pluginText(d), d);
     if (sizeOf(out) <= MAX_RESPONSE_BYTES) break;
@@ -497,6 +543,65 @@ async function popularPlugins(args, ds) {
   });
 }
 
+const baseName = (path) => path.split("/").pop().toLowerCase();
+
+/** Where a skill's published files can be read from, or null when they are not hosted anywhere the Almanac trusts. */
+function skillBaseUrl(sourceUrl) {
+  const u = str(sourceUrl);
+  if (!u || u.split("/").includes("..")) return null;
+  if (SKILL_FILE_HOSTS.some((h) => u.startsWith(h))) return u.replace(/\/+$/, "");
+  if (u.startsWith(CURATED_SKILLS_PATH)) return `${siteUrl()}${u.replace(/\/+$/, "")}`;
+  return null;
+}
+
+function clipBytes(text, maxBytes) {
+  if (byteLength(text) <= maxBytes) return { text, truncated: false };
+  let end = Math.min(text.length, maxBytes);
+  while (end > 0 && byteLength(text.slice(0, end)) > maxBytes) end = Math.floor(end * 0.95);
+  return { text: text.slice(0, end), truncated: true };
+}
+
+async function getSkillFile(args, ds) {
+  const a = readArgs(args, { slug: { type: "string", required: true }, skill: { type: "string", required: true }, path: { type: "string" } });
+  const found = findPlugin(await ds.getCatalog(), a.slug);
+  if (!found.plugin) return toolError(`No plugin found with slug or name "${a.slug}". Use search_plugins to look for it.`);
+  const plugin = found.plugin;
+  const skills = arr(plugin.skills).filter((s) => s && typeof s === "object");
+  const key = a.skill.toLowerCase();
+  const skill = skills.find((s) => str(s.name).toLowerCase() === key) ?? skills.find((s) => str(s.folder).split("/").pop().toLowerCase() === key);
+  if (!skill) {
+    const names = skills.slice(0, 20).map((s) => str(s.name)).filter(Boolean);
+    return toolError(`${str(plugin.name)} has no skill named "${a.skill}".${names.length ? ` Its skills: ${names.join(", ")}.` : " It publishes no skills."}`);
+  }
+  const files = arr(skill.files).map((f) => str(f?.path)).filter((p) => p && !p.split("/").includes(".."));
+  if (files.length === 0) return toolError(`The skill "${str(skill.name)}" has no published files.`);
+  const wanted = a.path?.toLowerCase();
+  const path = wanted ? files.find((f) => f.toLowerCase() === wanted) : (files.find((f) => baseName(f) === "skill.md") ?? files[0]);
+  if (!path) return toolError(`The skill "${str(skill.name)}" has no file "${a.path}". Its files: ${files.slice(0, 30).join(", ")}.`);
+  const base = skillBaseUrl(skill.sourceUrl);
+  if (!base) return toolError(`The files for "${str(skill.name)}" are not hosted anywhere the Almanac can read. Open ${pageUrl(slugOf(plugin))} to download them.`);
+
+  let content;
+  try {
+    content = await ds.getText(`${base}/${path.split("/").map(encodeURIComponent).join("/")}`);
+  } catch {
+    return toolError(`Could not read ${path} for "${str(skill.name)}" right now. It may be missing, too large (over 1 MB) or not text. Try again later, or download it from ${pageUrl(slugOf(plugin))}.`);
+  }
+  const clipped = clipBytes(content, MAX_SKILL_CONTENT_BYTES);
+  const others = files.filter((f) => f !== path).slice(0, 30);
+  const head = `${str(plugin.name)} / ${str(skill.name)} / ${path}${clipped.truncated ? ` (first ${MAX_SKILL_CONTENT_BYTES} bytes of ${byteLength(content)})` : ""}`;
+  const text = [head, "", clipped.text, ...(others.length ? ["", `Other files in this skill: ${others.join(", ")}`] : [])].join("\n");
+  return result(text, {
+    plugin: slugOf(plugin),
+    skill: str(skill.name),
+    path,
+    truncated: clipped.truncated,
+    bytes: byteLength(content),
+    otherFiles: others,
+    content: clipped.text,
+  });
+}
+
 const ANNOTATIONS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const str200 = { type: "string", maxLength: MAX_STRING };
 const limitProp = { type: "integer", minimum: 1, maximum: 25, default: 10 };
@@ -506,7 +611,7 @@ const TOOLS = [
     name: "search_plugins",
     title: "Search plugins",
     description:
-      "Search the Almanac's catalog of Microsoft 365 Copilot plugins. Every whitespace-separated term in query must appear (case-insensitive) in the plugin's name, publisher, short description, tags, or any skill name or description. Filter by publisherType and category, sort, and cap results with limit. Returns compact summaries with page URLs; use get_plugin for full detail.",
+      "Search the Almanac's catalog of Microsoft Copilot plugins. Every whitespace-separated term in query must appear (case-insensitive) in the plugin's name, publisher, short description, tags, or any skill name or description. Filter by publisherType, category, hasMcpServer and hasSkills, sort, and cap results with limit. Returns compact summaries with page URLs; use get_plugin for full detail.",
     inputSchema: {
       type: "object",
       properties: {
@@ -516,6 +621,8 @@ const TOOLS = [
         sort: { type: "string", enum: SORTS, default: "updated", description: "updated (default, newest first), name, popular, added (newest first) or skills (most first)." },
         limit: { ...limitProp, description: "Maximum results, 1 to 25 (default 10)." },
         includeRemoved: { type: "boolean", default: false, description: "Also include plugins that have been removed from the store." },
+        hasMcpServer: { type: "boolean", description: "Set true to return only plugins that ship at least one MCP server." },
+        hasSkills: { type: "boolean", description: "Set true to return only plugins that ship at least one skill." },
       },
     },
     run: searchPlugins,
@@ -524,13 +631,29 @@ const TOOLS = [
     name: "get_plugin",
     title: "Get plugin detail",
     description:
-      "Full detail for one plugin: description, publisher, version history, tags, every MCP connector (server URL and auth type), every skill with its published file paths, docs/privacy/terms links, and removal info. Pass the slug from search results, or an exact plugin name.",
+      "Full detail for one plugin: description, publisher, version history, tags, every MCP connector (server URL and auth type), every skill with its published file paths, related plugins and more from the same publisher, docs/privacy/terms links, and removal info. Pass the slug from search results, or an exact plugin name. Use get_skill_file to read a skill's instructions.",
     inputSchema: {
       type: "object",
       properties: { slug: { ...str200, minLength: 1, description: "The plugin slug (e.g. 'salesforce-sobject-reads') or its exact name, case-insensitive." } },
       required: ["slug"],
     },
     run: getPlugin,
+  },
+  {
+    name: "get_skill_file",
+    title: "Read a skill file",
+    description:
+      "Read one of a plugin's published skill files as text, by default the skill's SKILL.md, so you can see exactly what the skill instructs without downloading the plugin. Pass the plugin slug and the skill name from get_plugin. Optionally pass path to read another file listed for that skill. Long files are cut at 25,000 bytes. Only files the catalog lists for that skill can be read.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        slug: { ...str200, minLength: 1, description: "The plugin slug or exact plugin name." },
+        skill: { ...str200, minLength: 1, description: "The skill name (or its folder name), as listed by get_plugin." },
+        path: { ...str200, description: "A file path listed for the skill, such as 'files/references/rules.md'. Omit for SKILL.md." },
+      },
+      required: ["slug", "skill"],
+    },
+    run: getSkillFile,
   },
   {
     name: "list_changes",
