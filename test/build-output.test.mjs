@@ -109,6 +109,13 @@ test("the changelog is a page of its own: indexable, in the sitemap, linked from
   assert.ok(!read(join(dist, "index.html")).includes("<h1>Changelog</h1>"), "the home page does not carry the changelog");
 });
 
+test("the standalone pages carry a site navigation to the home page, the changelog, the developers page and privacy", opts, () => {
+  for (const page of ["privacy", "developers", "subscribed", "unsubscribed", "deleted", "subscription-problem"]) {
+    const html = read(join(dist, page, "index.html"));
+    for (const href of ["/", "/changelog/", "/developers/", "/privacy/"]) assert.ok(html.includes(`<nav aria-label="Site">`) && html.includes(`href="${href}"`), `${page} links to ${href}`);
+  }
+});
+
 test("the signup result pages are kept out of search engines, and the privacy page is indexable and complete", opts, () => {
   for (const page of ["subscribed", "unsubscribed", "deleted", "subscription-problem"]) {
     const html = read(join(dist, page, "index.html"));

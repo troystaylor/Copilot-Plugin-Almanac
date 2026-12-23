@@ -28,6 +28,7 @@ import { PluginIcon } from "./PluginIcon";
 import { FileBrowser } from "./FileBrowser";
 import { Changelog } from "./Changelog";
 import { SubscribeDialog } from "./SubscribeForm";
+import { SiteMenu } from "./SiteMenu";
 import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile } from "./scaffold";
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
 import { PUBLISHER_LABELS, type Catalog, type Plugin, type Popularity, type PublisherType } from "./types";
@@ -309,17 +310,7 @@ export function App() {
             )}
           </span>
           <span className="topnav">
-            <Link
-              href={CHANGELOG_PATH}
-              aria-current={showChangelog ? "page" : undefined}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                openChangelog();
-              }}
-            >
-              Changelog
-            </Link>
+            <SiteMenu page={selected ? "other" : showChangelog ? "changelog" : "home"} onHome={() => select(null)} onChangelog={openChangelog} />
             <SubscribeDialog />
           </span>
         </div>

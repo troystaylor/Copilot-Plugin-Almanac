@@ -32,6 +32,7 @@ const order = () => mainCards().map(nameOf);
 
 const sortBy = (value: string) => userEvent.selectOptions(screen.getByLabelText("Sort by"), value);
 const pill = (name: string | RegExp) => screen.getByRole("button", { name });
+const openMenu = () => userEvent.click(screen.getByRole("button", { name: "Menu" }));
 
 beforeEach(() => {
   window.history.replaceState({}, "", "/");
@@ -342,24 +343,29 @@ describe("App: plugin pages", () => {
 describe("App: changelog", () => {
   const LOG = [day("2026-12-20", { added: [{ name: "Delta Data", publisher: "Contoso", slug: "delta" }] })];
 
-  it("is not on the home page, which links to it from the header, the intro and the footer", async () => {
+  it("is not on the home page, which links to it from the intro and the footer, and from the menu", async () => {
     await renderApp({ changes: LOG });
     expect(screen.queryByRole("heading", { name: "Changelog" })).toBeNull();
     const links = screen.getAllByRole("link", { name: /^changelog$/i });
-    expect(links.length).toBeGreaterThanOrEqual(3);
+    expect(links).toHaveLength(2);
     for (const l of links) expect(l.getAttribute("href")).toBe("/changelog/");
+    await openMenu();
+    expect(screen.getByRole("menuitem", { name: "Changelog" }).getAttribute("href")).toBe("/changelog/");
   });
 
-  it("opens at /changelog/ from the header, moves focus to its heading, and opens a plugin from it", async () => {
+  it("opens at /changelog/ from the menu, moves focus to its heading, and opens a plugin from it", async () => {
     await renderApp({ changes: LOG });
-    await userEvent.click(within(document.querySelector("header")!).getByRole("link", { name: "Changelog" }));
+    await openMenu();
+    await userEvent.click(screen.getByRole("menuitem", { name: "Changelog" }));
 
     expect(window.location.pathname).toBe("/changelog/");
     const heading = await screen.findByRole("heading", { level: 1, name: "Changelog" });
     await waitFor(() => expect(document.activeElement).toBe(heading));
     expect(document.title).toBe("Changelog | Copilot Plugin Almanac");
     expect(screen.queryByRole("heading", { name: "Find your next plugin" })).toBeNull();
-    expect(within(document.querySelector("header")!).getByRole("link", { name: "Changelog" }).getAttribute("aria-current")).toBe("page");
+    await openMenu();
+    expect(screen.getByRole("menuitem", { name: "Changelog" }).getAttribute("aria-current")).toBe("page");
+    await userEvent.keyboard("{Escape}");
 
     await userEvent.click(within(screen.getByRole("region", { name: "Changelog" })).getByRole("link", { name: "Delta Data" }));
     expect(window.location.pathname).toBe("/plugins/delta/");
@@ -381,10 +387,41 @@ describe("App: changelog", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Changelog" })).toBeTruthy();
   });
 
-  it("leaves the browser alone when the link is opened in a new tab", async () => {
+  it("leaves the browser alone when the menu link is opened in a new tab", async () => {
     await renderApp({ changes: LOG });
-    fireEvent.click(within(document.querySelector("header")!).getByRole("link", { name: "Changelog" }), { ctrlKey: true });
+    await openMenu();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Changelog" }), { ctrlKey: true });
     expect(window.location.pathname).toBe("/");
+  });
+});
+
+describe("App: site menu", () => {
+  it("lists the site's pages and where it links out to, with outside links opening in a new tab", async () => {
+    await renderApp();
+    await openMenu();
+    const items = screen.getAllByRole("menuitem").map((a) => [a.textContent, a.getAttribute("href"), a.getAttribute("target")]);
+    expect(items).toEqual([
+      ["All plugins", "/", null],
+      ["Changelog", "/changelog/", null],
+      ["For developers", "/developers/", null],
+      ["Changes feed (Atom)", "/feed.xml", null],
+      ["Privacy", "/privacy/", null],
+      ["Work IQ Dev Tools", "https://microsoft.github.io/wiqd/", "_blank"],
+      ["Source on GitHub", "https://github.com/troystaylor/Copilot-Plugin-Almanac", "_blank"],
+      ["Report a problem", "https://github.com/troystaylor/Copilot-Plugin-Almanac/issues/new", "_blank"],
+    ]);
+    expect(screen.getByRole("menuitem", { name: "All plugins" }).getAttribute("aria-current")).toBe("page");
+  });
+
+  it("takes you home from a plugin page", async () => {
+    window.history.replaceState({}, "", "/plugins/bravo/");
+    stubFetch(routes());
+    render(<App />);
+    await screen.findByRole("heading", { level: 1, name: "Bravo Docs" }, { timeout: 5000 });
+    await openMenu();
+    await userEvent.click(screen.getByRole("menuitem", { name: "All plugins" }));
+    expect(window.location.pathname).toBe("/");
+    expect(await screen.findByRole("heading", { name: "Find your next plugin" })).toBeTruthy();
   });
 });
 

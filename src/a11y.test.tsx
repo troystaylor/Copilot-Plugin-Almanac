@@ -12,9 +12,9 @@ beforeEach(() => {
   window.history.replaceState({}, "", "/");
 });
 
-async function violations() {
+async function violations(skip: string[] = []) {
   const result = await axe.run(document.body, {
-    rules: { "color-contrast": { enabled: false }, "aria-hidden-focus": { enabled: false }, "target-size": { enabled: false } },
+    rules: { "color-contrast": { enabled: false }, "aria-hidden-focus": { enabled: false }, "target-size": { enabled: false }, ...Object.fromEntries(skip.map((r) => [r, { enabled: false }])) },
     runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] },
   });
   return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
@@ -61,6 +61,15 @@ describe("accessibility (axe)", () => {
     await renderApp("/plugins/echo-old/");
     await screen.findByRole("heading", { level: 1 }, { timeout: 5000 });
     expect(await violations()).toEqual([]);
+  });
+
+  it("the open site menu has no violations", async () => {
+    await renderApp();
+    await screen.findByRole("heading", { name: "Find your next plugin" }, { timeout: 5000 });
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    await screen.findByRole("menu");
+    // A menu opens in a portal outside the page landmarks, which the "region" rule reports for every popup.
+    expect(await violations(["region"])).toEqual([]);
   });
 
   it("the open signup dialog has no violations", async () => {
