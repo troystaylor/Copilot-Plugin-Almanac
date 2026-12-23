@@ -32,7 +32,8 @@ import { buildScaffold, slug, zipScaffold, type BuildProgress, type ScaffoldFile
 import { SANDBOX_DOC_URL, SANDBOX_POINTS, SCRIPT_REVIEW_NOTE, scriptsInPlugin } from "./scriptNotes";
 import { PUBLISHER_LABELS, type Catalog, type Plugin, type Popularity, type PublisherType } from "./types";
 
-const PAGE_SIZE = 48;
+const PAGE_SIZE = 12;
+const PAGE_MORE = 24;
 
 type SortKey = "name" | "updated" | "added" | "popular" | "skills";
 const SORT_LABELS: Record<SortKey, string> = {
@@ -67,6 +68,9 @@ function slugFromPath(): string | null {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
+const CHANGELOG_PATH = "/changelog/";
+const onChangelogPath = () => /^\/changelog\/?$/.test(window.location.pathname);
+
 function matches(plugin: Plugin, q: string): boolean {
   if (!q) return true;
   const hay = [
@@ -95,6 +99,7 @@ export function App() {
   const [type, setType] = useState<PublisherType | "all">("all");
   const [tag, setTag] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(slugFromPath);
+  const [showChangelog, setShowChangelog] = useState(onChangelogPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [showRemoved, setShowRemoved] = useState(false);
   const [sort, setSort] = useState<SortKey>("updated");
@@ -107,6 +112,14 @@ export function App() {
     via.current = how;
     window.history.pushState({}, "", p ? `/plugins/${encodeURIComponent(slugOf(p))}/` : "/");
     setSelectedSlug(p ? slugOf(p) : null);
+    setShowChangelog(false);
+    window.scrollTo(0, 0);
+  }, []);
+
+  const openChangelog = useCallback(() => {
+    window.history.pushState({}, "", CHANGELOG_PATH);
+    setSelectedSlug(null);
+    setShowChangelog(true);
     window.scrollTo(0, 0);
   }, []);
 
@@ -114,6 +127,7 @@ export function App() {
     const onPop = () => {
       via.current = "history";
       setSelectedSlug(slugFromPath());
+      setShowChangelog(onChangelogPath());
       window.scrollTo(0, 0);
     };
     window.addEventListener("popstate", onPop);
@@ -175,21 +189,23 @@ export function App() {
 
   // After moving between the list and a plugin page, put focus on the new page heading so keyboard and screen reader users
   // are not left on an element that has gone. Not done for the first page load.
-  const shownSlug = useRef(selectedSlug);
+  const viewKey = selectedSlug ?? (showChangelog ? "changelog" : null);
+  const shownView = useRef(viewKey);
   useEffect(() => {
-    if (shownSlug.current === selectedSlug) return;
-    shownSlug.current = selectedSlug;
+    if (shownView.current === viewKey) return;
+    shownView.current = viewKey;
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
-  }, [selectedSlug]);
+  }, [viewKey]);
 
   // Usage counts. A plugin view is recorded once each time a different plugin page opens.
   const lastView = useRef<string | null>(null);
   useEffect(() => {
     if (!catalog) return;
     if (!selectedSlug) {
-      if (lastView.current === "home") return;
-      lastView.current = "home";
-      track("home_view", { referrer: trackReferrer() });
+      const name = showChangelog ? "changelog" : "home";
+      if (lastView.current === name) return;
+      lastView.current = name;
+      track(`${name}_view`, { referrer: trackReferrer() });
       return;
     }
     if (!selected || lastView.current === selected.id) return;
@@ -203,7 +219,7 @@ export function App() {
       referrer: via.current === "direct" ? trackReferrer() : undefined,
     });
     via.current = "list";
-  }, [catalog, selected, selectedSlug]);
+  }, [catalog, selected, selectedSlug, showChangelog]);
 
   useEffect(() => {
     const term = query.trim().toLowerCase();
@@ -235,8 +251,12 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = selected ? `${selected.name}${selected.removed ? " (removed)" : ""} | Copilot Plugin Almanac` : "Copilot Plugin Almanac";
-  }, [selected]);
+    document.title = selected
+      ? `${selected.name}${selected.removed ? " (removed)" : ""} | Copilot Plugin Almanac`
+      : showChangelog
+        ? "Changelog | Copilot Plugin Almanac"
+        : "Copilot Plugin Almanac";
+  }, [selected, showChangelog]);
 
   const popularPlugins = useMemo(() => {
     const bySlug = new Map((catalog?.plugins ?? []).map((p) => [slugOf(p), p]));
@@ -288,7 +308,20 @@ export function App() {
               </Badge>
             )}
           </span>
-          <SubscribeDialog />
+          <span className="topnav">
+            <Link
+              href={CHANGELOG_PATH}
+              aria-current={showChangelog ? "page" : undefined}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                openChangelog();
+              }}
+            >
+              Changelog
+            </Link>
+            <SubscribeDialog />
+          </span>
         </div>
       </header>
 
@@ -304,7 +337,13 @@ export function App() {
           </main>
         )}
 
-        {catalog && !selected && (
+        {catalog && !selected && showChangelog && (
+          <main id="main" tabIndex={-1}>
+            <Changelog catalog={catalog} onOpen={(p) => select(p, "changelog")} />
+          </main>
+        )}
+
+        {catalog && !selected && !showChangelog && (
           <main id="main" tabIndex={-1}>
             {selectedSlug && (
               <MessageBar intent="warning">
@@ -326,7 +365,18 @@ export function App() {
                 <Link href={`${WIQD_URL}getting-started/quickstart/`} target="_blank" rel="noopener noreferrer">
                   Start with Work IQ Dev Tools
                 </Link>
-                , or open any plugin and download a ready-to-edit project.
+                , or open any plugin and download a ready-to-edit project. See what's new in the{" "}
+                <Link
+                  href={CHANGELOG_PATH}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    openChangelog();
+                  }}
+                >
+                  changelog
+                </Link>
+                .
               </Body1>
             </section>
 
@@ -448,14 +498,12 @@ export function App() {
               </ul>
               {results.length > visible && (
                 <div className="showmore">
-                  <Button onClick={() => setVisible(visible + PAGE_SIZE)}>
+                  <Button onClick={() => setVisible(visible + PAGE_MORE)}>
                     Show more ({results.length - visible} remaining)
                   </Button>
                 </div>
               )}
             </section>
-
-            <Changelog catalog={catalog} onOpen={(p) => select(p, "changelog")} />
           </main>
         )}
 
@@ -491,7 +539,7 @@ export function App() {
                 <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
                   Source on GitHub
                 </Link>
-                . <Link href="/developers/">For developers</Link>. <Link href="/feed.xml">Changes feed</Link>. <Link href={WIQD_URL} target="_blank" rel="noopener noreferrer">Build your own with Work IQ Dev Tools</Link>. This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
+                . <Link href="/developers/">For developers</Link>. <Link href={CHANGELOG_PATH}>Changelog</Link>. <Link href="/feed.xml">Changes feed</Link>. <Link href={WIQD_URL} target="_blank" rel="noopener noreferrer">Build your own with Work IQ Dev Tools</Link>. This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
               </Caption1>
             </p>
           </footer>

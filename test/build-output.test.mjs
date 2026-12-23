@@ -97,6 +97,18 @@ test("related plugins and more-from-publisher point at other, existing plugins",
   assert.ok(withRelated > site.plugins.length / 2, "most plugins have related plugins");
 });
 
+test("the changelog is a page of its own: indexable, in the sitemap, linked from the feed, and listing the latest days as plain HTML", opts, () => {
+  const html = read(join(dist, "changelog", "index.html"));
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/changelog/"`));
+  assert.ok(html.includes("<title>Changelog | Copilot Plugin Almanac</title>"));
+  assert.ok(!/noindex/.test(html));
+  assert.match(html, /<h1>Changelog<\/h1>/);
+  assert.match(html, /<h2>\d{1,2}\/\d{1,2}\/\d{4}<\/h2>/, "the latest days are in the HTML");
+  assert.ok(read(join(dist, "sitemap.xml")).includes(`<loc>${SITE}/changelog/</loc>`));
+  assert.ok(read(join(dist, "feed.xml")).includes(`href="${SITE}/changelog/"`));
+  assert.ok(!read(join(dist, "index.html")).includes("<h1>Changelog</h1>"), "the home page does not carry the changelog");
+});
+
 test("the signup result pages are kept out of search engines, and the privacy page is indexable and complete", opts, () => {
   for (const page of ["subscribed", "unsubscribed", "deleted", "subscription-problem"]) {
     const html = read(join(dist, page, "index.html"));

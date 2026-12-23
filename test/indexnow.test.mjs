@@ -16,10 +16,11 @@ test("the key file the protocol checks is published and matches the key", () => 
   assert.match(INDEXNOW_KEY, /^[a-f0-9]{32}$/);
 });
 
-test("new, really updated and removed plugins are submitted, with the home page that lists them", () => {
+test("new, really updated and removed plugins are submitted, with the home page and changelog that list them", () => {
   const urls = urlsForEntry(entry({ added: [item("new-one")], updated: [item("changed", { reasons: ["version 1 to 2"] })], removed: [item("gone")] }));
   assert.deepEqual(urls, [
     "https://pluginalmanac.com/",
+    "https://pluginalmanac.com/changelog/",
     "https://pluginalmanac.com/plugins/new-one/",
     "https://pluginalmanac.com/plugins/changed/",
     "https://pluginalmanac.com/plugins/gone/",
@@ -71,9 +72,9 @@ test("the script submits today's changes, and a failure is a warning that does n
 
     const ok = await runScript({ script: join(root, "scripts", "indexnow.mjs"), cwd: root, handler: "indexnow-handler.mjs" });
     assert.equal(ok.code, 0, ok.output);
-    assert.match(ok.stdout, /sent 2 addresses/);
+    assert.match(ok.stdout, /sent 3 addresses/);
     const sent = JSON.parse(ok.requests.find((r) => r.url.includes("indexnow")).body);
-    assert.deepEqual(sent.urlList, ["https://pluginalmanac.com/", "https://pluginalmanac.com/plugins/fresh/"]);
+    assert.deepEqual(sent.urlList, ["https://pluginalmanac.com/", "https://pluginalmanac.com/changelog/", "https://pluginalmanac.com/plugins/fresh/"]);
 
     const refused = await runScript({ script: join(root, "scripts", "indexnow.mjs"), cwd: root, handler: "indexnow-handler.mjs", fixture: { status: 429 } });
     assert.equal(refused.code, 0, "a refusal must not fail the deployment");

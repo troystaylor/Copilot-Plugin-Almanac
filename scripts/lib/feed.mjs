@@ -59,7 +59,7 @@ export function renderFeed(log, { site, limit = 45, updated } = {}) {
     <id>tag:${domain},${entry.date}:changes</id>
     <title>${esc(`${usDate(entry.date)}: ${parts.join(", ")}`)}</title>
     <updated>${entry.date}T11:00:00Z</updated>
-    <link rel="alternate" type="text/html" href="${esc(`${site}/`)}"/>
+    <link rel="alternate" type="text/html" href="${esc(`${site}/changelog/`)}"/>
     <content type="html">${esc(content)}</content>
   </entry>`;
   });

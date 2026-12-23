@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import { catalog, day, popularity, stubFetch } from "./test-fixtures";
+import { alpha, catalog, day, popularity, stubFetch } from "./test-fixtures";
 import type { Catalog, Popularity } from "./types";
 
 const NAMES = ["Alpha Mail", "Bravo Docs", "Charlie Calendar", "Delta Data", "Echo Old"];
@@ -340,13 +340,75 @@ describe("App: plugin pages", () => {
 });
 
 describe("App: changelog", () => {
-  it("shows the changelog under the list and opens a plugin from it", async () => {
-    await renderApp({ changes: [day("2026-12-20", { added: [{ name: "Delta Data", publisher: "Contoso", slug: "delta" }] })] });
+  const LOG = [day("2026-12-20", { added: [{ name: "Delta Data", publisher: "Contoso", slug: "delta" }] })];
 
-    expect(await screen.findByRole("heading", { name: "Changelog" })).toBeTruthy();
+  it("is not on the home page, which links to it from the header, the intro and the footer", async () => {
+    await renderApp({ changes: LOG });
+    expect(screen.queryByRole("heading", { name: "Changelog" })).toBeNull();
+    const links = screen.getAllByRole("link", { name: /^changelog$/i });
+    expect(links.length).toBeGreaterThanOrEqual(3);
+    for (const l of links) expect(l.getAttribute("href")).toBe("/changelog/");
+  });
+
+  it("opens at /changelog/ from the header, moves focus to its heading, and opens a plugin from it", async () => {
+    await renderApp({ changes: LOG });
+    await userEvent.click(within(document.querySelector("header")!).getByRole("link", { name: "Changelog" }));
+
+    expect(window.location.pathname).toBe("/changelog/");
+    const heading = await screen.findByRole("heading", { level: 1, name: "Changelog" });
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+    expect(document.title).toBe("Changelog | Copilot Plugin Almanac");
+    expect(screen.queryByRole("heading", { name: "Find your next plugin" })).toBeNull();
+    expect(within(document.querySelector("header")!).getByRole("link", { name: "Changelog" }).getAttribute("aria-current")).toBe("page");
+
     await userEvent.click(within(screen.getByRole("region", { name: "Changelog" })).getByRole("link", { name: "Delta Data" }));
     expect(window.location.pathname).toBe("/plugins/delta/");
     expect(await screen.findByRole("heading", { level: 1, name: "Delta Data" })).toBeTruthy();
+  });
+
+  it("opens directly from its address, and the brand button and the back button return home", async () => {
+    window.history.replaceState({}, "", "/changelog/");
+    stubFetch(routes({ changes: LOG }));
+    render(<App />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Changelog" }, { timeout: 5000 })).toBeTruthy();
+    expect(await screen.findByText("12/20/2026")).toBeTruthy();
+
+    await userEvent.click(screen.getByRole("button", { name: "Copilot Plugin Almanac" }));
+    expect(window.location.pathname).toBe("/");
+    expect(await screen.findByRole("heading", { name: "Find your next plugin" })).toBeTruthy();
+
+    window.history.back();
+    expect(await screen.findByRole("heading", { level: 1, name: "Changelog" })).toBeTruthy();
+  });
+
+  it("leaves the browser alone when the link is opened in a new tab", async () => {
+    await renderApp({ changes: LOG });
+    fireEvent.click(within(document.querySelector("header")!).getByRole("link", { name: "Changelog" }), { ctrlKey: true });
+    expect(window.location.pathname).toBe("/");
+  });
+});
+
+describe("App: list length", () => {
+  const many = (n: number): Catalog => ({
+    ...catalog,
+    plugins: Array.from({ length: n }, (_, i) => ({ ...alpha, id: `p${i}`, slug: `p${i}`, name: `Plugin ${String(i).padStart(3, "0")}` })),
+  });
+
+  it("shows 12 plugins at first, then 24 more each time", async () => {
+    await renderApp({ catalog: many(60), popularity: null });
+    expect(mainCards()).toHaveLength(12);
+    await userEvent.click(screen.getByRole("button", { name: "Show more (48 remaining)" }));
+    expect(mainCards()).toHaveLength(36);
+    await userEvent.click(screen.getByRole("button", { name: "Show more (24 remaining)" }));
+    expect(mainCards()).toHaveLength(60);
+    expect(screen.queryByRole("button", { name: /Show more/ })).toBeNull();
+  });
+
+  it("goes back to 12 when the search or a filter changes", async () => {
+    await renderApp({ catalog: many(60), popularity: null });
+    await userEvent.click(screen.getByRole("button", { name: "Show more (48 remaining)" }));
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search plugins and skills" }), "Plugin 0");
+    expect(mainCards()).toHaveLength(12);
   });
 });
 

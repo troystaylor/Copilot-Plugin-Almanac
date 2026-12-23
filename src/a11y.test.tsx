@@ -31,9 +31,16 @@ async function renderApp(path = "/") {
 }
 
 describe("accessibility (axe)", () => {
-  it("the home page, with the Popular section, list and changelog, has no violations", async () => {
+  it("the home page, with the Popular section and list, has no violations", async () => {
     await renderApp();
-    await screen.findByRole("heading", { name: "Changelog" }, { timeout: 5000 });
+    await screen.findByRole("heading", { name: "Find your next plugin" }, { timeout: 5000 });
+    expect(await violations()).toEqual([]);
+  });
+
+  it("the changelog page has no violations", async () => {
+    await renderApp("/changelog/");
+    await screen.findByRole("heading", { level: 1, name: "Changelog" }, { timeout: 5000 });
+    await screen.findByText("12/20/2026");
     expect(await violations()).toEqual([]);
   });
 

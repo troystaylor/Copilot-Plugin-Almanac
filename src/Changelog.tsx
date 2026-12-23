@@ -25,7 +25,7 @@ export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: P
     [catalog],
   );
 
-  if (!log || log.length === 0) return null;
+  const entries = log ?? [];
   // Days whose only changes were quiet republishes still get a heading, with those plugins listed on one muted line.
 
   const name = (slug: string, label: string) => {
@@ -46,16 +46,19 @@ export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: P
 
   return (
     <section className="changelog" aria-labelledby="changelog-title">
-      <Title1 as="h2" id="changelog-title" className="finder-title">
+      <Title1 as="h1" id="changelog-title" tabIndex={-1}>
         Changelog
       </Title1>
-      <Body1 as="p">New, updated and removed plugins, as seen by the nightly sync.</Body1>
-      {log.slice(0, shown).map((entry) => {
+      <Body1 as="p">
+        New, updated and removed plugins, as seen by the nightly sync. Also available as an <Link href="/feed.xml">Atom feed</Link>.
+      </Body1>
+      {log && log.length === 0 && <Body1 as="p">No changes have been recorded yet.</Body1>}
+      {entries.slice(0, shown).map((entry) => {
         const day = { ...entry, updated: entry.updated.filter((p) => !republishedOnly(p.reasons)) };
         const quiet = entry.updated.filter((p) => republishedOnly(p.reasons));
         return (
         <article key={day.date} className="changelog-day">
-          <Title3 as="h3">{usDate(day.date)}</Title3>
+          <Title3 as="h2">{usDate(day.date)}</Title3>
           {day.added.length > 0 && (
             <>
               <Badge appearance="tint" color="success">
@@ -113,9 +116,9 @@ export function Changelog({ catalog, onOpen }: { catalog: Catalog; onOpen: (p: P
         </article>
         );
       })}
-      {log.length > shown && (
+      {entries.length > shown && (
         <div className="showmore">
-          <Button onClick={() => setShown(shown + DAYS_SHOWN)}>Show earlier days ({log.length - shown} more)</Button>
+          <Button onClick={() => setShown(shown + DAYS_SHOWN)}>Show earlier days ({entries.length - shown} more)</Button>
         </div>
       )}
     </section>

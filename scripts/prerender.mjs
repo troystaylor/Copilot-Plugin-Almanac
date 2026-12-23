@@ -5,6 +5,7 @@
 //                                   plugin's details as plain HTML that the app replaces when it starts
 //   dist/index.html               the same for the home page, with links to every plugin
 //   dist/404.html                 the app shell, so an unknown address still loads the app
+//   dist/changelog/index.html     the changelog page (the app fills it in from changes.json)
 //   dist/sitemap.xml              every page
 //   dist/feed.xml                 Atom feed of the daily change log
 //
@@ -17,7 +18,7 @@ import { labelTags } from "./lib/categories.mjs";
 import { usDate } from "./lib/dates.mjs";
 import { historyFor } from "./lib/versions.mjs";
 import { computeRelated } from "./lib/related.mjs";
-import { renderFeed } from "./lib/feed.mjs";
+import { renderFeed, visibleChanges } from "./lib/feed.mjs";
 
 const SITE = "https://pluginalmanac.com";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -184,6 +185,38 @@ const homeContent = `<main><h1>${homeTitle}</h1><p>${esc(homeDescription)}</p><h
 write(join(dist, "index.html"), page({ title: homeTitle, description: homeDescription, path: "/", content: homeContent }));
 write(join(dist, "404.html"), page({ title: homeTitle, description: homeDescription, path: "/", content: "" }));
 
+// The changelog is its own page. The app shows it from /archive/changes.json; the static copy below is what a crawler
+// that does not run scripts reads, and it covers the latest days only.
+const changesPath = join(root, "public", "archive", "changes.json");
+const changeLog = existsSync(changesPath) ? read(changesPath) : [];
+const changelogDescription = "New, updated and removed Microsoft Copilot plugins, day by day, as seen by the Copilot Plugin Almanac's nightly sync.";
+const changelogSection = (title, items, line) =>
+  items.length
+    ? `<h3>${title} (${items.length})</h3><ul>${items
+        .map((p) => `<li>${nameBySlug.has(p.slug) || removed.some((r) => r.slug === p.slug) ? `<a href="/plugins/${esc(p.slug)}/">${esc(p.name)}</a>` : esc(p.name)}${p.publisher ? ` by ${esc(p.publisher)}` : ""}${line(p)}</li>`)
+        .join("")}</ul>`
+    : "";
+const changelogDays = [...changeLog]
+  .filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e?.date ?? ""))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((entry) => ({ entry, ...visibleChanges(entry) }))
+  .filter((d) => d.added.length + d.updated.length + d.removed.length > 0)
+  .slice(0, 30);
+write(
+  join(dist, "changelog", "index.html"),
+  page({
+    title: "Changelog | Copilot Plugin Almanac",
+    description: changelogDescription,
+    path: "/changelog/",
+    content: `<main><p><a href="/">Copilot Plugin Almanac</a></p><h1>Changelog</h1><p>${esc(changelogDescription)} Also available as an <a href="/feed.xml">Atom feed</a>.</p>${changelogDays
+      .map(
+        (d) =>
+          `<h2>${esc(usDate(d.entry.date))}</h2>${changelogSection("New", d.added, (p) => (p.summary ? `: ${esc(p.summary)}` : ""))}${changelogSection("Updated", d.updated, (p) => (p.reasons?.length ? `: ${esc(p.reasons.join("; "))}` : ""))}${changelogSection("Removed", d.removed, () => "")}`,
+      )
+      .join("")}</main>`,
+  }),
+);
+
 // Small standalone pages for the weekly-digest signup. They do not load the app, so they open instantly.
 function simplePage({ title, path, body, index = false }) {
   const url = `${SITE}${path}`;
@@ -302,7 +335,7 @@ wiqd plugin share --env dev --scope users --email you@yourcompany.com</code></pr
 <p>Something wrong, or something you need? <a href="https://github.com/troystaylor/Copilot-Plugin-Almanac/issues">Open an issue</a> or email <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a>.</p>`,
 });
 const lastmod = String(catalog.generatedAt ?? "").slice(0, 10);
-const urls = ["/", "/privacy/", "/developers/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
+const urls = ["/", "/changelog/", "/privacy/", "/developers/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
 write(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -310,7 +343,6 @@ write(
     .join("\n")}\n</urlset>\n`,
 );
 
-const changesPath = join(root, "public", "archive", "changes.json");
-write(join(dist, "feed.xml"), renderFeed(existsSync(changesPath) ? read(changesPath) : [], { site: SITE }));
+write(join(dist, "feed.xml"), renderFeed(changeLog, { site: SITE }));
 
 console.log(`Prerendered ${plugins.length} plugin pages and ${removed.length} removed-plugin pages, the home page, 404.html, sitemap.xml and feed.xml.`);

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Changelog } from "./Changelog";
 import { catalog, day, delta, stubFetch } from "./test-fixtures";
 
-const dayHeadings = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+const dayHeadings = () => screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
 
 describe("Changelog", () => {
   it("lists the newest day first, whatever order the log is in", async () => {
@@ -17,7 +17,7 @@ describe("Changelog", () => {
     });
     render(<Changelog catalog={catalog} onOpen={() => {}} />);
 
-    await screen.findByRole("heading", { name: "Changelog" });
+    await screen.findByRole("heading", { level: 1, name: "Changelog" });
     expect(dayHeadings()).toEqual(["12/20/2026", "12/10/2026", "12/03/2026"]);
   });
 
@@ -92,7 +92,7 @@ describe("Changelog", () => {
     stubFetch({ "/archive/changes.json": days });
     render(<Changelog catalog={catalog} onOpen={() => {}} />);
 
-    await screen.findByRole("heading", { name: "Changelog" });
+    await screen.findByRole("heading", { level: 1, name: "Changelog" });
     expect(dayHeadings()).toHaveLength(7);
     expect(dayHeadings()[0]).toBe("12/09/2026");
     expect(dayHeadings()[6]).toBe("12/03/2026");
@@ -108,29 +108,29 @@ describe("Changelog", () => {
     stubFetch({ "/archive/changes.json": days });
     render(<Changelog catalog={catalog} onOpen={() => {}} />);
 
-    await screen.findByRole("heading", { name: "Changelog" });
+    await screen.findByRole("heading", { level: 1, name: "Changelog" });
     expect(screen.queryByRole("button", { name: /Show earlier days/ })).toBeNull();
   });
 
-  it("renders nothing when the log is empty", async () => {
+  it("says so when the log is empty", async () => {
     const fetchMock = stubFetch({ "/archive/changes.json": [] });
     const { container } = render(<Changelog catalog={catalog} onOpen={() => {}} />);
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/archive/changes.json"));
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.innerHTML).toBe("");
+    expect(container.textContent).toContain("No changes have been recorded yet.");
   });
 
-  it("renders nothing when the log is missing (404)", async () => {
+  it("says so when the log is missing (404)", async () => {
     const fetchMock = stubFetch({});
     const { container } = render(<Changelog catalog={catalog} onOpen={() => {}} />);
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.innerHTML).toBe("");
+    expect(container.textContent).toContain("No changes have been recorded yet.");
   });
 
-  it("renders nothing when the request fails", async () => {
+  it("says so when the request fails", async () => {
     const fetchMock = stubFetch({
       "/archive/changes.json": () => {
         throw new TypeError("network down");
@@ -140,6 +140,6 @@ describe("Changelog", () => {
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.innerHTML).toBe("");
+    expect(container.textContent).toContain("No changes have been recorded yet.");
   });
 });

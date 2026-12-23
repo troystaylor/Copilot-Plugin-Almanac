@@ -14,7 +14,7 @@ const quiet = (reasons = []) => reasons.length > 0 && reasons.every((r) => r.sta
 
 /**
  * The pages one day's change-log entry touched: new, really updated (not just republished with nothing visible) and
- * removed plugins, plus the home page when any of them changed, since it lists them.
+ * removed plugins, plus the home page and the changelog page when any of them changed, since they list them.
  */
 export function urlsForEntry(entry, site = SITE) {
   if (!entry) return [];
@@ -24,7 +24,7 @@ export function urlsForEntry(entry, site = SITE) {
     ...entry.removed.map((p) => p.slug),
   ];
   const pages = [...new Set(slugs.filter(Boolean))].map((s) => `${site}/plugins/${s}/`);
-  return pages.length > 0 ? [`${site}/`, ...pages] : [];
+  return pages.length > 0 ? [`${site}/`, `${site}/changelog/`, ...pages] : [];
 }
 
 /** Sends the addresses to IndexNow. Resolves with how many were sent; throws with the status when it is refused. */
