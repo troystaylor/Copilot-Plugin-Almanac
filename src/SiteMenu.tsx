@@ -25,8 +25,8 @@ export function SiteMenu({ page, onHome, onChangelog }: { page: "home" | "change
   return (
     <Menu>
       <MenuTrigger disableButtonEnhancement>
-        <Button appearance="subtle" icon={<LineHorizontal320Regular />}>
-          Menu
+        <Button appearance="subtle" icon={<LineHorizontal320Regular />} aria-label="Menu">
+          <span className="btn-label">Menu</span>
         </Button>
       </MenuTrigger>
       <MenuPopover>

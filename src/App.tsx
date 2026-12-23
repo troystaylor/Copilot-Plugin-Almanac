@@ -304,8 +304,8 @@ export function App() {
                 size="large"
                 aria-label={`${totals.plugins} plugins, ${totals.mcp} MCP servers and ${totals.skills} skills in the catalog`}
               >
-                {totals.plugins.toLocaleString()} plugins · {totals.mcp.toLocaleString()} MCP servers ·{" "}
-                {totals.skills.toLocaleString()} skills
+                {totals.plugins.toLocaleString()} plugins<span className="badge-more"> · {totals.mcp.toLocaleString()} MCP servers ·{" "}
+                {totals.skills.toLocaleString()} skills</span>
               </Badge>
             )}
           </span>

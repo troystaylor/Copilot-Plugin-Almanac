@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Root } from "./Root";
@@ -22,7 +22,7 @@ describe("Root", () => {
     expect(document.querySelector(".root")!.contains(screen.getByRole("menu"))).toBe(false);
     await userEvent.keyboard("{Escape}");
 
-    await userEvent.click(screen.getByRole("button", { name: "Weekly digest" }));
+    fireEvent.click(screen.getByRole("button", { name: "Weekly digest" }));
     await screen.findByRole("dialog");
     expect(document.querySelectorAll(".root")).toHaveLength(1);
   });

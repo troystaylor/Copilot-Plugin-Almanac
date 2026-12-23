@@ -110,7 +110,16 @@ footer p { margin: 0 0 8px; }
 .changelog-day ul { margin-bottom: 12px; }
 .changelog-day p { display: block; margin: 2px 0 0; }
 .changelog-quiet { color: var(--colorNeutralForeground3); }
-.topnav { display: flex; align-items: center; gap: 8px; }
+.topnav { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+/* On a phone the header buttons keep only their icons (their names stay in aria-label) so the title fits on one line. */
+@media (max-width: 400px) {
+  .badge-more { display: none; }
+}
+@media (max-width: 600px) {
+  .topbar-inner { gap: 4px; }
+  .topnav .btn-label { display: none; }
+  .topnav .fui-Button { min-width: 40px; padding-inline: 8px; }
+}
 
 /* Keyboard and screen reader access */
 .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 16px; background: var(--colorNeutralBackground1); color: var(--colorBrandForeground1); border: 2px solid var(--colorStrokeFocus2); border-radius: var(--borderRadiusMedium); }

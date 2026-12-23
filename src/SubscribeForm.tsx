@@ -67,8 +67,8 @@ export function SubscribeDialog() {
       }}
     >
       <DialogTrigger disableButtonEnhancement>
-        <Button appearance="primary" icon={<MailRegular />}>
-          Weekly digest
+        <Button appearance="primary" icon={<MailRegular />} aria-label="Weekly digest">
+          <span className="btn-label">Weekly digest</span>
         </Button>
       </DialogTrigger>
       <DialogSurface aria-describedby="subscribe-desc">
