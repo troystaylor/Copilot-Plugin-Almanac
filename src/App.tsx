@@ -310,8 +310,8 @@ export function App() {
             )}
           </span>
           <span className="topnav">
-            <SiteMenu page={selected ? "other" : showChangelog ? "changelog" : "home"} onHome={() => select(null)} onChangelog={openChangelog} />
             <SubscribeDialog />
+            <SiteMenu page={selected ? "other" : showChangelog ? "changelog" : "home"} onHome={() => select(null)} onChangelog={openChangelog} />
           </span>
         </div>
       </header>
