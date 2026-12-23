@@ -41,6 +41,9 @@ export interface Plugin {
   updated?: string;
   /** The day the Almanac first saw this plugin, when that was after it started keeping records. */
   addedOn?: string;
+  /** Slugs of the plugins most like this one, and of other plugins from the same publisher. Set by the build. */
+  related?: string[];
+  morePublisher?: string[];
   /** Earlier versions, newest first. Present only when the plugin has more than one recorded version. */
   versionHistory?: { version: string; date: string }[];
   /** The publisher's setup documentation on Microsoft Learn, for admin-published connectors. */

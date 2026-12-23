@@ -264,6 +264,22 @@ describe("App: plugin pages", () => {
     expect([...list.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["v1.0 · 12/10/2026 (current)", "v0.9 · 11/20/2026"]);
   });
 
+  it("lists related plugins and more from the publisher, skips ones no longer in the catalog, and opens one when clicked", async () => {
+    window.history.replaceState({}, "", "/plugins/bravo/");
+    stubFetch(routes());
+    render(<App />);
+
+    const related = (await screen.findByRole("heading", { name: "Related plugins" }, { timeout: 5000 })).closest("section")!;
+    expect([...related.querySelectorAll("li")].map((li) => li.querySelector("strong")!.textContent)).toEqual(["Delta Data"]);
+    const more = screen.getByRole("heading", { name: "More from Contoso" }).closest("section")!;
+    expect(within(more).getByRole("link", { name: "Charlie Calendar" }).getAttribute("href")).toBe("/plugins/charlie/");
+
+    await userEvent.click(within(related).getByRole("link", { name: "Delta Data" }));
+    expect(window.location.pathname).toBe("/plugins/delta/");
+    expect(await screen.findByRole("heading", { level: 1, name: "Delta Data" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Related plugins" })).toBeNull();
+  });
+
   it("has no version history section for a plugin without one", async () => {
     window.history.replaceState({}, "", "/plugins/bravo/");
     stubFetch(routes());

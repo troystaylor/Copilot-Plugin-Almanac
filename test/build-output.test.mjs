@@ -67,6 +67,36 @@ test("the sitemap lists the home page, the privacy page and every plugin, and no
   assert.match(read(join(dist, "robots.txt")), /Sitemap: https:\/\/pluginalmanac\.com\/sitemap\.xml/);
 });
 
+test("the home page and the Atom feed point to each other, and the feed has entries that link to real pages", opts, () => {
+  assert.match(read(join(dist, "index.html")), /<link rel="alternate" type="application\/atom\+xml"[^>]*href="\/feed\.xml"/);
+  const feed = read(join(dist, "feed.xml"));
+  assert.match(feed, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
+  assert.ok(/<entry>/.test(feed), "the feed has entries");
+  const slugs = new Set(everyone.map((p) => p.slug));
+  for (const m of feed.matchAll(/href=&quot;https:\/\/pluginalmanac\.com\/plugins\/([^/]+)\/&quot;/g)) assert.ok(slugs.has(m[1]), `the feed links to a real page: ${m[1]}`);
+  assert.ok(!read(join(dist, "sitemap.xml")).includes("feed.xml"), "the feed is not a page for the sitemap");
+});
+
+test("related plugins and more-from-publisher point at other, existing plugins", opts, () => {
+  const bySlug = new Map(site.plugins.map((p) => [p.slug, p]));
+  let withRelated = 0;
+  for (const p of site.plugins) {
+    for (const list of [p.related ?? [], p.morePublisher ?? []]) {
+      for (const slug of list) {
+        assert.ok(bySlug.has(slug), `${p.slug} links to a live plugin: ${slug}`);
+        assert.notEqual(slug, p.slug, `${p.slug} does not link to itself`);
+      }
+      assert.equal(new Set(list).size, list.length);
+    }
+    assert.ok(!(p.related ?? []).some((s) => (p.morePublisher ?? []).includes(s)), `${p.slug} does not repeat a plugin in both lists`);
+    if ((p.related ?? []).length) {
+      withRelated++;
+      assert.ok(pageOf(p).includes("Related plugins"), `page for ${p.slug} lists related plugins`);
+    }
+  }
+  assert.ok(withRelated > site.plugins.length / 2, "most plugins have related plugins");
+});
+
 test("the signup result pages are kept out of search engines, and the privacy page is indexable and complete", opts, () => {
   for (const page of ["subscribed", "unsubscribed", "deleted", "subscription-problem"]) {
     const html = read(join(dist, page, "index.html"));

@@ -469,6 +469,7 @@ export function App() {
                 : undefined
             }
             onOpen={select}
+            all={catalog.plugins}
           />
         )}
         {catalog && (
@@ -490,7 +491,7 @@ export function App() {
                 <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
                   Source on GitHub
                 </Link>
-                . <Link href="/developers/">For developers</Link>. <Link href={WIQD_URL} target="_blank" rel="noopener noreferrer">Build your own with Work IQ Dev Tools</Link>. This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
+                . <Link href="/developers/">For developers</Link>. <Link href="/feed.xml">Changes feed</Link>. <Link href={WIQD_URL} target="_blank" rel="noopener noreferrer">Build your own with Work IQ Dev Tools</Link>. This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
               </Caption1>
             </p>
           </footer>
@@ -576,6 +577,44 @@ wiqd plugin share --env dev --scope users --email you@yourcompany.com`;
   );
 }
 
+/** Plugins like this one, and other plugins from the same publisher, as links. */
+function RelatedPlugins({ plugin, all, onOpen }: { plugin: Plugin; all: Plugin[]; onOpen: (p: Plugin) => void }) {
+  const bySlug = useMemo(() => new Map(all.map((p) => [slugOf(p), p])), [all]);
+  const list = (title: string, id: string, slugs: string[] | undefined) => {
+    const items = (slugs ?? []).flatMap((s) => bySlug.get(s) ?? []);
+    if (items.length === 0) return null;
+    return (
+      <section aria-labelledby={id} className="related">
+        <Title3 as="h2" id={id}>
+          {title}
+        </Title3>
+        <ul className="textlist">
+          {items.map((p) => (
+            <li key={p.id}>
+              <Link
+                href={`/plugins/${encodeURIComponent(slugOf(p))}/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpen(p);
+                }}
+              >
+                <strong>{p.name}</strong>
+              </Link>{" "}
+              <Caption1>{p.shortDescription}</Caption1>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  };
+  return (
+    <>
+      {list("Related plugins", "related-plugins", plugin.related)}
+      {list(`More from ${plugin.publisher}`, "more-publisher", plugin.morePublisher)}
+    </>
+  );
+}
+
 /** A pre-filled GitHub issue form (or an email) for a wrong logo, description, category or anything else on a plugin page. */
 function ReportProblem({ plugin }: { plugin: Plugin }) {
   const page = `https://pluginalmanac.com/plugins/${encodeURIComponent(slugOf(plugin))}/`;
@@ -598,11 +637,14 @@ function PluginDetail({
   onBack,
   current,
   onOpen,
+  all,
 }: {
   plugin: Plugin;
   onBack: () => void;
   current?: Plugin;
   onOpen: (p: Plugin) => void;
+  /** Every live plugin, to look up the related ones by slug. */
+  all: Plugin[];
 }) {
   const [files, setFiles] = useState<ScaffoldFile[] | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -744,6 +786,7 @@ function PluginDetail({
       {!removed && files && <FileBrowser key={plugin.id} files={files} rootName={folder} onDownload={download} />}
       {!removed && <BuildWithWiqd folder={folder} />}
       <PluginContents plugin={plugin} />
+      <RelatedPlugins plugin={plugin} all={all} onOpen={onOpen} />
       <ReportProblem plugin={plugin} />
     </main>
   );

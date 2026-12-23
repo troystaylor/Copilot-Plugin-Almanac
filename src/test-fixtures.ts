@@ -41,6 +41,8 @@ export const bravo = plugin({
   version: "2.1",
   addedOn: "2026-12-18",
   skills: skills(3, "bravo"),
+  related: ["delta", "missing-plugin"],
+  morePublisher: ["charlie"],
 });
 export const charlie = plugin({
   id: "charlie",

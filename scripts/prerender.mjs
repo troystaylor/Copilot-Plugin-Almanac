@@ -6,6 +6,7 @@
 //   dist/index.html               the same for the home page, with links to every plugin
 //   dist/404.html                 the app shell, so an unknown address still loads the app
 //   dist/sitemap.xml              every page
+//   dist/feed.xml                 Atom feed of the daily change log
 //
 // Nothing here needs a server. GitHub Pages serves the files as they are.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,6 +16,8 @@ import { assignSlugs, mergeCurated } from "./lib/curated.mjs";
 import { labelTags } from "./lib/categories.mjs";
 import { usDate } from "./lib/dates.mjs";
 import { historyFor } from "./lib/versions.mjs";
+import { computeRelated } from "./lib/related.mjs";
+import { renderFeed } from "./lib/feed.mjs";
 
 const SITE = "https://pluginalmanac.com";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -95,12 +98,14 @@ function pluginContent(p, current) {
         .map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(clip(s.description, 300))}</li>`)
         .join("")}</ul>`
     : "";
+  const links = (slugs) => (slugs ?? []).filter((s) => nameBySlug.has(s)).map((s) => `<li><a href="/plugins/${esc(s)}/">${esc(nameBySlug.get(s))}</a></li>`).join("");
+  const relatedHtml = `${p.related?.length ? `<h2>Related plugins</h2><ul>${links(p.related)}</ul>` : ""}${p.morePublisher?.length ? `<h2>More from ${esc(p.publisher)}</h2><ul>${links(p.morePublisher)}</ul>` : ""}`;
   const history = p.versionHistory
     ? `<h2>Version history</h2><ul>${p.versionHistory.map((v) => `<li>${esc(v.version)}, ${esc(usDate(v.date))}</li>`).join("")}</ul>`
     : "";
   return `<main><p><a href="/">Copilot Plugin Almanac</a></p><h1>${esc(p.name)}</h1>${removedNote}<p>${esc(p.publisher)}${p.version && !p.removed ? ` · version ${esc(p.version)}` : ""}</p><p>${esc(
     clip(p.description || p.shortDescription, 1500),
-  )}</p>${p.docsUrl ? `<p><a href="${esc(p.docsUrl)}">Setup documentation on Microsoft Learn</a></p>` : ""}${history}${connectors}${skills}</main>`;
+  )}</p>${p.docsUrl ? `<p><a href="${esc(p.docsUrl)}">Setup documentation on Microsoft Learn</a></p>` : ""}${history}${connectors}${skills}${relatedHtml}</main>`;
 }
 
 const catalogPath = join(dist, "data", "catalog.json");
@@ -129,7 +134,18 @@ const withAddedOn = (p) => {
   const seen = firstSeen(p.id);
   return seen && seen > recordsBegan ? { ...p, addedOn: seen } : p;
 };
-const plugins = assigned.live.map(withHistory).map(withAddedOn).map(withLabels);
+const labelled = assigned.live.map(withHistory).map(withAddedOn).map(withLabels);
+// Related plugins and other plugins from the same publisher, as slugs (the app looks the names up).
+const relations = computeRelated(labelled);
+const plugins = labelled.map((p) => {
+  const r = relations.get(p.slug);
+  return {
+    ...p,
+    ...(r?.related.length ? { related: r.related } : {}),
+    ...(r?.morePublisher.length ? { morePublisher: r.morePublisher } : {}),
+  };
+});
+const nameBySlug = new Map(plugins.map((p) => [p.slug, p.name]));
 const removed = assigned.removed.map(withHistory).map(withLabels);
 write(catalogPath, JSON.stringify({ ...merged, plugins, removed }));
 
@@ -276,6 +292,7 @@ wiqd plugin share --env dev --scope users --email you@yourcompany.com</code></pr
 <ul>
 <li><a href="/data/catalog.json">/data/catalog.json</a>: every plugin and every removed plugin, with connectors, skills, versions and pages. About 3 MB.</li>
 <li><a href="/archive/changes.json">/archive/changes.json</a>: the daily change log (new, updated, removed), kept for 120 days.</li>
+<li><a href="/feed.xml">/feed.xml</a>: the same change log as an Atom feed, one entry per day with changes, for a feed reader or a flow.</li>
 <li><a href="/archive/popularity.json">/archive/popularity.json</a>: the most visited plugins over the past 30 days, as an order only.</li>
 <li><a href="/sitemap.xml">/sitemap.xml</a>: every page.</li>
 </ul>
@@ -293,4 +310,7 @@ write(
     .join("\n")}\n</urlset>\n`,
 );
 
-console.log(`Prerendered ${plugins.length} plugin pages and ${removed.length} removed-plugin pages, the home page, 404.html and sitemap.xml.`);
+const changesPath = join(root, "public", "archive", "changes.json");
+write(join(dist, "feed.xml"), renderFeed(existsSync(changesPath) ? read(changesPath) : [], { site: SITE }));
+
+console.log(`Prerendered ${plugins.length} plugin pages and ${removed.length} removed-plugin pages, the home page, 404.html, sitemap.xml and feed.xml.`);
