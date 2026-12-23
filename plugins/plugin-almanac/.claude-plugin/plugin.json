@@ -1,0 +1,8 @@
+{
+  "name": "plugin-almanac",
+  "description": "Look up Microsoft Copilot plugins, MCP servers and skills in the unofficial Copilot Plugin Almanac before you build, and start from an existing plugin.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Troy Taylor"
+  }
+}

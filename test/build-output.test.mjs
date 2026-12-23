@@ -80,6 +80,16 @@ test("the signup result pages are kept out of search engines, and the privacy pa
   }
 });
 
+test("the developers page is indexable and names the MCP endpoint, the data files and the install commands", opts, () => {
+  const html = read(join(dist, "developers", "index.html"));
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/developers/">`));
+  assert.ok(!html.includes('content="noindex"'));
+  for (const phrase of ["https://func-almanac-subs.azurewebsites.net/api/mcp", "search_plugins", "/data/catalog.json", "/archive/changes.json", "copilot plugin marketplace add troystaylor/Copilot-Plugin-Almanac", "wiqd plugin validate --mode source --env dev", "unofficial"]) {
+    assert.ok(html.includes(phrase), `the developers page mentions: ${phrase}`);
+  }
+  assert.ok(read(join(dist, "sitemap.xml")).includes(`${SITE}/developers/`));
+});
+
 test("no page loads a resource over plain http", opts, () => {
   const files = [join(dist, "index.html"), join(dist, "404.html"), ...everyone.slice(0, 40).map((p) => join(dist, "plugins", p.slug, "index.html"))];
   for (const f of files) assert.ok(!/(?:src|href)="http:\/\/(?!localhost)/.test(read(f)), `${f} references an http:// resource`);

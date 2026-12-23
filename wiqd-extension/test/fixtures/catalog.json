@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-12-23T11:00:00.000Z",
+  "plugins": [
+    {
+      "id": "P_mail-pilot",
+      "name": "Mail Pilot",
+      "slug": "mail-pilot",
+      "publisher": "Pilot Labs",
+      "publisherType": "partner",
+      "shortDescription": "Triage your inbox with AI.",
+      "description": "Mail Pilot reads and drafts messages for you.",
+      "tags": ["Productivity", "Collaboration"],
+      "connectors": [
+        { "id": "mp", "displayName": "Mail Pilot", "description": "Mail Pilot MCP server.", "mcpServerUrl": "https://mcp.pilot.example/mcp", "authType": "OAuthPluginVault" }
+      ],
+      "skills": [
+        { "name": "triage-inbox", "description": "Sort the inbox into action buckets.", "folder": "skills/triage-inbox", "files": [{ "path": "files/SKILL.md", "size": 100 }] },
+        { "name": "draft-reply", "description": "Draft a reply to the open message.", "folder": "skills/draft-reply" }
+      ],
+      "version": "2.1.0",
+      "updated": "2026-12-20T10:00:00Z",
+      "addedOn": "2026-11-01",
+      "versionHistory": [
+        { "version": "2.1.0", "date": "2026-12-20" },
+        { "version": "2.0.0", "date": "2026-11-15" }
+      ],
+      "docsUrl": "https://docs.pilot.example/mail-pilot"
+    },
+    {
+      "id": "P_gmail-link",
+      "name": "Gmail Link",
+      "slug": "gmail-link",
+      "publisher": "Link Corp",
+      "publisherType": "partner",
+      "shortDescription": "Read Gmail from Copilot.",
+      "description": "Connects Gmail.",
+      "tags": ["Productivity"],
+      "connectors": [],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-22T10:00:00Z",
+      "addedOn": "2026-12-01"
+    },
+    {
+      "id": "P_inbox-helper",
+      "name": "Inbox Helper",
+      "slug": "inbox-helper",
+      "publisher": "Helper Inc",
+      "publisherType": "partner",
+      "shortDescription": "Keep your inbox tidy with mail rules.",
+      "description": "Rules for tidy folders.",
+      "tags": ["Utilities and tools"],
+      "connectors": [],
+      "skills": [{ "name": "tidy", "description": "Tidy folders.", "folder": "skills/tidy" }],
+      "version": "0.9.0",
+      "updated": "2026-12-10T10:00:00Z",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "P_contoso-crm",
+      "name": "Contoso CRM",
+      "slug": "contoso-crm",
+      "publisher": "Microsoft Corporation",
+      "publisherType": "microsoft",
+      "shortDescription": "Sales pipeline in Copilot.",
+      "description": "Work with Contoso opportunities and accounts.",
+      "tags": ["CRM", "Sales and marketing"],
+      "connectors": [
+        { "id": "c1", "displayName": "Contoso Primary", "description": "Primary MCP server.", "mcpServerUrl": "https://mcp.contoso.example/mcp", "authType": "ConnectionVault" },
+        { "id": "c2", "displayName": "Contoso Tenant", "description": "Tenant-specific server.", "mcpServerUrl": null, "mcpUrlPattern": "https://<tenant>.contoso.example/mcp", "authType": "OAuth 2.0 with Dynamic Client Registration (DCR)" },
+        { "id": "c3", "displayName": "Contoso Legacy", "description": "No MCP server.", "mcpServerUrl": null, "authType": null }
+      ],
+      "skills": [
+        { "name": "skill-01", "description": "Skill one.", "folder": "skills/skill-01" },
+        { "name": "skill-02", "description": "Skill two.", "folder": "skills/skill-02" },
+        { "name": "skill-03", "description": "Skill three.", "folder": "skills/skill-03" },
+        { "name": "skill-04", "description": "Skill four.", "folder": "skills/skill-04" },
+        { "name": "skill-05", "description": "Skill five.", "folder": "skills/skill-05" },
+        { "name": "skill-06", "description": "Skill six.", "folder": "skills/skill-06" },
+        { "name": "skill-07", "description": "Skill seven.", "folder": "skills/skill-07" },
+        { "name": "skill-08", "description": "Skill eight.", "folder": "skills/skill-08" },
+        { "name": "skill-09", "description": "Skill nine.", "folder": "skills/skill-09" },
+        { "name": "skill-10", "description": "Skill ten.", "folder": "skills/skill-10" },
+        { "name": "skill-11", "description": "Skill eleven.", "folder": "skills/skill-11" },
+        { "name": "skill-12", "description": "Skill twelve.", "folder": "skills/skill-12" },
+        { "name": "skill-13", "description": "Skill thirteen.", "folder": "skills/skill-13" },
+        { "name": "skill-14", "description": "Skill fourteen.", "folder": "skills/skill-14" },
+        { "name": "skill-15", "description": "Skill fifteen.", "folder": "skills/skill-15" },
+        { "name": "skill-16", "description": "Skill sixteen.", "folder": "skills/skill-16" },
+        { "name": "skill-17", "description": "Skill seventeen.", "folder": "skills/skill-17" },
+        { "name": "skill-18", "description": "Skill eighteen.", "folder": "skills/skill-18" },
+        { "name": "skill-19", "description": "Skill nineteen.", "folder": "skills/skill-19" },
+        { "name": "skill-20", "description": "Skill twenty.", "folder": "skills/skill-20" },
+        { "name": "skill-21", "description": "Skill twenty-one.", "folder": "skills/skill-21" },
+        { "name": "skill-22", "description": "Skill twenty-two.", "folder": "skills/skill-22" },
+        { "name": "Skill-01", "description": "Duplicate of skill one.", "folder": "skills/skill-01-dup" }
+      ],
+      "version": "3.0.0",
+      "updated": "2026-12-18T10:00:00Z",
+      "addedOn": "2026-10-01"
+    },
+    {
+      "id": "P_fabrikam-finance",
+      "name": "Fabrikam Finance",
+      "slug": "fabrikam-finance",
+      "publisher": "Fabrikam",
+      "publisherType": "partner",
+      "shortDescription": "Close the books faster.",
+      "description": "Month-end close helpers.",
+      "tags": ["Accounting and finance"],
+      "connectors": [],
+      "skills": [
+        { "name": "reconcile", "description": "Reconcile accounts.", "folder": "skills/reconcile" },
+        { "name": "journal", "description": "Prepare journal entries.", "folder": "skills/journal" },
+        { "name": "variance", "description": "Analyze variances.", "folder": "skills/variance" }
+      ],
+      "version": "1.2.0",
+      "updated": "2026-12-05T10:00:00Z",
+      "addedOn": "2026-09-01"
+    },
+    {
+      "id": "P_fcc-forms",
+      "name": "FCC Forms",
+      "slug": "fcc-forms",
+      "publisher": "Federal Forms",
+      "publisherType": "fcc",
+      "shortDescription": "Fill out public forms.",
+      "description": "Public sector forms.",
+      "tags": ["Reference"],
+      "connectors": [{ "id": "f1", "displayName": "FCC Forms", "mcpServerUrl": "https://mcp.forms.example/mcp", "authType": "None" }],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-01T10:00:00Z",
+      "addedOn": "2026-12-01"
+    },
+    {
+      "id": "P_notes-alpha",
+      "name": "Notes Alpha",
+      "slug": "notes-alpha",
+      "publisher": "Notes Co",
+      "publisherType": "partner",
+      "shortDescription": "Take notes.",
+      "description": "Notes.",
+      "tags": ["Productivity"],
+      "connectors": [],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-02T10:00:00Z",
+      "addedOn": "2026-12-02"
+    },
+    {
+      "id": "P_notes-beta",
+      "name": "Notes Beta",
+      "slug": "notes-beta",
+      "publisher": "Notes Co",
+      "publisherType": "partner",
+      "shortDescription": "Take more notes.",
+      "description": "More notes.",
+      "tags": ["Productivity"],
+      "connectors": [],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-03T10:00:00Z",
+      "addedOn": "2026-12-03"
+    }
+  ],
+  "removed": [
+    {
+      "id": "P_legacy-mail",
+      "name": "Legacy Mail",
+      "slug": "legacy-mail",
+      "publisher": "Old Corp",
+      "publisherType": "partner",
+      "shortDescription": "Old mail connector.",
+      "description": "Gone.",
+      "tags": ["Productivity"],
+      "connectors": [],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-11-01T10:00:00Z",
+      "removed": { "on": "2026-12-01", "lastSeen": "2026-11-30" }
+    }
+  ]
+}

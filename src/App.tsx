@@ -57,6 +57,7 @@ function compareBy(sort: SortKey, rank: Map<string, number>): (a: Plugin, b: Plu
   if (sort === "skills") return (a, b) => b.skills.length - a.skills.length || byName(a, b);
   return byName;
 }const REPO_URL = "https://github.com/troystaylor/Copilot-Plugin-Almanac";
+const WIQD_URL = "https://microsoft.github.io/wiqd/";
 
 const slugOf = (p: Plugin) => p.slug ?? p.id;
 
@@ -320,6 +321,13 @@ export function App() {
                 Every Copilot plugin, in detail
               </LargeTitle>
               <Subtitle1 as="p">Browse plugins, connectors and the skills inside them.</Subtitle1>
+              <Body1 as="p" className="hero-note">
+                Want to build one?{" "}
+                <Link href={`${WIQD_URL}getting-started/quickstart/`} target="_blank" rel="noopener noreferrer">
+                  Start with Work IQ Dev Tools
+                </Link>
+                , or open any plugin and download a ready-to-edit project.
+              </Body1>
             </section>
 
             {popularPlugins.length > 0 && !query && !tag && type === "all" && !showRemoved && (
@@ -482,7 +490,7 @@ export function App() {
                 <Link href={REPO_URL} target="_blank" rel="noopener noreferrer">
                   Source on GitHub
                 </Link>
-                . This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
+                . <Link href="/developers/">For developers</Link>. <Link href={WIQD_URL} target="_blank" rel="noopener noreferrer">Build your own with Work IQ Dev Tools</Link>. This site uses no cookies and counts visits anonymously. <Link href="/privacy/">Privacy</Link>
               </Caption1>
             </p>
           </footer>
@@ -523,6 +531,48 @@ function PluginCard({ plugin, subtitle, showCategory = false, onOpen }: { plugin
         </Caption1>
       )}
     </Card>
+  );
+}
+
+/** The commands that take the downloaded project from here to a plugin shared in a tenant, with Work IQ Dev Tools (WIQD). */
+function BuildWithWiqd({ folder }: { folder: string }) {
+  const [copied, setCopied] = useState(false);
+  const commands = `cd ${folder}
+wiqd plugin validate --mode source --env dev
+wiqd auth login --interactive
+wiqd plugin provision --env dev
+wiqd plugin share --env dev --scope users --email you@yourcompany.com`;
+  const copy = () => {
+    void navigator.clipboard?.writeText(commands).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    });
+  };
+  return (
+    <section className="wiqd" aria-labelledby="wiqd-title">
+      <Title3 as="h2" id="wiqd-title">
+        Build with Work IQ Dev Tools
+      </Title3>
+      <Body1 as="p">
+        Unzip the project above, then use <Link href={WIQD_URL} target="_blank" rel="noopener noreferrer">WIQD</Link> to check it, provision it to your
+        tenant and share it:
+      </Body1>
+      <pre className="wiqd-commands" aria-label="WIQD commands">
+        <code>{commands}</code>
+      </pre>
+      <div className="wiqd-actions">
+        <Button size="small" onClick={copy} aria-live="polite">
+          {copied ? "Copied" : "Copy commands"}
+        </Button>
+        <Caption1>
+          New to WIQD?{" "}
+          <Link href={`${WIQD_URL}getting-started/installation/`} target="_blank" rel="noopener noreferrer">
+            Install it
+          </Link>
+          , or ask GitHub Copilot CLI to do this for you after <code>copilot plugin install wiqd@awesome-copilot</code>.
+        </Caption1>
+      </div>
+    </section>
   );
 }
 
@@ -692,6 +742,7 @@ function PluginDetail({
         />
       )}
       {!removed && files && <FileBrowser key={plugin.id} files={files} rootName={folder} onDownload={download} />}
+      {!removed && <BuildWithWiqd folder={folder} />}
       <PluginContents plugin={plugin} />
       <ReportProblem plugin={plugin} />
     </main>

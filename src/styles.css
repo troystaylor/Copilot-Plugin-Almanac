@@ -126,3 +126,8 @@ main:focus, h1:focus { outline: none; }
 .doc:focus-visible, .md-table:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: -2px; }
 
 .report-problem { display: block; margin: 32px 0 8px; color: var(--colorNeutralForeground3); }
+
+.wiqd { margin: 32px 0 8px; }
+.wiqd-commands { margin: 8px 0; padding: 12px 16px; overflow-x: auto; background: var(--colorNeutralBackground3); border-radius: var(--borderRadiusMedium); font-size: 13px; }
+.wiqd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hero-note { display: block; margin-top: 8px; }

@@ -238,8 +238,54 @@ simplePage({
 <p>You can ask me for a copy of the data I hold about you, to correct it, to erase it, to restrict or object to its use, and to receive it in a portable format. You can withdraw consent whenever you like. Every email has an Unsubscribe link, and the page it opens also offers <em>Unsubscribe and erase my address</em>, which removes your address completely. I keep only a running count of how many people have unsubscribed and erased their address, with no address or other detail attached. You can also email <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a> and I will answer within a month. If you are unhappy with how I handle your data, you can complain to your local data protection authority.</p><h2>Questions</h2>
 <p><a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a></p>`,
 });
+simplePage({
+  title: "For developers",
+  path: "/developers/",
+  index: true,
+  body: `<h1>For developers</h1>
+<p>The Almanac is built to be used from tools as well as from a browser. Everything here is read-only, needs no sign-in, and is <strong>unofficial</strong>: it is not affiliated with or endorsed by Microsoft, it is best-effort with no service-level agreement, and the data can lag the live catalog by a day. For anything that matters, check the publisher's own documentation.</p>
+
+<h2>Ask it from an AI assistant (MCP)</h2>
+<p>A public MCP server answers questions about the catalog. Endpoint: <code>https://func-almanac-subs.azurewebsites.net/api/mcp</code> (Streamable HTTP, no authentication). Tools: <code>search_plugins</code>, <code>get_plugin</code>, <code>list_changes</code>, <code>list_categories</code> and <code>popular_plugins</code>.</p>
+<p>Visual Studio Code, in <code>.vscode/mcp.json</code>:</p>
+<pre><code>{ "servers": { "plugin-almanac": { "type": "http", "url": "https://func-almanac-subs.azurewebsites.net/api/mcp" } } }</code></pre>
+<p>Claude Code:</p>
+<pre><code>claude mcp add --transport http plugin-almanac https://func-almanac-subs.azurewebsites.net/api/mcp</code></pre>
+<p>Any other MCP client that supports remote HTTP servers can use the same address.</p>
+
+<h2>Teach your coding assistant to use it</h2>
+<p>Two skills, <code>find-copilot-plugins</code> and <code>build-on-an-existing-plugin</code>, check the Almanac before you build and then start your project from a match. They work in GitHub Copilot CLI and Claude Code:</p>
+<pre><code>copilot plugin marketplace add troystaylor/Copilot-Plugin-Almanac
+copilot plugin install plugin-almanac@plugin-almanac
+
+claude plugin marketplace add troystaylor/Copilot-Plugin-Almanac
+claude plugin install plugin-almanac@plugin-almanac</code></pre>
+
+<h2>Build a plugin with Work IQ Dev Tools (WIQD)</h2>
+<p>Every plugin page has a <strong>Download .zip</strong> button that produces a project laid out the way <code>wiqd plugin create</code> writes it, and the commands to validate, provision and share it:</p>
+<pre><code>wiqd plugin validate --mode source --env dev
+wiqd auth login --interactive
+wiqd plugin provision --env dev
+wiqd plugin share --env dev --scope users --email you@yourcompany.com</code></pre>
+<p>New to WIQD? <a href="https://microsoft.github.io/wiqd/getting-started/installation/">Install it</a> or read the <a href="https://microsoft.github.io/wiqd/getting-started/quickstart/">quickstart</a>.</p>
+
+<h2>Search and scaffold from the WIQD CLI</h2>
+<p>A WIQD extension adds <code>wiqd almanac search</code>, <code>show</code>, <code>changes</code> and <code>scaffold</code>, with no sign-in. <code>scaffold</code> builds a normal WIQD project from a catalog entry by running <code>wiqd plugin create</code>, <code>add connector</code> and <code>add skill</code>. It lives in <a href="https://github.com/troystaylor/Copilot-Plugin-Almanac/tree/main/wiqd-extension">wiqd-extension/</a> in the repository and is not published to npm yet, so install it from a clone using the steps in its README.</p>
+
+<h2>The data files</h2>
+<ul>
+<li><a href="/data/catalog.json">/data/catalog.json</a>: every plugin and every removed plugin, with connectors, skills, versions and pages. About 3 MB.</li>
+<li><a href="/archive/changes.json">/archive/changes.json</a>: the daily change log (new, updated, removed), kept for 120 days.</li>
+<li><a href="/archive/popularity.json">/archive/popularity.json</a>: the most visited plugins over the past 30 days, as an order only.</li>
+<li><a href="/sitemap.xml">/sitemap.xml</a>: every page.</li>
+</ul>
+<p>Please cache these rather than fetching them on every request. Skill files belong to their publishers, except the community-written Salesforce skills (MIT), so check the terms before you reuse them.</p>
+
+<h2>Contact</h2>
+<p>Something wrong, or something you need? <a href="https://github.com/troystaylor/Copilot-Plugin-Almanac/issues">Open an issue</a> or email <a href="mailto:troy@troystaylor.com">troy@troystaylor.com</a>.</p>`,
+});
 const lastmod = String(catalog.generatedAt ?? "").slice(0, 10);
-const urls = ["/", "/privacy/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
+const urls = ["/", "/privacy/", "/developers/", ...[...plugins, ...removed].map((p) => `/plugins/${p.slug}/`)];
 write(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

@@ -51,16 +51,24 @@ const title = (s: string) => s.split(/[-_\s]+/).filter(Boolean).map((w) => w[0].
 
 const json = (o: unknown) => JSON.stringify(o, null, 2) + "\n";
 
-const PROVISION_STEPS = (name: string, withPublish: boolean) => fx(`# yaml-language-server: $schema=https://aka.ms/m365-agents-toolkits/v1.12/yaml.schema.json
+/**
+ * The same provision and publish steps that `wiqd plugin create` writes. `shared` is true for m365agents.yml (provision
+ * shares through AGENT_SCOPE and publish goes to the tenant catalog); the local file has the same steps.
+ */
+const PROVISION_STEPS = (name: string, projectId?: string) => fx(`# yaml-language-server: $schema=https://aka.ms/m365-agents-toolkits/v1.12/yaml.schema.json
 version: v1.12
 
+environmentFolderPath: ./env
+
 provision:
+  # Creates the app registration.
   - uses: teamsApp/create
     with:
       name: ${name}§{{APP_NAME_SUFFIX}}
     writeToEnvironmentFile:
       teamsAppId: TEAMS_APP_ID
 
+  # Builds the app package with the latest environment values.
   - uses: teamsApp/zipAppPackage
     with:
       manifestPath: ./appPackage/manifest.json
@@ -75,14 +83,40 @@ provision:
     with:
       appPackagePath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip
 
+  # Extends the app to Microsoft 365 Copilot.
   - uses: copilotAgent/publish
     with:
-      appPackagePath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip${withPublish ? "\n      scope: §{{AGENT_SCOPE}}" : ""}
+      appPackagePath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip
+      scope: §{{AGENT_SCOPE}}
     writeToEnvironmentFile:
       titleId: M365_TITLE_ID
-      appId: M365_APP_ID${withPublish ? "\n      shareLink: SHARE_LINK" : ""}
-`);
+      appId: M365_APP_ID
+      shareLink: SHARE_LINK
 
+publish:
+  - uses: teamsApp/zipAppPackage
+    with:
+      manifestPath: ./appPackage/manifest.json
+      outputZipPath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip
+      outputFolder: ./appPackage/build
+
+  - uses: teamsApp/validateAppPackage
+    with:
+      appPackagePath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip
+
+  - uses: teamsApp/update
+    with:
+      appPackagePath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip
+
+  # Submits the app to the tenant catalog.
+  - uses: copilotAgent/publish
+    with:
+      appPackagePath: ./appPackage/build/appPackage.§{{TEAMSFX_ENV}}.zip
+      scope: tenant
+    writeToEnvironmentFile:
+      titleId: M365_PUBLISHED_TITLE_ID
+      appId: M365_PUBLISHED_APP_ID
+${projectId ? `projectId: ${projectId}\n` : ""}`);
 async function drawIcon(size: number, kind: "color" | "outline", letter: string, color: string): Promise<Uint8Array> {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
@@ -165,7 +199,6 @@ A WIQD plugin project for **${plugin.name}**${plugin.publisher && plugin.publish
 | --- | --- |
 | \`appPackage/manifest.json\` | Plugin manifest: ${plugin.connectors.length ? "connector and " : ""}skill registrations |
 | \`appPackage/skills/*/\` | ${skillRow} |
-| \`wiqd.plugin.json\` | Plugin descriptor |
 | \`m365agents.yml\`, \`m365agents.local.yml\` | Microsoft 365 Agents Toolkit provisioning |
 | \`env/\` | Environment files |
 ${vendorSkills ? "| `NOTICE.md` | Where the skill content comes from, with links and terms |\n" : ""}
@@ -177,8 +210,21 @@ ${scriptsMd}
 
 1. In \`appPackage/manifest.json\`, replace the \`developer\` placeholders (name and URLs) with your own details.
 2. ${vendorSkills ? "Review the skill instructions under `appPackage/skills/` and replace any `TODO` placeholders." : "Write the body of each `appPackage/skills/*/SKILL.md`. Replace the `TODO` lines."}
-${envVars.length ? `3. Copy \`env/.env.dev.user.sample\` to \`env/.env.dev.user\` and fill in ${envVars.map((v) => `\`${v}\``).join(", ")}. Create the OAuth client registration in the Teams Developer Portal (**Tools > OAuth client registration**) first. Never commit the \`.user\` file.\n4.` : "3."} Provision with the Microsoft 365 Agents Toolkit, using the included \`m365agents.yml\`.
-${envVars.length ? "5." : "4."} Package the plugin with \`wiqd plugin package\`, then check it with \`wiqd plugin validate\`. Validation uploads the package, so sign in to your tenant first.
+${envVars.length ? `3. Copy \`env/.env.dev.user.sample\` to \`env/.env.dev.user\` and fill in ${envVars.map((v) => `\`${v}\``).join(", ")}. Create the OAuth client registration in the Teams Developer Portal (**Tools > OAuth client registration**) first. Never commit the \`.user\` file.\n4.` : "3."} Install [Work IQ Dev Tools](https://microsoft.github.io/wiqd/getting-started/installation/) (\`wiqd\`) and check the project offline:
+
+   \`\`\`
+   wiqd plugin validate --mode source --env dev
+   \`\`\`
+${envVars.length ? "5." : "4."} Sign in, then provision the plugin to your tenant and share it with yourself or your team:
+
+   \`\`\`
+   wiqd auth login --interactive
+   wiqd plugin provision --env dev
+   wiqd plugin share --env dev --scope users --email you@yourcompany.com
+   \`\`\`
+${envVars.length ? "6." : "5."} To get a ZIP instead, run \`wiqd plugin package --env dev\`, then \`wiqd plugin validate --mode package --env dev --package-file "<zip>"\` (package validation uploads the ZIP, so sign in first).
+
+You can also do all of this in conversation: install the WIQD plugin in GitHub Copilot CLI or Claude Code (\`copilot plugin install wiqd@awesome-copilot\`) and ask it to validate, provision and share this project.
 
 Folder name suggestion: \`${folder}\`.
 `;
@@ -306,11 +352,6 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
   const mcpConnectors = plugin.connectors.filter((c) => c.mcpServerUrl);
   const registeredSkills = plugin.skills.slice(0, MAX_MANIFEST_SKILLS);
 
-  const capabilities = [
-    ...(plugin.skills.length ? ["agentSkills"] : []),
-    ...(mcpConnectors.length ? ["agentConnectors"] : []),
-  ];
-
   const envVars: string[] = [];
   const connectors = mcpConnectors.map((c) => {
     const entry: Record<string, unknown> = { id: slug(c.id), displayName: c.displayName, description: clip(c.description, 4000) };
@@ -337,8 +378,8 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
   ];
 
   const manifest: Record<string, unknown> = {
-    $schema: "https://developer.microsoft.com/en-us/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
-    manifestVersion: "1.29",
+    $schema: "https://developer.microsoft.com/en-us/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+    manifestVersion: "1.31",
     version: "1.0.0",
     id: fx("§{{TEAMS_APP_ID}}"),
     developer: {
@@ -388,18 +429,17 @@ export async function buildScaffold(plugin: Plugin, onProgress?: (p: BuildProgre
       text: notice(plugin, vendor.map((v) => ({ skill: v.skill, count: v.files.length })), scriptsMd, community),
     });
   }
-  files.push({ path: "wiqd.plugin.json", text: json({ schemaVersion: 1, name, capabilities }) });
-  files.push({ path: "m365agents.yml", text: PROVISION_STEPS(name, true) });
-  files.push({ path: "m365agents.local.yml", text: PROVISION_STEPS(name, false) });
+  files.push({ path: "m365agents.yml", text: PROVISION_STEPS(name, crypto.randomUUID()) });
+  files.push({ path: "m365agents.local.yml", text: PROVISION_STEPS(name) });
   files.push({
     path: ".gitignore",
-    text: "# Toolkit files\nenv/.env.*.user\nenv/.env.local\n.localConfigs\nappPackage/build\n\n# dependencies\nnode_modules/\n\n# misc\n.env\n.DS_Store\n",
+    text: "# Toolkit files\nenv/.env.*.user\nenv/.env.local\n.localConfigs\nappPackage/build\n\n# dependencies\nnode_modules/\n\n# misc\n.env\n.deployment\n.DS_Store\n",
   });
   files.push({
     path: "env/.env.dev",
     text: `# Committed to git by default. Do not put secrets here.\nTEAMSFX_ENV=dev\nAPP_NAME_SUFFIX=-dev\nAGENT_SCOPE=shared\nTEAMS_APP_ID=\n`,
   });
-  files.push({ path: "env/.env.local", text: "TEAMSFX_ENV=local\nAPP_NAME_SUFFIX=local\nTEAMS_APP_ID=\n" });
+  files.push({ path: "env/.env.local", text: "TEAMSFX_ENV=local\nAPP_NAME_SUFFIX=local\nAGENT_SCOPE=shared\nTEAMS_APP_ID=\n" });
   files.push({
     path: "env/.env.dev.user.sample",
     text: `# Copy to env/.env.dev.user (gitignored). Never commit the real file.\n${

@@ -1,0 +1,35 @@
+{
+  "name": "@troystaylor/wiqd-almanac",
+  "version": "0.1.0",
+  "description": "WIQD extension that searches the Copilot Plugin Almanac and scaffolds a WIQD plugin project from a catalog entry. No sign-in required.",
+  "license": "MIT",
+  "author": "Troy Taylor <troy@troystaylor.com> (https://troystaylor.com)",
+  "homepage": "https://pluginalmanac.com",
+  "type": "module",
+  "bin": {
+    "almanac": "bin/almanac.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "mocks/",
+    "transforms/",
+    "wiqd-extension.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "keywords": [
+    "wiqd",
+    "wiqd-extension",
+    "copilot",
+    "plugin",
+    "almanac",
+    "m365"
+  ]
+}

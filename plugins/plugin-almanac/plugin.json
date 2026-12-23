@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plugin-almanac",
+  "description": "Look up Microsoft Copilot plugins, MCP servers and skills in the unofficial Copilot Plugin Almanac before you build, and start from an existing plugin.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Troy Taylor",
+    "email": "troy@troystaylor.com",
+    "url": "https://troystaylor.com"
+  },
+  "homepage": "https://pluginalmanac.com",
+  "repository": "https://github.com/troystaylor/Copilot-Plugin-Almanac",
+  "license": "MIT",
+  "keywords": ["microsoft-copilot", "plugins", "mcp", "skills", "wiqd", "catalog"]
+}

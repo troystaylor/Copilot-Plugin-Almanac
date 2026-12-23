@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { catalog, day, popularity, stubFetch } from "./test-fixtures";
 import type { Catalog, Popularity } from "./types";
@@ -406,5 +406,31 @@ describe("App: reporting a problem", () => {
   it("is not on the home page", async () => {
     await renderApp();
     expect(screen.queryByRole("link", { name: "Report it on GitHub" })).toBeNull();
+  });
+});
+
+describe("App: Build with WIQD", () => {
+  it("shows the WIQD commands and install link on a plugin page, and copies the commands", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    await renderApp();
+    await userEvent.click(within(mainCards()[0] as HTMLElement).getByRole("link"));
+    await screen.findByRole("heading", { level: 1, name: "Bravo Docs" });
+
+    const box = await screen.findByRole("region", { name: "Build with Work IQ Dev Tools" }, { timeout: 5000 });
+    expect(box.textContent).toContain("wiqd plugin validate --mode source --env dev");
+    expect(box.textContent).toContain("wiqd plugin share --env dev --scope users --email");
+    expect(within(box).getByRole("link", { name: "Install it" }).getAttribute("href")).toBe("https://microsoft.github.io/wiqd/getting-started/installation/");
+
+    await userEvent.click(within(box).getByRole("button", { name: "Copy commands" }));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("wiqd plugin provision --env dev"));
+  });
+
+  it("links to WIQD from the home page and not on a removed plugin page", async () => {
+    await renderApp();
+    expect(screen.getAllByRole("link", { name: /Work IQ Dev Tools/ }).length).toBeGreaterThanOrEqual(2);
+    window.history.replaceState({}, "", "/plugins/echo-old/");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    expect(screen.queryByRole("region", { name: "Build with Work IQ Dev Tools" })).toBeNull();
   });
 });

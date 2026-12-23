@@ -1,0 +1,261 @@
+{
+  "$schema": "https://aka.ms/wiqd/extension-schema",
+  "id": "troystaylor.almanac",
+  "displayName": "Copilot Plugin Almanac",
+  "description": "Search the Copilot Plugin Almanac catalog and scaffold a WIQD plugin from a catalog entry. No sign-in required.",
+  "version": "0.1.0",
+  "capabilities": ["commands"],
+  "requirements": {
+    "wiqd": ">=1.4.0",
+    "node": ">=24.0.0"
+  },
+  "upstream": {
+    "name": "almanac",
+    "binary": "almanac",
+    "timeoutSeconds": 900,
+    "installHint": "The almanac runner ships inside the @troystaylor/wiqd-almanac package. Reinstall the package."
+  },
+  "commands": {
+    "definitions": {},
+    "additionalNamespaces": {
+      "almanac": {
+        "_description": "Search the Copilot Plugin Almanac and scaffold WIQD plugins from it (no sign-in)",
+        "search": {
+          "description": "Search the Almanac catalog of Microsoft Copilot plugins.",
+          "options": [
+            {
+              "name": "text",
+              "positional": true,
+              "required": true,
+              "description": "Text to look for in plugin names, publishers, categories, connectors and skills"
+            },
+            {
+              "name": "--type",
+              "choices": ["microsoft", "partner", "fcc"],
+              "description": "Only plugins from this publisher type"
+            },
+            {
+              "name": "--category",
+              "description": "Only plugins in this category (for example \"Sales and marketing\")"
+            },
+            {
+              "name": "--sort",
+              "choices": ["relevance", "updated", "name", "popular", "added", "skills"],
+              "description": "Result order (default: relevance)"
+            },
+            {
+              "name": "--top",
+              "type": "int",
+              "description": "Maximum number of results to show (default: 10)"
+            },
+            {
+              "name": "--include-removed",
+              "type": "bool",
+              "description": "Also search plugins that have been removed from the catalog"
+            }
+          ],
+          "spinner": "Searching the Almanac...",
+          "argMap": [
+            "search",
+            { "when": "${type}", "args": ["--type", "${type}"] },
+            { "when": "${category}", "args": ["--category", "${category}"] },
+            { "when": "${sort}", "args": ["--sort", "${sort}"] },
+            { "when": "${top}", "args": ["--top", "${top}"] },
+            { "when": "${includeRemoved}", "args": ["--include-removed"] },
+            "--",
+            "${text}"
+          ],
+          "transform": "./transforms/result.mjs",
+          "omitRawResponse": true,
+          "jsonData": "${transform.data}",
+          "render": {
+            "kind": "multiSection",
+            "sections": [
+              { "kind": "header", "title": "${transform.view.title}", "subtitle": "${transform.view.subtitle}" },
+              {
+                "kind": "table",
+                "headers": ["Name", "Publisher", "Type", "Version", "Updated", "Skills", "MCP", "Slug"],
+                "noTruncate": ["Type", "Version", "Updated", "Skills", "MCP", "Slug"],
+                "rows": "${transform.view.rows}",
+                "emptyMessage": "No plugins matched."
+              },
+              { "kind": "header", "title": "${transform.view.more}" }
+            ],
+            "nextSteps": [
+              {
+                "command": "wiqd almanac show ${transform.view.firstSlug}",
+                "description": "See connectors, skills and version history",
+                "when": "${transform.view.firstSlug}"
+              }
+            ]
+          }
+        },
+        "show": {
+          "description": "Show a plugin's publisher, version history, connectors and skills.",
+          "options": [
+            {
+              "name": "slug-or-name",
+              "positional": true,
+              "required": true,
+              "description": "Plugin slug (as listed by 'almanac search') or name"
+            }
+          ],
+          "spinner": "Loading plugin...",
+          "argMap": ["show", "--", "${slugOrName}"],
+          "transform": "./transforms/result.mjs",
+          "omitRawResponse": true,
+          "jsonData": "${transform.data}",
+          "render": {
+            "kind": "multiSection",
+            "sections": [
+              { "kind": "header", "title": "${transform.view.title}", "subtitle": "${transform.view.subtitle}" },
+              { "kind": "details", "items": "${transform.view.facts}" },
+              { "kind": "list", "title": "Version history", "items": "${transform.view.history}" },
+              {
+                "kind": "table",
+                "title": "Connectors",
+                "headers": ["Connector", "MCP server URL", "Auth"],
+                "rows": "${transform.view.connectorRows}",
+                "emptyMessage": "Connectors: none"
+              },
+              {
+                "kind": "table",
+                "title": "Skills",
+                "headers": ["Skill", "Description"],
+                "rows": "${transform.view.skillRows}",
+                "emptyMessage": "Skills: none"
+              }
+            ],
+            "nextSteps": [
+              {
+                "command": "wiqd almanac scaffold ${transform.view.slug}",
+                "description": "Start a WIQD plugin project from this plugin"
+              }
+            ]
+          }
+        },
+        "changes": {
+          "description": "List plugins added, updated or removed in the Almanac recently.",
+          "options": [
+            {
+              "name": "--days",
+              "type": "int",
+              "description": "How many days to look back, counting today (default: 7)"
+            },
+            {
+              "name": "--all",
+              "type": "bool",
+              "description": "Include quiet 'republished' updates, which are hidden by default"
+            }
+          ],
+          "spinner": "Loading recent changes...",
+          "argMap": [
+            "changes",
+            { "when": "${days}", "args": ["--days", "${days}"] },
+            { "when": "${all}", "args": ["--all"] }
+          ],
+          "transform": "./transforms/result.mjs",
+          "omitRawResponse": true,
+          "jsonData": "${transform.data}",
+          "render": {
+            "kind": "multiSection",
+            "sections": [
+              { "kind": "header", "title": "${transform.view.title}", "subtitle": "${transform.view.subtitle}" },
+              {
+                "kind": "table",
+                "headers": ["Date", "Change", "Name", "Publisher", "Detail", "Slug"],
+                "noTruncate": ["Date", "Change", "Slug"],
+                "rows": "${transform.view.rows}",
+                "emptyMessage": "No changes in this period."
+              }
+            ],
+            "nextSteps": [
+              {
+                "command": "wiqd almanac show ${transform.view.firstSlug}",
+                "description": "See details for the first plugin listed",
+                "when": "${transform.view.firstSlug}"
+              }
+            ]
+          }
+        },
+        "scaffold": {
+          "description": "Create a WIQD plugin project from an Almanac plugin (its MCP connectors and skills).",
+          "options": [
+            {
+              "name": "slug-or-name",
+              "positional": true,
+              "required": true,
+              "description": "Plugin slug (as listed by 'almanac search') or name"
+            },
+            {
+              "name": "--out",
+              "description": "Directory to create the project in (default: current directory); the project folder is named after the plugin slug"
+            },
+            {
+              "name": "--dry-run",
+              "type": "bool",
+              "description": "Show what would be created without running any wiqd commands"
+            }
+          ],
+          "streamStderr": true,
+          "argMap": [
+            "scaffold",
+            { "when": "${out}", "args": ["--out", "${out}"] },
+            { "when": "${dryRun}", "args": ["--dry-run"] },
+            "--",
+            "${slugOrName}"
+          ],
+          "transform": "./transforms/result.mjs",
+          "omitRawResponse": true,
+          "jsonData": "${transform.data}",
+          "render": {
+            "kind": "multiSection",
+            "sections": [
+              { "kind": "header", "title": "${transform.view.title}" },
+              { "kind": "details", "items": "${transform.view.facts}" }
+            ],
+            "nextSteps": "${transform.view.steps}"
+          }
+        }
+      }
+    }
+  },
+  "doctor": {
+    "checks": [
+      {
+        "name": "Copilot Plugin Almanac",
+        "description": "Confirms the Almanac site (or ALMANAC_BASE_URL) answers, which `wiqd almanac` commands need.",
+        "binary": "almanac",
+        "args": ["doctor"],
+        "missing": {
+          "name": "almanac",
+          "status": "warn",
+          "message": "The almanac runner was not found. Reinstall @troystaylor/wiqd-almanac."
+        },
+        "onError": { "status": "warn", "message": "Could not probe the Almanac site" },
+        "rules": [
+          { "when": { "exitCode": 0 }, "status": "ok", "message": "Almanac site reachable" },
+          {
+            "when": { "exitCode": 2 },
+            "status": "warn",
+            "message": "ALMANAC_BASE_URL or ALMANAC_TIMEOUT_MS is invalid. Fix or unset it."
+          },
+          {
+            "status": "warn",
+            "message": "Almanac site not reachable (exit ${exitCode}). `wiqd almanac` commands need network access to pluginalmanac.com."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "default": { "stdout": "{}", "exitCode": 0 },
+    "responses": {
+      "search": { "stdoutFile": "mocks/search.json", "exitCode": 0 },
+      "show": { "stdoutFile": "mocks/show.json", "exitCode": 0 },
+      "changes": { "stdoutFile": "mocks/changes.json", "exitCode": 0 },
+      "scaffold": { "stdoutFile": "mocks/scaffold.json", "exitCode": 0 },
+      "doctor": { "stdoutFile": "mocks/doctor.json", "exitCode": 0 }
+    }
+  }
+}
