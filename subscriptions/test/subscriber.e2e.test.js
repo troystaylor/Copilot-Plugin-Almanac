@@ -23,15 +23,16 @@ test("GET without an email is a 400", async () => {
 });
 
 test("GET reports whether the address exists and its status, whatever the capitalisation", async () => {
-  s.addSubscriber("jane@example.com", { status: "confirmed", confirmedAt: "2026-12-01T00:00:00.000Z" });
+  s.addSubscriber("jane@example.com", { status: "confirmed", confirmedAt: "2026-12-01T00:00:00.000Z", createdAt: "2026-11-30T00:00:00.000Z", plugins: '["id-alpha"]' });
   const res = await ops("GET", { email: "  JANE@Example.com " });
   assert.equal(res.status, 200);
-  assert.deepEqual(res.jsonBody, { exists: true, status: "confirmed", confirmedAt: "2026-12-01T00:00:00.000Z", unsubscribedAt: null });
+  const none = { createdAt: null, consentVersion: null, consentAt: null, confirmedAt: null, unsubscribedAt: null, preferencesChangedAt: null };
+  assert.deepEqual(res.jsonBody, { exists: true, status: "confirmed", ...none, createdAt: "2026-11-30T00:00:00.000Z", confirmedAt: "2026-12-01T00:00:00.000Z", plugins: ["id-alpha"] });
 
   s.addSubscriber("gone@example.com", { status: "unsubscribed", unsubscribedAt: "2026-12-02T00:00:00.000Z", confirmedAt: undefined });
   assert.equal((await ops("GET", { email: "gone@example.com" })).jsonBody.unsubscribedAt, "2026-12-02T00:00:00.000Z");
 
-  assert.deepEqual((await ops("GET", { email: "nobody@example.com" })).jsonBody, { exists: false, status: null, confirmedAt: null, unsubscribedAt: null });
+  assert.deepEqual((await ops("GET", { email: "nobody@example.com" })).jsonBody, { exists: false, status: null, ...none, plugins: [] });
 });
 
 test("DELETE erases the row and reports it was counted as an unsubscribe for a confirmed subscriber", async () => {

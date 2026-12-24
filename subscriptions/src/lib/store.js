@@ -90,6 +90,15 @@ async function setMeta(key, value) {
   await t.upsertEntity({ partitionKey: "m", rowKey: key, value }, "Replace");
 }
 
+/** The counter of emails sent to one address on one day. */
+const addressKey = (id, d = new Date()) => `addr-${id}-${d.toISOString().slice(0, 10)}`;
+
+/** The subscriber whose unsubscribe token this is: the token in the unsubscribe and preferences links of every email. */
+async function subscriberByLink(id, linkToken) {
+  const subscriber = /^[0-9a-f]{32}$/.test(id ?? "") ? await getSubscriber(id) : null;
+  return subscriber && sameToken(subscriber.unsubToken, linkToken) ? subscriber : null;
+}
+
 const dayKey = (d) => `erased-${d.toISOString().slice(0, 10)}`;
 
 /**
@@ -101,9 +110,11 @@ async function eraseSubscriber(id, now = new Date()) {
   const t = await getTable();
   const row = await getSubscriber(id);
   if (!row) return false;
-  await t.deleteEntity("s", id).catch((e) => {
+  const gone = (e) => {
     if (e.statusCode !== 404) throw e;
-  });
+  };
+  await t.deleteEntity("s", id).catch(gone);
+  for (let i = 0; i < 3; i++) await t.deleteEntity("t", addressKey(id, new Date(now.getTime() - i * 86_400_000))).catch(gone);
   if (row.status === "pending") return false;
   const bump = async (key) => setMeta(key, String(Number((await getMeta(key)) ?? 0) + 1));
   await bump("erasedTotal");
@@ -137,4 +148,4 @@ async function purgeStale(pendingDays = 30) {
   return { pending, counters };
 }
 
-module.exports = { allSubscribers, eraseSubscriber, erasedCounts, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };
+module.exports = { addressKey, subscriberByLink, allSubscribers, eraseSubscriber, erasedCounts, purgeStale, idFor, token, sameToken, sha256, getSubscriber, saveSubscriber, confirmedSubscribers, withinLimit, getMeta, setMeta };

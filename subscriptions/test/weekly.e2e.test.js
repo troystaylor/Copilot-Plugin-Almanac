@@ -108,7 +108,7 @@ test("the owner report is emailed to the contact address after the digest", asyn
   assert.equal(s.network.sent.at(-1).to, OWNER, "report follows the digest");
   const report = ownerMail()[0];
   assert.match(report.subject, /^Almanac subscribers: 2 subscribed/);
-  assert.match(report.text, /a@example\.com/);
+  assert.doesNotMatch(report.text + report.html, /[ab]@example\.com/, "no addresses are emailed");
   assert.equal(report.headers, null, "no unsubscribe headers on the owner's own report");
 });
 

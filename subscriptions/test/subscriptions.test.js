@@ -45,21 +45,17 @@ test("the owner's report counts erased subscribers as unsubscribed, without any 
     { email: "d@x.com", status: "pending" },
   ];
   const s = summarize(rows, NOW, 7, { total: 3, recent: 2 });
-  assert.equal(s.confirmed.length, 2);
+  assert.equal(s.confirmed, 2);
   assert.equal(s.pending, 1);
   assert.equal(s.unsubscribed, 4, "one unsubscribed row plus three erased");
-  assert.deepEqual(s.joined.map((r) => r.email), ["b@x.com"]);
+  assert.equal(s.joined, 1);
+  assert.equal(s.left, 3);
   const { subject, text, html } = render(s, NOW);
   assert.equal(subject, "Almanac subscribers: 2 subscribed, 1 new");
   assert.match(text, /4 unsubscribed in all \(3 erased their address\)/);
-  assert.match(text, /Unsubscribed this week \(3\)/);
-  assert.match(text, /2 more erased their address/);
-  assert.ok(html.includes("a@x.com"));
-});
-
-test("subscriber addresses are escaped in the owner's report", () => {
-  const rows = [{ email: "<img src=x>@x.com", status: "confirmed", confirmedAt: "2026-12-01T00:00:00Z" }];
-  assert.ok(!render(summarize(rows, NOW), NOW).html.includes("<img src=x>"));
+  assert.match(text, /Joined this week: 1/);
+  assert.match(text, /Unsubscribed this week: 3/);
+  assert.doesNotMatch(subject + text + html, /@x\.com/, "no addresses are emailed");
 });
 
 test("one person is one row whatever the capitalisation or spacing of their address", () => {

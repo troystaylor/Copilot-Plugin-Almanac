@@ -4,6 +4,7 @@ const store = require("../lib/store");
 const mail = require("../lib/mail");
 const { aggregate, hasChanges, renderWeekly } = require("../lib/digest");
 const { sendOwnerReport } = require("../lib/owner-report");
+const { parsePicks, pluginIndex } = require("../lib/picks");
 const { describe, guardedOps, guardedTimer } = require("../lib/guard");
 
 async function loadChangeLog() {
@@ -19,29 +20,36 @@ async function loadChangeLog() {
  */
 async function sendWeekly(context, { to, days = 7, force = false } = {}) {
   const week = aggregate(await loadChangeLog(), new Date(), days);
-  if (!hasChanges(week)) {
-    context.log("Weekly digest: nothing changed this week, so nothing was sent.");
-    return { sent: 0, reason: "nothing changed" };
-  }
   if (!to && !force && (await store.getMeta("weeklyLastSent")) === week.to) {
     context.log("Weekly digest: already sent today.");
     return { sent: 0, reason: "already sent today" };
   }
 
-  const recipients = [];
+  const recipient = (email, row) => ({ email, id: row?.rowKey ?? "0".repeat(32), unsubToken: row?.unsubToken ?? "test", picks: parsePicks(row?.plugins) });
+  let recipients = [];
   if (to) {
-    // If the address is a confirmed subscriber, its unsubscribe link is the real one, so the whole flow can be tested.
-    const known = await store.getSubscriber(store.idFor(to));
-    const real = known?.status === "confirmed";
-    recipients.push({ email: to, id: real ? known.rowKey : "0".repeat(32), unsubToken: real ? known.unsubToken : "test" });
+    // If the address is a confirmed subscriber, its links and chosen plugins are the real ones, so the whole flow can be tested.
+    const found = await store.getSubscriber(store.idFor(to));
+    recipients.push(recipient(to, found?.status === "confirmed" ? found : null));
   }
-  else for await (const s of store.confirmedSubscribers()) recipients.push({ email: s.email, id: s.rowKey, unsubToken: s.unsubToken });
+  else for await (const s of store.confirmedSubscribers()) recipients.push(recipient(s.email, s));
+
+  // Followers of chosen plugins also hear about a quiet week. Everyone else is only written to when something changed.
+  if (!hasChanges(week)) recipients = recipients.filter((r) => r.picks.length);
+  if (!recipients.length && !hasChanges(week)) {
+    context.log("Weekly digest: nothing changed this week, so nothing was sent.");
+    return { sent: 0, reason: "nothing changed" };
+  }
+  // Read before anything is sent, so a catalog problem fails the whole run and it can be sent again.
+  const index = recipients.some((r) => r.picks.length) ? await pluginIndex() : null;
 
   let sent = 0;
   let failed = 0;
   for (const r of recipients) {
-    const unsubscribeUrl = `${config.apiBase()}/api/unsubscribe?e=${r.id}&t=${r.unsubToken}`;
-    const message = renderWeekly(week, unsubscribeUrl);
+    const query = `e=${r.id}&t=${r.unsubToken}`;
+    const unsubscribeUrl = `${config.apiBase()}/api/unsubscribe?${query}`;
+    const follow = r.picks.length ? { count: r.picks.length, slugs: new Set(r.picks.map((id) => index.get(id)?.slug).filter(Boolean)) } : null;
+    const message = renderWeekly(week, unsubscribeUrl, `${config.apiBase()}/api/preferences?${query}`, follow);
     try {
       await mail.send({
         to: r.email,

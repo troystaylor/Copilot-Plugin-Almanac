@@ -22,6 +22,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .filterrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 8px; flex-wrap: wrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail-follow { margin-top: 12px; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
 
 .root .sectionhead { display: block; margin: 24px 0 12px; }
@@ -100,6 +101,7 @@ footer p { margin: 0 0 8px; }
 
 .subscribe-form { display: contents; }
 .subscribe-input { width: 100%; margin: 12px 0 4px; }
+.subscribe-picks { display: flex; flex-direction: column; max-height: 220px; overflow: auto; }
 .subscribe-consent { display: block; margin: 8px 0; }
 .subscribe-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .subscribe-error { color: var(--colorPaletteRedForeground1); }

@@ -6,9 +6,20 @@ const store = require("../src/lib/store");
 beforeEach(s.reset);
 
 const SITE = "https://pluginalmanac.com";
-const confirm = (query) => s.call("confirm", s.makeRequest({ query }), s.makeContext());
+/** Opening the link shows a button; pressing it posts to the same address. */
+const confirm = (query, method = "POST") => s.call("confirm", s.makeRequest({ method, query }), s.makeContext());
 const pending = (email = "jane@example.com", extra = {}) =>
   s.addSubscriber(email, { status: "pending", confirmToken: "tok-123", lastConfirmationSentAt: s.isoAgo(0, 60_000), confirmedAt: undefined, ...extra });
+
+test("opening the link confirms nothing; it shows the address, the choice and a Confirm button", async () => {
+  const row = pending("jane@example.com", { plugins: '["id-gamma"]' });
+  const res = await confirm({ e: row.rowKey, t: "tok-123" }, "GET");
+  assert.equal(res.status, 200);
+  assert.match(res.body, /<form method="post">/);
+  assert.match(res.body, /jane@example\.com/);
+  assert.ok(res.body.includes("Gamma &amp; &lt;Co&gt;"), "plugin names are escaped");
+  assert.equal(s.table.get("s", row.rowKey).status, "pending");
+});
 
 test("a valid link confirms the subscriber, clears the token and goes to /subscribed/", async () => {
   const row = pending();

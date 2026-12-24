@@ -75,5 +75,6 @@ test("the owner report counts erased subscribers as unsubscribed, with erasures 
   assert.deepEqual(result, { subscribed: 1, pending: 1, unsubscribed: 5, joined: 0, left: 3, erased: 4 });
   const [report] = s.sentTo("owner@example.test");
   assert.match(report.text, /5 unsubscribed in all \(4 erased their address\)/);
-  assert.match(report.text, /3 more erased their address/);
+  assert.match(report.text, /Unsubscribed this week: 3/);
+  assert.doesNotMatch(report.text + report.html, /[al]@example\.com/);
 });

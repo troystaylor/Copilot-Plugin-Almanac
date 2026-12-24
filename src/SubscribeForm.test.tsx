@@ -90,7 +90,43 @@ describe("SubscribeDialog", () => {
     expect(url).toBe(URL);
     expect(init.method).toBe("POST");
     expect((init.headers as Record<string, string>)["Content-Type"]).toBe("application/json");
-    expect(postedBody(fetchMock)).toEqual({ email: "reader@example.com", website: "", consent: "weekly-digest-2026-12-21" });
+    expect(postedBody(fetchMock)).toEqual({ email: "reader@example.com", website: "", consent: "weekly-digest-2026-12-24" });
+  });
+
+  const plugins = [
+    { id: "id-alpha", name: "Alpha", publisher: "Contoso" },
+    { id: "id-beta", name: "Beta", publisher: "Fabrikam" },
+  ];
+
+  it("posts the plugins the reader searched for and ticked, and asks for at least one", async () => {
+    const fetchMock = stubFetch({ [URL]: { ok: true, message: "ok" } });
+    render(<SubscribeDialog plugins={plugins} />);
+    await openDialog();
+    await userEvent.click(screen.getByRole("radio", { name: /Only plugins I choose/ }));
+    await submitEmail();
+    expect((await screen.findByRole("alert")).textContent).toContain("Choose at least one plugin");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search plugins" }), "fabri{Enter}");
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.queryByRole("checkbox", { name: "Alpha (Contoso)" })).toBeNull();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Beta (Fabrikam)" }));
+    await userEvent.click(screen.getByRole("button", { name: "Subscribe" }));
+
+    await screen.findByRole("status");
+    expect(postedBody(fetchMock).plugins).toEqual(["id-beta"]);
+  });
+
+  it("starts with the plugin it was opened from already chosen", async () => {
+    const fetchMock = stubFetch({ [URL]: { ok: true, message: "ok" } });
+    render(<SubscribeDialog plugins={plugins} preselect="id-alpha" trigger={<button type="button">Email me updates</button>} />);
+    fireEvent.click(screen.getByRole("button", { name: "Email me updates" }));
+    const box = await screen.findByRole<HTMLInputElement>("checkbox", { name: "Alpha (Contoso)" }, { timeout: 5000 });
+    expect(box.checked).toBe(true);
+    await submitEmail();
+
+    await screen.findByRole("status");
+    expect(postedBody(fetchMock).plugins).toEqual(["id-alpha"]);
   });
 
   it("sends whatever a bot typed into the honeypot so the server can reject it", async () => {

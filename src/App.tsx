@@ -21,7 +21,7 @@ import {
   ToggleButton,
   tokens,
 } from "@fluentui/react-components";
-import { AppsAddIn24Filled, ArrowLeft20Regular } from "@fluentui/react-icons";
+import { AppsAddIn24Filled, ArrowLeft20Regular, MailRegular } from "@fluentui/react-icons";
 import { track, trackReferrer } from "./analytics";
 import { usDate, usDateTime } from "./dates";
 import { PluginIcon } from "./PluginIcon";
@@ -310,7 +310,7 @@ export function App() {
             )}
           </span>
           <span className="topnav">
-            <SubscribeDialog />
+            <SubscribeDialog plugins={catalog?.plugins} />
             <SiteMenu page={selected ? "other" : showChangelog ? "changelog" : "home"} onHome={() => select(null)} onChangelog={openChangelog} />
           </span>
         </div>
@@ -744,6 +744,11 @@ function PluginDetail({
       <Body1 as="p" className="lede">
         {plugin.description}
       </Body1>
+      {!removed && (
+        <div className="detail-follow">
+          <SubscribeDialog key={plugin.id} plugins={all} preselect={plugin.id} trigger={<Button icon={<MailRegular />}>Email me updates</Button>} />
+        </div>
+      )}
       <div className="badges">
         {plugin.tags.map((t) => (
           <Badge key={t} appearance="tint" shape="rounded" size="large">

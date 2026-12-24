@@ -75,7 +75,30 @@ const pageUrl = (slug) => `${config.site()}/plugins/${slug}/`;
 const wrap = (inner, footerHtml) =>
   `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#201f1e;max-width:640px">${inner}<hr style="border:none;border-top:1px solid #e1dfdd;margin:28px 0 12px"><div style="color:#605e5c;font-size:12px;line-height:1.5">${footerHtml}</div></div>`;
 
-function renderWeekly(week, unsubscribeUrl) {
+/**
+ * The week as one follower of chosen plugins sees it: their plugins' updates and removals, plus every new plugin.
+ * `slugs` are the current page addresses of the plugins they chose.
+ */
+function forFollower(week, slugs) {
+  const mine = (p) => slugs.has(p.slug);
+  return { ...week, updated: week.updated.filter(mine), removed: week.removed.filter(mine) };
+}
+
+/** One sentence saying what a choice of plugins means. `names` is null when they can't be looked up. */
+function describeChoice(names, count) {
+  if (!count) return "Your email covers everything that changed in the catalog.";
+  const list = names?.length ? `: ${names.join(", ")}` : "";
+  return `Your email covers the ${count === 1 ? "plugin" : `${count} plugins`} you chose${list}, plus every brand-new plugin.`;
+}
+
+/**
+ * The weekly email. `follow` is null for someone who gets everything, or { count, slugs } for chosen plugins, who
+ * also get a note when none of theirs changed.
+ */
+function renderWeekly(fullWeek, unsubscribeUrl, preferencesUrl, follow = null) {
+  const week = follow ? forFollower(fullWeek, follow.slugs) : fullWeek;
+  const quiet = follow && !week.updated.length && !week.removed.length && !week.added.some((p) => follow.slugs.has(p.slug));
+  const note = !quiet ? "" : follow.count === 1 ? "The plugin you follow didn't change this week." : `None of the ${follow.count} plugins you follow changed this week.`;
   const range = `${usDate(week.from)} to ${usDate(week.to)}`;
   const news = section("New plugins", week.added, (p) => ({
     html: `<a href="${pageUrl(p.slug)}"><strong>${esc(p.name)}</strong></a> by ${esc(p.publisher)}<br><span style="color:#605e5c">${esc(clip(p.summary, 180))}</span>`,
@@ -89,25 +112,44 @@ function renderWeekly(week, unsubscribeUrl) {
     html: `<a href="${pageUrl(p.slug)}">${esc(p.name)}</a> by ${esc(p.publisher)}`,
     text: `${p.name} (${p.publisher}): ${pageUrl(p.slug)}`,
   }));
-  const reason = `You're getting this because you subscribed to the weekly digest at ${config.site()}.`;
+  const reason = `You're getting this because you subscribed to the weekly digest at ${config.site()}.${follow ? ` ${describeChoice(null, follow.count)}` : ""}`;
   const html = wrap(
-    `<h1 style="font-size:20px;margin:0 0 4px">Copilot Plugin Almanac</h1><p style="margin:0;color:#605e5c">What changed in the catalog, ${esc(range)}.</p>${news.html}${changed.html}${gone.html}<p style="margin-top:24px"><a href="${config.site()}/">Browse everything on the site</a></p>`,
-    `${esc(reason)} <a href="${esc(unsubscribeUrl)}">Unsubscribe</a> at any time. <a href="${config.site()}/privacy/">Privacy</a>. Questions: <a href="mailto:${config.contactEmail()}">${config.contactEmail()}</a>. This is an unofficial community reference, not affiliated with or endorsed by Microsoft.`,
+    `<h1 style="font-size:20px;margin:0 0 4px">Copilot Plugin Almanac</h1><p style="margin:0;color:#605e5c">What changed in the catalog, ${esc(range)}.</p>${note ? `<p>${esc(note)}</p>` : ""}${news.html}${changed.html}${gone.html}<p style="margin-top:24px"><a href="${config.site()}/">Browse everything on the site</a></p>`,
+    `${esc(reason)} <a href="${esc(preferencesUrl)}">Choose which plugins you hear about</a> or <a href="${esc(unsubscribeUrl)}">Unsubscribe</a> at any time. <a href="${config.site()}/privacy/">Privacy</a>. Questions: <a href="mailto:${config.contactEmail()}">${config.contactEmail()}</a>. This is an unofficial community reference, not affiliated with or endorsed by Microsoft.`,
   );
-  const text = `Copilot Plugin Almanac\nWhat changed in the catalog, ${range}.\n\n${news.text}${changed.text}${gone.text}Browse everything: ${config.site()}/\n\n--\n${reason}\nUnsubscribe: ${unsubscribeUrl}\nPrivacy: ${config.site()}/privacy/\nQuestions: ${config.contactEmail()}\n`;
+  const text = `Copilot Plugin Almanac\nWhat changed in the catalog, ${range}.\n\n${note ? `${note}\n\n` : ""}${news.text}${changed.text}${gone.text}Browse everything: ${config.site()}/\n\n--\n${reason}\nChoose which plugins you hear about: ${preferencesUrl}\nUnsubscribe: ${unsubscribeUrl}\nPrivacy: ${config.site()}/privacy/\nQuestions: ${config.contactEmail()}\n`;
   const counts = [week.added.length && `${week.added.length} new`, week.updated.length && `${week.updated.length} updated`, week.removed.length && `${week.removed.length} removed`]
     .filter(Boolean)
     .join(", ");
-  return { subject: `Copilot Plugin Almanac weekly: ${counts} (${usDate(week.to)})`, html, text };
+  return { subject: `Copilot Plugin Almanac weekly: ${counts || "no changes to your plugins"} (${usDate(week.to)})`, html, text };
 }
 
-function renderConfirmation(confirmUrl) {
+const button = (url, label) =>
+  `<p><a href="${esc(url)}" style="display:inline-block;background:#0f6cbd;color:#fff;padding:10px 18px;border-radius:4px;text-decoration:none">${label}</a></p>`;
+const smallPrint = () =>
+  `Sent from ${config.site()}. <a href="${config.site()}/privacy/">Privacy</a>. Questions: <a href="mailto:${config.contactEmail()}">${config.contactEmail()}</a>.`;
+
+/** `names` are the chosen plugins' names (null if they can't be looked up); `count` is how many, 0 for everything. */
+function renderConfirmation(confirmUrl, names = [], count = names?.length ?? 0) {
+  const choice = describeChoice(names, count);
   const html = wrap(
-    `<h1 style="font-size:20px;margin:0 0 12px">Confirm your subscription</h1><p>Someone, hopefully you, asked to get the Copilot Plugin Almanac weekly digest of new and updated plugins at this address.</p><p><a href="${esc(confirmUrl)}" style="display:inline-block;background:#0f6cbd;color:#fff;padding:10px 18px;border-radius:4px;text-decoration:none">Confirm subscription</a></p><p>If that wasn't you, ignore this email and nothing will be sent. The link expires in 7 days.</p>`,
-    `Sent from ${config.site()}. <a href="${config.site()}/privacy/">Privacy</a>. Questions: <a href="mailto:${config.contactEmail()}">${config.contactEmail()}</a>.`,
+    `<h1 style="font-size:20px;margin:0 0 12px">Confirm your subscription</h1><p>Someone, hopefully you, asked to get the Copilot Plugin Almanac weekly digest of new and updated plugins at this address.</p><p>${esc(choice)}</p>${button(confirmUrl, "Confirm subscription")}<p>If that wasn't you, ignore this email and nothing will be sent. The link expires in 7 days.</p>`,
+    smallPrint(),
   );
-  const text = `Confirm your subscription\n\nSomeone, hopefully you, asked to get the Copilot Plugin Almanac weekly digest of new and updated plugins at this address.\n\nConfirm: ${confirmUrl}\n\nIf that wasn't you, ignore this email and nothing will be sent. The link expires in 7 days.\n\n${config.site()}/privacy/\n`;
+  const text = `Confirm your subscription\n\nSomeone, hopefully you, asked to get the Copilot Plugin Almanac weekly digest of new and updated plugins at this address.\n\n${choice}\n\nConfirm: ${confirmUrl}\n\nIf that wasn't you, ignore this email and nothing will be sent. The link expires in 7 days.\n\n${config.site()}/privacy/\n`;
   return { subject: "Confirm your Copilot Plugin Almanac subscription", html, text };
 }
 
-module.exports = { aggregate, hasChanges, renderWeekly, renderConfirmation, usDate };
+/** For someone already subscribed who used the signup form again: a link to approve the change. */
+function renderChangeRequest(url, names = []) {
+  const asked = names === null ? "to add more plugins" : names.length ? `to add ${names.join(", ")}` : "to include everything that changed";
+  const lead = `Someone, hopefully you, asked to change your Copilot Plugin Almanac weekly email ${asked}.`;
+  const html = wrap(
+    `<h1 style="font-size:20px;margin:0 0 12px">Change your weekly email?</h1><p>${esc(lead)}</p>${button(url, "Review and save")}<p>Nothing changes unless you select Save on that page. If that wasn't you, ignore this email.</p>`,
+    smallPrint(),
+  );
+  const text = `Change your weekly email?\n\n${lead}\n\nReview and save: ${url}\n\nNothing changes unless you select Save on that page. If that wasn't you, ignore this email.\n\n${config.site()}/privacy/\n`;
+  return { subject: "Change your Copilot Plugin Almanac weekly email?", html, text };
+}
+
+module.exports = { aggregate, hasChanges, describeChoice, renderWeekly, renderConfirmation, renderChangeRequest, usDate };

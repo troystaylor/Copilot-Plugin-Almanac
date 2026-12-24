@@ -25,6 +25,6 @@ try {
   az functionapp deployment source config-zip -g $ResourceGroup -n $FunctionApp --src $zip -o none
   if ($LASTEXITCODE -ne 0) { throw "Deployment failed" }
   Remove-Item $zip -ErrorAction SilentlyContinue
-  Write-Host "Deployed. Endpoints: https://$FunctionApp.azurewebsites.net/api/subscribe, /confirm, /unsubscribe"
+  Write-Host "Deployed. Endpoints: https://$FunctionApp.azurewebsites.net/api/subscribe, /confirm, /preferences, /unsubscribe"
 }
 finally { Pop-Location }

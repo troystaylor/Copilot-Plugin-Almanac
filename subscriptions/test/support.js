@@ -116,7 +116,7 @@ const registrations = new Map();
 app.http = (name, options) => registrations.set(name, { kind: "http", ...options });
 app.timer = (name, options) => registrations.set(name, { kind: "timer", ...options });
 
-for (const file of ["subscribe", "confirm", "unsubscribe", "subscriber", "weekly", "housekeeping"]) require(`../src/functions/${file}.js`);
+for (const file of ["subscribe", "confirm", "unsubscribe", "preferences", "subscriber", "weekly", "housekeeping"]) require(`../src/functions/${file}.js`);
 
 /** The registered options for a function, e.g. handlers.subscribe.methods. */
 const registered = (name) => {
@@ -163,6 +163,8 @@ const network = {
   changeLog: [],
   /** HTTP status the change log answers with. */
   changeLogStatus: 200,
+  catalog: { plugins: [], removed: [] },
+  catalogStatus: 200,
   unexpected: [],
 };
 
@@ -188,6 +190,10 @@ globalThis.fetch = async (url, init = {}) => {
     if (network.changeLogStatus !== 200) return new Response("", { status: network.changeLogStatus });
     return new Response(JSON.stringify(network.changeLog), { status: 200, headers: { "Content-Type": "application/json" } });
   }
+  if (method === "GET" && u === "https://pluginalmanac.com/data/catalog.json") {
+    if (network.catalogStatus !== 200) return new Response("", { status: network.catalogStatus });
+    return new Response(JSON.stringify(network.catalog), { status: 200, headers: { "Content-Type": "application/json" } });
+  }
   network.unexpected.push(`${method} ${u}`);
   throw new Error(`Unexpected network call: ${method} ${u}`);
 };
@@ -202,8 +208,12 @@ function reset() {
   network.failFor.clear();
   network.changeLog = [];
   network.changeLogStatus = 200;
+  network.catalog = catalogFixture();
+  network.catalogStatus = 200;
+  require("../src/lib/almanac-mcp").defaultDataSource.reset();
   network.unexpected.length = 0;
   delete process.env.DAILY_CONFIRMATION_CAP;
+  delete process.env.DAILY_EMAILS_PER_ADDRESS;
 }
 
 // ---------- fixtures ----------
@@ -213,6 +223,12 @@ const isoDay = (offsetDays = 0) => new Date(Date.now() + offsetDays * DAY).toISO
 const isoAgo = (days, extraMs = 0) => new Date(Date.now() - days * DAY - extraMs).toISOString();
 
 const plugin = (slug, extra = {}) => ({ slug, name: slug, publisher: "Contoso", summary: `${slug} summary`, ...extra });
+/** Catalog entries, with IDs that differ from their page addresses, plus one removed plugin. */
+const catalogPlugin = (slug, name) => ({ id: `id-${slug}`, slug, name, publisher: "Contoso" });
+const catalogFixture = () => ({
+  plugins: [catalogPlugin("alpha", "Alpha"), catalogPlugin("beta", "Beta"), catalogPlugin("gamma", "Gamma & <Co>")],
+  removed: [catalogPlugin("old", "Old Plugin")],
+});
 /** A change log with one new plugin today: enough for the weekly digest to have something to say. */
 const busyChangeLog = () => [{ date: isoDay(0), added: [plugin("fresh-plugin")], updated: [], removed: [] }];
 /** A change log whose only entry is a quiet republish, which subscribers are not told about. */

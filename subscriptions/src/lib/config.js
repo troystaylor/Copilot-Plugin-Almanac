@@ -17,6 +17,8 @@ module.exports = {
   allowedOrigin: () => process.env.ALLOWED_ORIGIN ?? "https://pluginalmanac.com",
   /** Confirmation emails allowed per day across all visitors, so the form cannot be used to flood anyone. */
   dailyConfirmationCap: () => Number(process.env.DAILY_CONFIRMATION_CAP ?? 300),
+  /** Confirmation or change emails allowed per day to any one address, whoever asks. */
+  dailyEmailsPerAddress: () => Number(process.env.DAILY_EMAILS_PER_ADDRESS ?? 3),
   /** Signup requests allowed per visitor address per hour. */
   hourlyRequestsPerIp: () => Number(process.env.HOURLY_REQUESTS_PER_IP ?? 5),
 };
