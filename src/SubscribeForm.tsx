@@ -45,10 +45,10 @@ export function SubscribeDialog() {
         body: JSON.stringify({ email, website, consent: CONSENT_VERSION }),
       });
       const body = (await r.json().catch(() => ({}))) as { ok?: boolean; message?: string };
-      setMessage(body.message ?? (r.ok ? "Check your email to confirm." : "Something went wrong. Please try again."));
+      setMessage(body.message ?? (r.ok ? "Check your email to confirm." : "Something went wrong on our side, so that didn't go through. Please try again in a few minutes."));
       setState(r.ok ? "done" : "error");
     } catch {
-      setMessage("Couldn't reach the signup service. Please try again.");
+      setMessage("Couldn't reach the signup service. Check your connection and try again.");
       setState("error");
     }
   }

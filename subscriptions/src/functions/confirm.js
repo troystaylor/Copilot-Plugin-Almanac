@@ -1,6 +1,7 @@
 const { app } = require("@azure/functions");
 const store = require("../lib/store");
 const { redirect } = require("../lib/http");
+const { guardedLink } = require("../lib/guard");
 
 const EXPIRES_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -8,7 +9,7 @@ app.http("confirm", {
   methods: ["GET"],
   authLevel: "anonymous",
   route: "confirm",
-  handler: async (request) => {
+  handler: guardedLink("Confirming a subscription", async (request) => {
     const id = request.query.get("e") ?? "";
     const token = request.query.get("t") ?? "";
     const subscriber = /^[0-9a-f]{32}$/.test(id) ? await store.getSubscriber(id) : null;
@@ -23,5 +24,5 @@ app.http("confirm", {
       confirmToken: "",
     });
     return redirect("/subscribed/");
-  },
+  }),
 });

@@ -1,0 +1,17 @@
+{
+  "properties": {
+    "description": "The Almanac sync has not completed in the last 24 hours, so the site data is stale. It may have failed without logging anything, not run at all, or crashed. Check the recent runs with: az containerapp job execution list -g rg-plugin-almanac -n job-almanac-sync -o table. If the last run Failed, look for a matching 'sync failed' alert and its Detail. If there is no run at all, check that the job's schedule is still 0 11 * * * (UTC) and that the Container Apps environment cae-plugin-almanac is healthy. To run it now: az containerapp job start -g rg-plugin-almanac -n job-almanac-sync.",
+    "criteria": {
+      "allOf": [
+        {
+          "query": "ContainerAppConsoleLogs_CL | where ContainerJobName_s == 'job-almanac-sync' and Log_s endswith 'Deployed.' | summarize ok = count() | where ok == 0",
+          "timeAggregation": "Count",
+          "dimensions": [],
+          "operator": "GreaterThan",
+          "threshold": 0,
+          "failingPeriods": { "numberOfEvaluationPeriods": 1, "minFailingPeriodsToAlert": 1 }
+        }
+      ]
+    }
+  }
+}

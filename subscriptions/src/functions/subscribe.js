@@ -4,6 +4,7 @@ const store = require("../lib/store");
 const mail = require("../lib/mail");
 const { renderConfirmation } = require("../lib/digest");
 const { cors, json, visitorKey } = require("../lib/http");
+const { guarded } = require("../lib/guard");
 
 const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
 const COOLDOWN_MS = 10 * 60 * 1000;
@@ -13,7 +14,7 @@ app.http("subscribe", {
   methods: ["POST", "OPTIONS"],
   authLevel: "anonymous",
   route: "subscribe",
-  handler: async (request, context) => {
+  handler: guarded("Signup", async (request, context) => {
     if (request.method === "OPTIONS") return { status: 204, headers: cors() };
 
     let body;
@@ -68,5 +69,5 @@ app.http("subscribe", {
     const message = renderConfirmation(`${config.apiBase()}/api/confirm?e=${id}&t=${confirmToken}`);
     await mail.send({ to: email, ...message });
     return json(200, OK);
-  },
+  }),
 });

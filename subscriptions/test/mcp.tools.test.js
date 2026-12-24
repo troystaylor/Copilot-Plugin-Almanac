@@ -479,6 +479,28 @@ test("validation: missing arguments use defaults, 200 characters is allowed, and
   assert.equal((await run("list_changes", { days: 120 })).isError, undefined);
 });
 
+test("failures the client cannot see the cause of are reported to the log: unexpected ones as errors, a data outage as a warning", async () => {
+  const heard = [];
+  const report = (level, text) => heard.push([level, text]);
+
+  const broken = { ...ds, getCatalog: async () => { throw new TypeError("catalog.plugins is not iterable"); } };
+  const r = await lib.runTool("search_plugins", {}, broken, report);
+  assert.equal(r.isError, true);
+  assert.match(r.content[0].text, /failed unexpectedly/);
+  assert.deepEqual(heard, [["error", "MCP tool search_plugins failed unexpectedly. TypeError: catalog.plugins is not iterable"]]);
+
+  heard.length = 0;
+  const down = { ...ds, getCatalog: async () => { throw new lib.DataUnavailable("The Almanac data could not be loaded right now. Try again in a minute."); } };
+  await lib.runTool("get_plugin", { slug: "x" }, down, report);
+  assert.equal(heard.length, 1);
+  assert.equal(heard[0][0], "warn");
+  assert.match(heard[0][1], /Check that pluginalmanac\.com\/data\/catalog\.json is reachable/);
+
+  heard.length = 0;
+  await assert.rejects(() => lib.runTool("search_plugins", { limit: 99 }, ds, report), /limit/);
+  assert.equal(heard.length, 0, "a bad request is the client's mistake, not an error to log");
+});
+
 test("validation errors surface as JSON-RPC -32602 through the function", async () => {
   network.reset();
   const res = await s.callTool("search_plugins", { limit: 99 });

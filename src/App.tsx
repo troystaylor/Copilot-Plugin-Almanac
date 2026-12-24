@@ -320,8 +320,12 @@ export function App() {
         {!catalog && (
           <main id="main" tabIndex={-1}>
             {error && (
-              <MessageBar intent="error">
-                <MessageBarBody>Could not load the catalog: {error}</MessageBarBody>
+              <MessageBar intent="error" layout="multiline">
+                <MessageBarBody>
+                  <MessageBarTitle>The catalog couldn't be loaded</MessageBarTitle>
+                  This is usually a brief connection problem ({error}). <Button size="small" onClick={load}>Try again</Button> If it keeps
+                  happening, email <Link href="mailto:troy@troystaylor.com">troy@troystaylor.com</Link>.
+                </MessageBarBody>
               </MessageBar>
             )}
             {!error && <Spinner label="Loading…" />}
@@ -688,6 +692,7 @@ function PluginDetail({
   const [files, setFiles] = useState<ScaffoldFile[] | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [progress, setProgress] = useState<BuildProgress | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const folder = `${slug(plugin.name)}-plugin`;
   const removed = plugin.removed;
 
@@ -704,7 +709,7 @@ function PluginDetail({
     return () => {
       cancelled = true;
     };
-  }, [plugin, removed]);
+  }, [plugin, removed, attempt]);
 
   const download = () => {
     if (!files) return;
@@ -809,8 +814,14 @@ function PluginDetail({
       )}
 
       {fileError && !removed && (
-        <MessageBar intent="error">
-          <MessageBarBody>Could not build the project: {fileError}</MessageBarBody>
+        <MessageBar intent="error" layout="multiline">
+          <MessageBarBody>
+            <MessageBarTitle>The project couldn't be built</MessageBarTitle>
+            The publisher's skill files may be temporarily unavailable ({fileError}). Everything else on this page still works.{" "}
+            <Button size="small" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </Button>
+          </MessageBarBody>
         </MessageBar>
       )}
       {!removed && !files && !fileError && (

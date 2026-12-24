@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "description": "The nightly sync updated the site but could not send the daily change email or the Monday usage report to you. The Detail dimension says why. The site itself is fine and subscribers are not affected. Common causes: Azure Communication Services refused the message (check the email domain mail.pluginalmanac.com is still verified and the job's identity still has the Communication and Email Service Owner role), or the Log Analytics query behind the usage report failed. Full logs: Log Analytics workspace workspace-rgpluginalmanacHHxi, table ContainerAppConsoleLogs_CL.",
+    "criteria": {
+      "allOf": [
+        {
+          "query": "ContainerAppConsoleLogs_CL | where ContainerJobName_s == 'job-almanac-sync' and (Log_s has 'Digest failed' or Log_s has 'Usage report failed') | extend Detail = substring(Log_s, 0, 250)",
+          "timeAggregation": "Count",
+          "dimensions": [
+            { "name": "Detail", "operator": "Include", "values": ["*"] }
+          ],
+          "operator": "GreaterThan",
+          "threshold": 0,
+          "failingPeriods": { "numberOfEvaluationPeriods": 1, "minFailingPeriodsToAlert": 1 }
+        }
+      ]
+    }
+  }
+}

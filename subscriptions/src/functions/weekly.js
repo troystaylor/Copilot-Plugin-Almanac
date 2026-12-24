@@ -4,6 +4,7 @@ const store = require("../lib/store");
 const mail = require("../lib/mail");
 const { aggregate, hasChanges, renderWeekly } = require("../lib/digest");
 const { sendOwnerReport } = require("../lib/owner-report");
+const { describe, guardedOps, guardedTimer } = require("../lib/guard");
 
 async function loadChangeLog() {
   const r = await fetch(`${config.site()}/archive/changes.json`, { headers: { "User-Agent": "almanac-subscriptions" } });
@@ -53,7 +54,7 @@ async function sendWeekly(context, { to, days = 7, force = false } = {}) {
       sent++;
     } catch (e) {
       failed++;
-      context.error(`Weekly digest: could not send to one subscriber: ${e.message}`);
+      context.error(`Weekly digest: could not send to one subscriber, so they miss this week's email. ${describe(e)}`);
     }
   }
   if (!to && sent > 0) await store.setMeta("weeklyLastSent", week.to);
@@ -64,14 +65,14 @@ async function sendWeekly(context, { to, days = 7, force = false } = {}) {
 // 14:00 UTC on Sundays, after the 11:00 UTC sync: 9 AM Eastern in winter, 10 AM in summer.
 app.timer("weeklyDigest", {
   schedule: "0 0 14 * * 0",
-  handler: async (_timer, context) => {
+  handler: guardedTimer("The Sunday weekly digest", async (_timer, context) => {
     try {
       await sendWeekly(context);
     } finally {
       // The owner's subscriber report goes out every Sunday, including weeks with nothing to send to subscribers.
-      await sendOwnerReport(context, mail).catch((e) => context.error(`Subscriber report failed: ${e.message}`));
+      await sendOwnerReport(context, mail).catch((e) => context.error(`The Sunday subscriber report to the owner could not be sent. ${describe(e)}`));
     }
-  },
+  }),
 });
 
 // For testing: POST /api/ops/send-report emails the subscriber report to the owner now.
@@ -79,7 +80,7 @@ app.http("sendReport", {
   methods: ["POST"],
   authLevel: "function",
   route: "ops/send-report",
-  handler: async (_request, context) => ({ status: 200, jsonBody: await sendOwnerReport(context, mail) }),
+  handler: guardedOps("Sending the subscriber report", async (_request, context) => ({ status: 200, jsonBody: await sendOwnerReport(context, mail) })),
 });
 
 // For testing: POST /api/ops/send-weekly?to=you@example.com&days=30 sends one copy to that address and nothing else.
@@ -88,10 +89,10 @@ app.http("sendWeekly", {
   methods: ["POST"],
   authLevel: "function",
   route: "ops/send-weekly",
-  handler: async (request, context) => {
+  handler: guardedOps("Sending the weekly digest", async (request, context) => {
     const to = request.query.get("to") ?? undefined;
     const days = Number(request.query.get("days") ?? 7);
     const force = request.query.get("force") === "1";
     return { status: 200, jsonBody: await sendWeekly(context, { to, days, force }) };
-  },
+  }),
 });

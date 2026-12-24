@@ -50,7 +50,25 @@ describe("App: catalog", () => {
   it("explains when the catalog can't be loaded", async () => {
     stubFetch(routes({ catalog: null }));
     render(<App />);
-    expect((await screen.findByText(/Could not load the catalog: HTTP 404/)).textContent).toBeTruthy();
+    expect((await screen.findByText(/The catalog couldn't be loaded/)).textContent).toBeTruthy();
+    expect(document.body.textContent).toContain("(HTTP 404)");
+  });
+
+  it("offers to try loading the catalog again, and shows it when the second try works", async () => {
+    let calls = 0;
+    stubFetch({
+      ...routes(),
+      "/data/catalog.json": () => {
+        calls += 1;
+        if (calls === 1) throw new TypeError("Failed to fetch");
+        return new Response(JSON.stringify(catalog), { status: 200 });
+      },
+    });
+    render(<App />);
+    await screen.findByText(/The catalog couldn't be loaded/, {}, { timeout: 5000 });
+    expect(document.body.textContent).toContain("(Failed to fetch)");
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("heading", { name: "Find your next plugin" }, { timeout: 5000 })).toBeTruthy();
   });
 
   it("shows only dates in US format", async () => {

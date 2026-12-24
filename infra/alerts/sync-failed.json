@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "description": "Tonight's Almanac sync failed, so the site was not updated and still shows the previous data. The Detail dimension says why. Common causes: the Microsoft catalog or Graph returned errors (it usually passes on the next run), the GitHub publishing token expired or lost access (renew it and update the job's github-token secret), or the sync found far fewer plugins than expected and refused to publish a bad catalog. To retry now run: az containerapp job start -g rg-plugin-almanac -n job-almanac-sync. Full logs: Log Analytics workspace workspace-rgpluginalmanacHHxi, table ContainerAppConsoleLogs_CL.",
+    "criteria": {
+      "allOf": [
+        {
+          "query": "ContainerAppConsoleLogs_CL | where ContainerJobName_s == 'job-almanac-sync' and Log_s has 'Refresh failed' | extend Detail = substring(Log_s, 0, 250)",
+          "timeAggregation": "Count",
+          "dimensions": [
+            { "name": "Detail", "operator": "Include", "values": ["*"] }
+          ],
+          "operator": "GreaterThan",
+          "threshold": 0,
+          "failingPeriods": { "numberOfEvaluationPeriods": 1, "minFailingPeriodsToAlert": 1 }
+        }
+      ]
+    }
+  }
+}

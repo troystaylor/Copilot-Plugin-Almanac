@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "description": "A signup, confirmation, unsubscribe, weekly-digest or MCP function failed. The Function and Problem dimensions say which one and why. The usual cause is a confirmation or digest email that Azure Communication Services refused, or Azure Storage being briefly unreachable. Visitors were shown a plain 'something went wrong, try again' message and nothing was lost. For the full detail open Application Insights func-almanac-subs, then Logs, and run: traces | where severityLevel >= 3 | order by timestamp desc. If Function is 'host', the Functions runtime itself logged an error, such as a function that failed to load. A function in error does not run, so check that promptly. For the full detail open Application Insights func-almanac-subs, then Logs, and run: traces | where severityLevel >= 3 | order by timestamp desc. Routine worker restarts are filtered out and do not raise this alert.",
+    "criteria": {
+      "allOf": [
+        {
+          "query": "let appErrors = union traces, exceptions | where isnotempty(operation_Name) | where severityLevel >= 3 or itemType == 'exception' | extend Problem = substring(coalesce(outerMessage, message), 0, 200) | where Problem !has 'Language Worker Process exited' and Problem !has 'exited with code 143' | project Function = operation_Name, Problem; let hostErrors = union traces, exceptions | where isempty(operation_Name) | where severityLevel >= 3 or itemType == 'exception' | extend Category = tostring(customDimensions.Category), Problem = substring(coalesce(outerMessage, message), 0, 200) | where Category != 'Microsoft.Azure.WebJobs.Script.Grpc.FunctionRpcService' and Category !startswith 'Worker.rpcWorkerProcess' | where Problem !has 'Language Worker Process exited' and Problem !has 'exited with code 143' | project Function = 'host', Problem; union appErrors, hostErrors",
+          "timeAggregation": "Count",
+          "dimensions": [
+            { "name": "Function", "operator": "Include", "values": ["*"] },
+            { "name": "Problem", "operator": "Include", "values": ["*"] }
+          ],
+          "operator": "GreaterThan",
+          "threshold": 0,
+          "failingPeriods": { "numberOfEvaluationPeriods": 1, "minFailingPeriodsToAlert": 1 }
+        }
+      ]
+    }
+  }
+}

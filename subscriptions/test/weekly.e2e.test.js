@@ -134,7 +134,7 @@ test("a failing owner report is logged with context.error and does not throw", a
   const context = await runTimer();
   assert.equal(digestMail().length, 2, "subscribers still got their digest");
   assert.equal(context.messages.error.length, 1);
-  assert.match(context.messages.error[0], /^Subscriber report failed: Email send failed: 500/);
+  assert.match(context.messages.error[0], /^The Sunday subscriber report to the owner could not be sent\. Email send failed: 500/);
 });
 
 test("send-weekly with ?to= sends only to that address, with a placeholder unsubscribe link, and records nothing", async () => {

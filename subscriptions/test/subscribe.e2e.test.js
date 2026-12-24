@@ -140,7 +140,15 @@ test("the daily confirmation cap answers 503 and sends nothing more", async () =
   assert.equal(context.messages.warn.length, 1);
 });
 
-test("a failed email send surfaces as an error (nothing is swallowed)", async () => {
+test("a failed email send is logged once as an error naming the cause, and the visitor gets a plain 500 that keeps their address out of the log", async () => {
   s.network.failFor.add("jane@example.com");
-  await assert.rejects(signup({ email: "jane@example.com" }), /Email send failed: 500/);
+  const context = s.makeContext();
+  const res = await s.call("subscribe", s.makeRequest({ method: "POST", body: { email: "jane@example.com" }, ip: "10.0.0.9" }), context);
+  assert.equal(res.status, 500);
+  assert.equal(res.jsonBody.ok, false);
+  assert.match(res.jsonBody.message, /Something went wrong on our side.*email \S+@\S+ and I'll sort it out/);
+  assert.equal(context.messages.error.length, 1);
+  assert.match(context.messages.error[0], /^Signup failed\. Email send failed: 500/);
+  assert.ok(!context.messages.error[0].includes("jane@example.com"));
+  assert.equal(res.headers["Access-Control-Allow-Origin"] !== undefined, true, "the form can read the answer");
 });

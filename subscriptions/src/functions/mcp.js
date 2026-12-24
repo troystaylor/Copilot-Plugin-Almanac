@@ -49,11 +49,12 @@ app.http("mcp", {
         return rpcError(400, -32600, `Unsupported MCP-Protocol-Version. Supported: ${mcp.SUPPORTED_VERSIONS.join(", ")}.`);
       }
 
-      const { status, body } = await mcp.handleMessage(message);
+      const report = (level, text) => (level === "warn" ? context?.warn : context?.error)?.call(context, text);
+      const { status, body } = await mcp.handleMessage(message, undefined, report);
       if (body === null) return { status, headers: { ...CORS } };
       return reply(status, body);
     } catch (err) {
-      context?.error?.(`mcp: unexpected failure: ${err?.message ?? "unknown"}`);
+      context?.error?.(`MCP request failed unexpectedly. ${err?.name ?? "Error"}: ${String(err?.message ?? "unknown").replace(/\s+/g, " ").slice(0, 300)}`);
       return rpcError(500, -32603, "Internal error");
     }
   },

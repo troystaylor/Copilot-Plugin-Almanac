@@ -1,0 +1,17 @@
+{
+  "properties": {
+    "description": "The Sunday weekly digest did not run: there is no 'Weekly digest:' log entry in the last two days, so subscribers may not have received this week's email. Check the weeklyDigest timer in the Function app func-almanac-subs (portal: Functions, then weeklyDigest, then Monitor) and Application Insights for errors. A recent redeploy can make the timer miss its slot. To send it now, call POST /api/ops/send-weekly?force=1 on the Function app with its function key; it sends to every confirmed subscriber, so only do that if you are sure it did not go out.",
+    "criteria": {
+      "allOf": [
+        {
+          "query": "print n = toscalar(traces | where message startswith 'Weekly digest:' | count) | where n == 0 and dayofweek(now()) == 1d",
+          "timeAggregation": "Count",
+          "dimensions": [],
+          "operator": "GreaterThan",
+          "threshold": 0,
+          "failingPeriods": { "numberOfEvaluationPeriods": 1, "minFailingPeriodsToAlert": 1 }
+        }
+      ]
+    }
+  }
+}

@@ -2,6 +2,7 @@ const { app } = require("@azure/functions");
 const config = require("../lib/config");
 const store = require("../lib/store");
 const { html, redirect } = require("../lib/http");
+const { guardedPage } = require("../lib/guard");
 
 async function verified(id, token) {
   const subscriber = /^[0-9a-f]{32}$/.test(id ?? "") ? await store.getSubscriber(id) : null;
@@ -14,7 +15,7 @@ app.http("unsubscribe", {
   methods: ["GET", "POST"],
   authLevel: "anonymous",
   route: "unsubscribe",
-  handler: async (request) => {
+  handler: guardedPage("Unsubscribing", async (request) => {
     const id = request.query.get("e");
     const token = request.query.get("t");
     const subscriber = await verified(id, token);
@@ -39,7 +40,7 @@ app.http("unsubscribe", {
     // Mail apps send the one-click form and expect a plain success, not a redirect.
     if (form.get("List-Unsubscribe") === "One-Click") return { status: 200, body: "Unsubscribed." };
     return redirect("/unsubscribed/");
-  },
+  }),
 });
 
 function escapeHtml(s) {

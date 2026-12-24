@@ -149,7 +149,17 @@ describe("SubscribeDialog", () => {
     await openDialog();
     await submitEmail();
 
-    expect((await screen.findByRole("alert")).textContent).toBe("Something went wrong. Please try again.");
+    expect((await screen.findByRole("alert")).textContent).toBe("Something went wrong on our side, so that didn't go through. Please try again in a few minutes.");
+  });
+
+  it("shows the server's own plain-language message when it sends one with a 500", async () => {
+    const message = "Something went wrong on our side, so that didn't go through. Please try again in a few minutes, or email troy@troystaylor.com and I'll sort it out.";
+    stubFetch({ [URL]: () => new Response(JSON.stringify({ ok: false, message }), { status: 500 }) });
+    render(<SubscribeDialog />);
+    await openDialog();
+    await submitEmail();
+
+    expect((await screen.findByRole("alert")).textContent).toBe(message);
   });
 
   it("says the service can't be reached when the request fails", async () => {
@@ -162,6 +172,6 @@ describe("SubscribeDialog", () => {
     await openDialog();
     await submitEmail();
 
-    expect((await screen.findByRole("alert")).textContent).toContain("Couldn't reach the signup service");
+    expect((await screen.findByRole("alert")).textContent).toContain("Couldn't reach the signup service. Check your connection");
   });
 });

@@ -688,15 +688,19 @@ const TOOLS = [
 const toolByName = new Map(TOOLS.map((t) => [t.name, t]));
 const listTools = () => TOOLS.map(({ name, title, description, inputSchema }) => ({ name, title, description, inputSchema, annotations: { title, ...ANNOTATIONS } }));
 
-/** Runs a tool. Tool-level failures come back as isError results; bad input throws InvalidParams. */
-async function runTool(name, args, ds = defaultDataSource) {
+/** Runs a tool. Tool-level failures come back as isError results; bad input throws InvalidParams. `report(level, text)` hears about failures the caller does not see the cause of. */
+async function runTool(name, args, ds = defaultDataSource, report = () => {}) {
   const tool = toolByName.get(name);
   if (!tool) throw new InvalidParams(`Unknown tool: ${name}`);
   try {
     return await tool.run(args, ds);
   } catch (err) {
     if (err instanceof InvalidParams) throw err;
-    if (err instanceof DataUnavailable) return toolError(err.message);
+    if (err instanceof DataUnavailable) {
+      report("warn", `MCP tool ${name} could not load the Almanac data, so it told the client to try again. Check that pluginalmanac.com/data/catalog.json is reachable.`);
+      return toolError(err.message);
+    }
+    report("error", `MCP tool ${name} failed unexpectedly. ${err?.name ?? "Error"}: ${String(err?.message ?? err).replace(/\s+/g, " ").slice(0, 300)}`);
     return toolError("The tool failed unexpectedly. Try again later.");
   }
 }
@@ -711,7 +715,7 @@ const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArr
  * Handles one parsed JSON-RPC message. Returns { status, body } where body is a JSON-RPC response, or null for a
  * notification (the HTTP layer answers 202 with no body). Never throws.
  */
-async function handleMessage(message, ds = defaultDataSource) {
+async function handleMessage(message, ds = defaultDataSource, report = () => {}) {
   if (Array.isArray(message)) return { status: 400, body: rpcError(null, -32600, "Batch requests are not supported. Send one JSON-RPC message per POST.") };
   if (!isPlainObject(message) || message.jsonrpc !== "2.0") return { status: 400, body: rpcError(null, -32600, "Invalid Request: expected a JSON-RPC 2.0 object.") };
 
@@ -748,13 +752,14 @@ async function handleMessage(message, ds = defaultDataSource) {
         return { status: 200, body: rpcResult(id, { tools: listTools() }) };
       case "tools/call": {
         if (typeof params?.name !== "string" || !params.name) return { status: 200, body: rpcError(id, -32602, "Invalid params: name is required.") };
-        return { status: 200, body: rpcResult(id, await runTool(params.name, params.arguments, ds)) };
+        return { status: 200, body: rpcResult(id, await runTool(params.name, params.arguments, ds, report)) };
       }
       default:
         return { status: 200, body: rpcError(id, -32601, `Method not found: ${message.method.slice(0, 100)}`) };
     }
   } catch (err) {
     if (err instanceof InvalidParams) return { status: 200, body: rpcError(id, -32602, `Invalid params: ${err.message}`) };
+    report("error", `MCP ${String(message.method).slice(0, 60)} failed unexpectedly. ${err?.name ?? "Error"}: ${String(err?.message ?? err).replace(/\s+/g, " ").slice(0, 300)}`);
     return { status: 200, body: rpcError(id, -32603, "Internal error") };
   }
 }
