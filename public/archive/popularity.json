@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-23T11:02:41.095Z",
+  "generatedAt": "2026-12-25T11:02:20.988Z",
   "days": 30,
   "top": [],
   "order": [
-    "salesforce",
-    "power-platform-admin-preview",
     "aws-to-azure",
     "microsoft-power-bi-authoring",
     "sellforte-mcp",
+    "salesforce",
+    "power-platform-admin-preview",
     "trial-commander",
     "legalcode",
     "shopify",

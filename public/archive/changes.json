@@ -626,5 +626,143 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-25",
+    "added": [
+      {
+        "name": "AlphaSights",
+        "publisher": "AlphaSights",
+        "slug": "alphasights",
+        "summary": "Find expert insight on companies, industries, and markets in expert call transcripts and documents."
+      },
+      {
+        "name": "Celonis (US)",
+        "publisher": "Celonis GmbH",
+        "slug": "celonis-us",
+        "summary": "Bring Celonis process context and actions into Microsoft 365 Copilot."
+      },
+      {
+        "name": "Cronvall Deutschland",
+        "publisher": "Cronvall",
+        "slug": "cronvall-deutschland",
+        "summary": "Nur in Deutschland verfügbar. Industriebedarf suchen und Verfügbarkeit prüfen."
+      },
+      {
+        "name": "Cronvall Finland",
+        "publisher": "Cronvall",
+        "slug": "cronvall-finland",
+        "summary": "Etsi teollisuuden materiaaleja, hintoja ja saatavuutta. Saatavilla Suomen markkinoilla."
+      },
+      {
+        "name": "Entropia",
+        "publisher": "Entropia VDR",
+        "slug": "entropia",
+        "summary": "Search, analyse and organise data rooms, read files in full, draft Q&A, build engagement reports."
+      },
+      {
+        "name": "Local Falcon AI Visibility",
+        "publisher": "Local Falcon",
+        "slug": "local-falcon-ai-visibility",
+        "summary": "AI visibility for local businesses: see how AI search and maps show you."
+      },
+      {
+        "name": "Virto Calendar Pro",
+        "publisher": "Virtosoftware",
+        "slug": "virto-calendar-pro",
+        "summary": "Your team's Outlook, SharePoint, Planner and room calendars in one channel tab"
+      },
+      {
+        "name": "Virto Forms",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-forms",
+        "summary": "Build and change SharePoint list forms in Virto Forms Designer by chat"
+      }
+    ],
+    "updated": [
+      {
+        "name": "AZExecute",
+        "publisher": "Dyntora",
+        "slug": "azexecute",
+        "reasons": [
+          "version 1.6.3 to 1.7.0",
+          "skill text changed (complete-service-request, find-applications, find-my-work and 5 more)"
+        ]
+      },
+      {
+        "name": "Box",
+        "publisher": "Box.",
+        "slug": "box",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/09/2026 to 12/24/2026)"
+        ]
+      },
+      {
+        "name": "Competiscan",
+        "publisher": "Competiscan, LLC",
+        "slug": "competiscan",
+        "reasons": [
+          "version 1.0.3 to 1.0.4"
+        ]
+      },
+      {
+        "name": "Datassential MCP",
+        "publisher": "Datassential",
+        "slug": "datassential-mcp",
+        "reasons": [
+          "version 1.0.0 to 1.1.0"
+        ]
+      },
+      {
+        "name": "Eon",
+        "publisher": "eon.io",
+        "slug": "eon",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/01/2026 to 12/24/2026)"
+        ]
+      },
+      {
+        "name": "LedgerHand for QuickBooks",
+        "publisher": "LedgerHand",
+        "slug": "ledgerhand-for-quickbooks",
+        "reasons": [
+          "version 1.0.1 to 1.2.0",
+          "1 skill added"
+        ]
+      },
+      {
+        "name": "Microsoft 365 Agent 365 Admin",
+        "publisher": "Microsoft Corporation",
+        "slug": "microsoft-365-agent-365-admin",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/23/2026 to 12/24/2026)"
+        ]
+      },
+      {
+        "name": "MSDS Chain",
+        "publisher": "LAgentBot",
+        "slug": "msds-chain",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/14/2026 to 12/24/2026)"
+        ]
+      },
+      {
+        "name": "Runnr.ai",
+        "publisher": "Runnr.ai",
+        "slug": "runnr-ai",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/23/2026 to 12/24/2026)"
+        ]
+      },
+      {
+        "name": "Virtual Vaults",
+        "publisher": "Virtual Vaults MCP",
+        "slug": "virtual-vaults",
+        "reasons": [
+          "version 1.0.0 to 1.0.1"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]

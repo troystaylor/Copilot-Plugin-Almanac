@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:02:30.557Z",
+  "generatedAt": "2026-12-25T11:02:18.289Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -1346,6 +1346,31 @@
       "iconUrl": "/data/icons/P_4f539f36-44c0-d6e0-1338-e06abcc99499.png"
     },
     {
+      "id": "P_a0c0b057-a0f4-a954-a3cc-e6262af44f12",
+      "name": "AlphaSights",
+      "publisher": "AlphaSights",
+      "publisherType": "partner",
+      "shortDescription": "Find expert insight on companies, industries, and markets in expert call transcripts and documents.",
+      "description": "AlphaSights brings your firm's expert research into Microsoft 365 Copilot. Ask a question about a company, industry or market, and Copilot searches AlphaSights expert call transcripts and research documents, answers with cited sources, and can pull up the full document when you need the detail. Who it's for AlphaSights clients: investment professionals at hedge funds, private equity firms and asset managers, and corporate strategy, corporate development and consulting teams who rely on expert insight to understand companies and markets. What you can do Search the AlphaSights research library in plain language, for example \"What do former employees say about Company X's pricing power?\" or…",
+      "tags": [
+        "Data analytics"
+      ],
+      "connectors": [
+        {
+          "id": "alphasights",
+          "displayName": "AlphaSights",
+          "description": "Find expert insight on companies, industries, and markets in AlphaSights expert call transcripts and research documents.",
+          "mcpServerUrl": "https://api.alphasights.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-24T11:02:45.929897Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_a0c0b057-a0f4-a954-a3cc-e6262af44f12.png"
+    },
+    {
       "id": "P_61d7b20b-7ed6-0e83-62f6-759ad60eab59",
       "name": "Alteryx to Databricks",
       "publisher": "Office Solution AI Labs",
@@ -2142,7 +2167,7 @@
         {
           "id": "azexecute",
           "displayName": "AZExecute",
-          "description": "Find AZExecute resources, request permissions, manage automation tasks and run services with your own access.",
+          "description": "Manage applications, VM power, TimeSlots, automation and tenant settings with your own permissions.",
           "mcpServerUrl": "https://api.azexecute.com/mcp",
           "authType": "OAuthPluginVault"
         }
@@ -2152,23 +2177,23 @@
           "folder": "skills/complete-service-request",
           "name": "complete-service-request",
           "description": "Find and run an accessible AZExecute service, answer outstanding questions, and follow the same task run to completion.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/90b21f9b-9ea8-5ccc-9dfe-c61a01ae7ae1/1.6.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/90b21f9b-9ea8-5ccc-9dfe-c61a01ae7ae1/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 2121
+              "size": 924
             }
           ]
         },
         {
           "folder": "skills/find-applications",
           "name": "find-applications",
-          "description": "Find the AZExecute applications I can see, identify an app by name, or look up a particular application's owners, identifiers, and configuration.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/f93a4d36-f386-51dd-a3db-1e085b30f78a/1.6.3",
+          "description": "Find, diagnose and manage AZExecute applications, owners, rotations, registrations, integrations, requests, permissions, scans and lifecycle. Supports bulk changes and delivery status.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/f93a4d36-f386-51dd-a3db-1e085b30f78a/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 1716
+              "size": 1134
             }
           ]
         },
@@ -2176,23 +2201,23 @@
           "folder": "skills/find-my-work",
           "name": "find-my-work",
           "description": "Show what I can do in AZExecute, which service requests are mine, and which questions are waiting for my answer.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/01b1f60d-dc0b-57a8-abe2-e2122c1f8722/1.6.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/01b1f60d-dc0b-57a8-abe2-e2122c1f8722/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 2024
+              "size": 629
             }
           ]
         },
         {
           "folder": "skills/inspect-azexecute-resources",
           "name": "inspect-azexecute-resources",
-          "description": "Answer AZExecute inventory, status and reporting questions about schedules, machines, runbooks, certificates, VM shutdown, events, groups and tenant settings using the employee's accessible data.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/8943f325-8c03-557c-824d-a29ef84ba0fe/1.6.3",
+          "description": "Read reports and logs or manage AZExecute VM power, shutdown, TimeSlots, automation, certificates, schedules, events, access and tenant settings.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/8943f325-8c03-557c-824d-a29ef84ba0fe/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 2067
+              "size": 1002
             }
           ]
         },
@@ -2200,11 +2225,11 @@
           "folder": "skills/investigate-failed-run",
           "name": "investigate-failed-run",
           "description": "Investigate a failed AZExecute automation run when an employee asks what failed or requests a run status report.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/bc0af791-2e4a-524c-ab4e-a2632888ac23/1.6.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/bc0af791-2e4a-524c-ab4e-a2632888ac23/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 1535
+              "size": 697
             }
           ]
         },
@@ -2212,11 +2237,11 @@
           "folder": "skills/prepare-application-request",
           "name": "prepare-application-request",
           "description": "Prepare and validate a new AZExecute application request when an employee asks to register an application or submit a creation request.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/22511ce0-e091-53a3-b11c-4c36b5d758c7/1.6.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/22511ce0-e091-53a3-b11c-4c36b5d758c7/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 1561
+              "size": 854
             }
           ]
         },
@@ -2224,11 +2249,11 @@
           "folder": "skills/propose-automation-workflow",
           "name": "propose-automation-workflow",
           "description": "Create or edit AZExecute automation tasks. Add, copy, retarget, group and validate steps, configure inputs and approvals, or save a new workflow proposal.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/df9d627a-f55d-5f66-98d8-557d81a851e1/1.6.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/df9d627a-f55d-5f66-98d8-557d81a851e1/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 4605
+              "size": 895
             }
           ]
         },
@@ -2236,17 +2261,17 @@
           "folder": "skills/review-application-access",
           "name": "review-application-access",
           "description": "Review an existing application's API permissions, track a permission request, or request a delegated scope or application role for an app the user manages.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/ab739dfd-5b67-5221-a057-2235f440db6c/1.6.3",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/1d027816-344f-47a7-a219-55977baf6a5f/ab739dfd-5b67-5221-a057-2235f440db6c/1.7.0",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 1898
+              "size": 793
             }
           ]
         }
       ],
-      "version": "1.6.3",
-      "updated": "2026-12-22T20:01:10.6467308Z",
+      "version": "1.7.0",
+      "updated": "2026-12-24T16:00:47.1859652Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_876674aa-c493-3df8-9729-905a7d5f4bc9.png"
     },
@@ -3849,7 +3874,7 @@
         }
       ],
       "version": "2.4.2",
-      "updated": "2026-12-09T17:11:20.6536849Z",
+      "updated": "2026-12-24T19:55:22.6704069Z",
       "source": "graph",
       "privacyUrl": "https://www.box.com/legal/privacypolicy",
       "termsUrl": "https://www.box.com/legal/termsofservice",
@@ -4679,6 +4704,32 @@
       "iconUrl": "/data/icons/P_203fb220-43d0-0a19-7c12-deb3e4353e11.png"
     },
     {
+      "id": "P_94df76fd-8e7a-cf89-15ba-80176148bcaa",
+      "name": "Celonis (US)",
+      "publisher": "Celonis GmbH",
+      "publisherType": "partner",
+      "shortDescription": "Bring Celonis process context and actions into Microsoft 365 Copilot.",
+      "description": "Give Microsoft 365 Copilot context on how your business runs. Connect to Celonis to search for process information, query process data, and run available orchestrations using natural language. You need a Celonis account with access to the relevant data and tools. Available capabilities depend on your Celonis configuration and permissions. Use this plugin for Celonis teams in the US region. Get started: https://docs.celonis.com/en/mcp-integrations.html Contact support: https://www.celonis.com/company/contact-us",
+      "tags": [
+        "Data analytics",
+        "Productivity",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "celonis",
+          "displayName": "Celonis (US)",
+          "description": "Get Celonis process context, query data, and run available orchestrations.",
+          "mcpServerUrl": "https://mcp.us.celonis.cloud/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-25T00:00:16.9825584Z",
+      "source": "graph"
+    },
+    {
       "id": "P_b310139e-ccd5-b037-fbc4-2213add118f1",
       "name": "CentrixIQ",
       "publisher": "CentrixIQ LLC",
@@ -5494,7 +5545,7 @@
     {
       "id": "P_c34fb3f6-fdd7-6376-4663-84f9fc008da2",
       "name": "Competiscan",
-      "publisher": "Competiscan",
+      "publisher": "Competiscan, LLC",
       "publisherType": "partner",
       "shortDescription": "Search 20+ years of US and Canadian direct mail and marketing campaigns.",
       "description": "See what your competitors are mailing, right inside Microsoft 365 Copilot Competiscan has tracked real marketing campaigns in the United States and Canada for more than 20 years, collected by a consumer panel that sends in the mail and marketing its members receive. Competiscan for Microsoft 365 Copilot brings that archive into your Copilot chat. Ask a question in plain English and get back the actual pieces, with company, product, channel, audience, dates and offer details, and a link to the scanned original behind every answer. Know every competitor offer Search campaigns across 17 sectors, including credit cards, banking, insurance, mortgage and loans, investments, telecom, energy…",
@@ -5512,8 +5563,8 @@
         }
       ],
       "skills": [],
-      "version": "1.0.3",
-      "updated": "2026-11-30T22:47:47.307188Z",
+      "version": "1.0.4",
+      "updated": "2026-12-24T11:02:24.9117046Z",
       "source": "graph",
       "privacyUrl": "https://mcp.competiscan.com/privacy-policy",
       "termsUrl": "https://mcp.competiscan.com/terms",
@@ -5924,6 +5975,56 @@
       "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_6910147d-2468-f2d3-5aa9-d731973d17b8.png"
+    },
+    {
+      "id": "P_92c142df-a4ee-cedf-943c-e03b1529b96d",
+      "name": "Cronvall Deutschland",
+      "publisher": "Cronvall",
+      "publisherType": "partner",
+      "shortDescription": "Nur in Deutschland verfügbar. Industriebedarf suchen und Verfügbarkeit prüfen.",
+      "description": "Cronvall Deutschland ist ausschließlich für Nutzer in Deutschland verfügbar. Nutzer außerhalb Deutschlands können diese App nicht verwenden. Mit Cronvall Deutschland finden Sie in Microsoft Copilot passende Materialien für Fertigung, Bau und Instandhaltung. Durchsuchen Sie den deutschen Cronvall-Katalog nach Werkstoff und Abmessungen oder rufen Sie einen bestimmten Artikel über seine CR-Artikelnummer auf. Vergleichen Sie technische Daten, Verfügbarkeit, Nettopreise und Mindestbestellmengen. Für viele Artikel sehen Sie auch die voraussichtliche Lieferzeit. Alle Preise verstehen sich zuzüglich Mehrwertsteuer und Versandkosten. Fragen Sie zum Beispiel: „Was kostet das Edelstahlrohr CR-50647…",
+      "tags": [
+        "Productivity",
+        "Reference"
+      ],
+      "connectors": [
+        {
+          "id": "cronvall-deutschland",
+          "displayName": "Cronvall Deutschland",
+          "description": "Artikel, Warengruppen, Preise und Verfügbarkeit im deutschen Cronvall-Katalog abrufen.",
+          "mcpServerUrl": "https://ai.cronvall.de/mcp",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.3",
+      "updated": "2026-12-24T11:01:12.0437574Z",
+      "source": "graph"
+    },
+    {
+      "id": "P_93745828-d28d-2ab3-0855-ac9dc6b074ed",
+      "name": "Cronvall Finland",
+      "publisher": "Cronvall",
+      "publisherType": "partner",
+      "shortDescription": "Etsi teollisuuden materiaaleja, hintoja ja saatavuutta. Saatavilla Suomen markkinoilla.",
+      "description": "Cronvall Finland auttaa tuotannon, kunnossapidon ja hankinnan ammattilaisia löytämään materiaaleja Cronvallin Suomen valikoimasta. Hae tuotetta CR-tuotekoodilla tai rajaa vaihtoehtoja materiaalin, mittojen ja pintakäsittelyn perusteella. Saatavilla vain Suomen markkinoilla. Voit esimerkiksi etsiä 1 mm:n ruostumatonta teräslevyä tai vertailla samanmittaisia teräsputkia. Näet saatavuuden, verottoman yksikköhinnan, vähimmäistilausmäärän ja arvioidun toimitusajan, kun tiedot ovat saatavilla. Tuotelinkistä pääset Cronvallin Suomen verkkokauppaan.",
+      "tags": [
+        "Productivity",
+        "Reference"
+      ],
+      "connectors": [
+        {
+          "id": "cronvall-finland",
+          "displayName": "Cronvall Finland",
+          "description": "Hae tuotteita, tuoteryhmiä, hintoja ja saatavuustietoja Cronvallin Suomen valikoimasta.",
+          "mcpServerUrl": "https://ai.cronvall.fi/mcp",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.3",
+      "updated": "2026-12-24T11:02:11.2010589Z",
+      "source": "graph"
     },
     {
       "id": "P_a9d6ca5a-94cf-8737-6717-b5317113f336",
@@ -6779,14 +6880,14 @@
         {
           "id": "datassential-mcp",
           "displayName": "Datassential MCP",
-          "description": "Query Datassential food and beverage intelligence: restaurant menu trends, consumer preferences, industry research reports, foodservice operators, and social-listening data.",
+          "description": "Query Datassential food and beverage intelligence: restaurant menu trends, chain menu prices, chain launches and consumer ratings, consumer preferences, industry research reports, foodservice operators, and social-listening data.",
           "mcpServerUrl": "https://datassential-ai.datassential.com/mcp",
           "authType": "ConnectionVault"
         }
       ],
       "skills": [],
-      "version": "1.0.0",
-      "updated": "2026-12-18T09:01:18.4898884Z",
+      "version": "1.1.0",
+      "updated": "2026-12-24T20:00:12.408013Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_128ba936-ba78-2b16-c3e8-f67eea1c806e.png"
     },
@@ -9187,6 +9288,33 @@
       "iconUrl": "/data/icons/P_895ac061-44e2-4181-e6d9-88a31a52d1d6.png"
     },
     {
+      "id": "P_f18ce5c4-a1b8-621b-4fd8-c8c661a68c7b",
+      "name": "Entropia",
+      "publisher": "Entropia VDR",
+      "publisherType": "partner",
+      "shortDescription": "Search, analyse and organise data rooms, read files in full, draft Q&A, build engagement reports.",
+      "description": "Connect Microsoft 365 Copilot to your Entropia data rooms and run your deal from the conversation. Build the folder structure and index, upload documents, and move, rename or tag files in plain language. Grant group permissions, and compare what each bidder group can see before you open the room. Read documents and spreadsheets without opening the platform. Ask who accessed which files, and when. Copilot queries the full audit trail, so you can track bidder activity in seconds. Draft Q&A answers with the context of each counterparty group, and prepare the closing archive. Built for M&A, real estate and fundraising teams who need control and fast answers during a live deal. Entropia is SOC 2…",
+      "tags": [
+        "Accounting and finance",
+        "Legal and HR",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "entropia",
+          "displayName": "Entropia",
+          "description": "Connect your AI assistant directly to your Entropia data rooms. Browse folder structures, search documents, and run analytics queries on your audit logs in plain language. Ask who accessed which files, track bidder activity, monitor Q&A threads, or explore document content without opening the platform. Built for M&A and real estate transaction teams who need fast, contextual answers during live deal processes.",
+          "mcpServerUrl": "https://mcp.eu.entropia.io/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.4",
+      "updated": "2026-12-25T08:00:13.3531591Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f18ce5c4-a1b8-621b-4fd8-c8c661a68c7b.png"
+    },
+    {
       "id": "P_3e10abe4-10c4-d600-ea7f-ff63b427ff71",
       "name": "Eon",
       "publisher": "eon.io",
@@ -9222,7 +9350,7 @@
         }
       ],
       "version": "1.0.10",
-      "updated": "2026-12-01T05:03:14.423307Z",
+      "updated": "2026-12-24T22:00:39.898901Z",
       "source": "graph",
       "privacyUrl": "https://www.eon.io/privacy-policy",
       "termsUrl": "https://eon-public-b2b628cc-1d96-4fda-8dae-c3b1ad3ea03b.s3.us-east-1.amazonaws.com/assets/Eon+EULA.pdf",
@@ -16785,7 +16913,7 @@
     },
     {
       "id": "P_d3553f02-e5c1-9105-b104-934c52cc2a25",
-      "name": "LedgerHand",
+      "name": "LedgerHand for QuickBooks",
       "publisher": "LedgerHand",
       "publisherType": "partner",
       "shortDescription": "Let Microsoft 365 Copilot handle your QuickBooks Online entries and reports.",
@@ -16803,9 +16931,22 @@
           "authType": "OAuthPluginVault"
         }
       ],
-      "skills": [],
-      "version": "1.0.1",
-      "updated": "2026-12-23T18:00:23.251108Z",
+      "skills": [
+        {
+          "folder": "skills/ledgerhand",
+          "name": "ledgerhand",
+          "description": "How to work in QuickBooks Online through LedgerHand: choosing the company, following its saved notes and playbooks, finding the right tool, making changes safely and reconciling accounts. Read it before the first LedgerHand tool call in a conversation, for any QuickBooks question, report, entry or change.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/e38364d0-47dd-4e80-a6e9-49b973e860d9/d39b6c0e-5e87-5c20-8f9e-ac9a821243b1/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4043
+            }
+          ]
+        }
+      ],
+      "version": "1.2.0",
+      "updated": "2026-12-24T16:00:25.9148959Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_d3553f02-e5c1-9105-b104-934c52cc2a25.png"
     },
@@ -18066,6 +18207,33 @@
       "iconUrl": "/data/icons/P_44475882-a0ec-8358-342b-fa32b7783b06.png"
     },
     {
+      "id": "P_89eb81a0-602d-2258-e3ec-d1ef580e5a22",
+      "name": "Local Falcon AI Visibility",
+      "publisher": "Local Falcon",
+      "publisherType": "partner",
+      "shortDescription": "AI visibility for local businesses: see how AI search and maps show you.",
+      "description": "See how visible your business is in AI search and on maps, and who shows up instead. Local Falcon AI Visibility measures what AI search and AI assistants say when people nearby look for a business like yours. Results are measured point by point across a map grid, so you can see where you are found and where you are not. It is built for local businesses, brands with many locations, and the marketing agencies that support them. Use it in Microsoft 365 Copilot to: Check your AI visibility: how often AI answers name you, which competitors they name, and which sources they cite Compare your AI visibility with your visibility on maps, by location and keyword See change over time, run new scans…",
+      "tags": [
+        "Data analytics",
+        "Maps",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "local-falcon",
+          "displayName": "Local Falcon AI Visibility",
+          "description": "AI visibility for local businesses: shows what AI search and AI assistants say about a business, and where it appears on maps. Reads AI visibility and map scan reports, competitors, trends, campaigns and reviews. Runs scans, watches listings for changes, and updates a connected Google Business Profile.",
+          "mcpServerUrl": "https://mcp.localfalcon.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.2",
+      "updated": "2026-12-24T19:00:19.5229622Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_89eb81a0-602d-2258-e3ec-d1ef580e5a22.png"
+    },
+    {
       "id": "P_f60b3c23-dd0c-a0d5-7caa-c7aeb60d8167",
       "name": "LSEG Copilot",
       "publisher": "LSEG Financial Analytics",
@@ -19153,7 +19321,7 @@
       "publisher": "Microsoft Corporation",
       "publisherType": "microsoft",
       "shortDescription": "Simplify Microsoft 365 admin, Microsoft Copilot and agent governance, and costs.",
-      "description": "With Microsoft 365 Agent 365 Admin plugin, IT admins can manage, govern and optimize their whole Microsoft 365 organization, including users, Microsoft Copilot, agents and costs, just by asking in plain natural language. Handle everyday admin tasks at scale • Manage users, group memberships and owners • Troubleshoot sign-ins and review audit logs • Get licensing insights • Stay on top of service health and Message center updates Scale and govern your agent ecosystem safely • Discover every agent in your organization through the agent registry • Block agents, assign owners, delete agents or manage who can use them • Monitor usage, activity trends, risks and exceptions • Track and govern how…",
+      "description": "With Microsoft 365 Agent 365 Admin plugin, IT admins can manage, govern and optimize their whole Microsoft 365 organization, including users, Microsoft Copilot, agents and costs, just by asking in plain natural language. • Handle everyday admin tasks at scale ◦ Manage users, group memberships and owners ◦ Troubleshoot sign-ins and review audit logs ◦ Get licensing insights ◦ Stay on top of service health and Message center updates • Scale and govern your agent ecosystem safely ◦ Discover every agent in your organization through the agent registry ◦ Block agents, assign owners, delete agents or manage who can use them ◦ Monitor usage, activity trends, risks and exceptions ◦ Track and govern…",
       "tags": [
         "Productivity"
       ],
@@ -19188,7 +19356,7 @@
         }
       ],
       "version": "1.0.8",
-      "updated": "2026-12-23T15:01:08.7158946Z",
+      "updated": "2026-12-24T15:01:12.7941104Z",
       "source": "graph"
     },
     {
@@ -20993,7 +21161,7 @@
       ],
       "skills": [],
       "version": "2.8.0",
-      "updated": "2026-12-14T15:00:19.0542585Z",
+      "updated": "2026-12-24T15:01:34.1704155Z",
       "source": "graph",
       "privacyUrl": "https://msdschain.lagentbot.com/privacy",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
@@ -25532,7 +25700,7 @@
       "name": "Runnr.ai",
       "publisher": "Runnr.ai",
       "publisherType": "partner",
-      "shortDescription": "Run your Runnr.ai hotel account from Copilot: users, roles, settings and the audit log.",
+      "shortDescription": "Manage the users, roles and settings of your accommodations in Runnr.ai.",
       "description": "Use Runnr.ai in Microsoft 365 Copilot to manage your Runnr.ai account. Runnr.ai is the AI platform that accommodations use to answer their guests. What you can ask Copilot: Find your accommodations and organizations. See who has access to an accommodation or an organization, and with which role. Invite a colleague, give or take away a role, and change a user's name, notifications, working hours and two-factor authentication. See in the audit log who invited a user, changed a role or sent a broadcast. Read and change an accommodation's basic settings, such as its name, time zone, currency and date format. Read and change an accommodation's advanced settings. You need a Runnr.ai account. When…",
       "tags": [
         "Content management",
@@ -25550,7 +25718,7 @@
       ],
       "skills": [],
       "version": "1.0.0",
-      "updated": "2026-12-23T06:00:27.0229579Z",
+      "updated": "2026-12-24T11:02:40.2568833Z",
       "source": "graph"
     },
     {
@@ -33479,6 +33647,85 @@
       "iconUrl": "/data/icons/P_c0b4515e-3b6e-877d-ac3f-bd243fc78f2e.png"
     },
     {
+      "id": "P_e5fed661-5316-af62-711d-5e5c44d21a64",
+      "name": "Virto Calendar Pro",
+      "publisher": "Virtosoftware",
+      "publisherType": "partner",
+      "shortDescription": "Your team's Outlook, SharePoint, Planner and room calendars in one channel tab",
+      "description": "One calendar for every team Virto Calendar Pro works with Microsoft Teams, Outlook and the Microsoft 365 app. It brings the calendars your team already uses into one color-coded view: Outlook and group calendars, room and resource calendars, SharePoint lists, Planner tasks, and Google Calendar, iCloud and other iCal feeds. Add it to a channel once, and the whole channel opens the same calendar. Key benefits One calendar where the team talks. Add it as a tab in a channel, a group chat or a meeting chat. Each person also gets their own view from the app bar in Teams, Outlook or the Microsoft 365 app. Changes go back to the source. Create, edit and delete events in the combined view, and they…",
+      "tags": [
+        "Collaboration",
+        "Productivity",
+        "Project management"
+      ],
+      "connectors": [
+        {
+          "id": "virtoCalendar",
+          "displayName": "Virto Calendar Pro",
+          "description": "Reads Virto Calendar calendars in Microsoft 365: events of SharePoint lists, Outlook and group calendars, Google and internet calendars, event details and who is out.",
+          "mcpServerUrl": "https://calendar.virtosoftware.com/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/virto-calendar",
+          "name": "virto-calendar",
+          "description": "Answer questions about Virto Calendar calendars in Microsoft 365 (events of SharePoint lists, Outlook, group, Google and internet calendars; free time and overlaps; event details; who is out). Use with the Virto Calendar tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.14",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4570
+            }
+          ]
+        }
+      ],
+      "version": "1.0.14",
+      "updated": "2026-12-24T17:00:29.7474283Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_e5fed661-5316-af62-711d-5e5c44d21a64.png"
+    },
+    {
+      "id": "P_f05a1472-3988-fafe-447c-faf290bf440a",
+      "name": "Virto Forms",
+      "publisher": "VirtoSoftware EU",
+      "publisherType": "partner",
+      "shortDescription": "Build and change SharePoint list forms in Virto Forms Designer by chat",
+      "description": "Virto Forms builds and changes SharePoint Online list forms in Virto Forms Designer from what you describe in Microsoft 365 Copilot, for example “Make a form for this list with sections” or “Show the Amount field only when Status is Approved”. In Copilot in SharePoint it works on the form open in the designer: group the columns into sections, show or hide a field based on a condition, make a field required or read-only, set a default value, validation or a formula, rename or translate the form, change labels, widths and colors, or add text, a link, an image or a divider line. The changes appear in the open designer within seconds as unsaved changes, with Undo, and the agent also sees the…",
+      "tags": [
+        "Content management",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "virtoForms",
+          "displayName": "Virto Forms Designer",
+          "description": "Makes and changes SharePoint list form layouts in Virto Forms Designer: reads a list's columns and layouts, opens the designer with a new layout, sends changes of sections, columns, rules, validation, defaults and formulas to the designer for the user to save.",
+          "mcpServerUrl": "https://forms-app.virtosoftware.com/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/virto-forms",
+          "name": "virto-forms",
+          "description": "Make or change SharePoint list form layouts in Virto Forms Designer: new forms from a description, sections, columns, show/hide/required rules, validation, default values and formulas. Use with the Virto Forms Designer tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/19fdcdfa-19e4-4d0c-8ac9-4b35526ad3e5/c14e49ae-352b-5788-a5ff-1adce4ec11ee/2.2.8",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 8264
+            }
+          ]
+        }
+      ],
+      "version": "2.2.8",
+      "updated": "2026-12-25T08:00:25.5489767Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f05a1472-3988-fafe-447c-faf290bf440a.png"
+    },
+    {
       "id": "P_a2bb1e67-ff1d-9590-7d09-87529e3ecf1e",
       "name": "Virtual Vaults",
       "publisher": "Virtual Vaults MCP",
@@ -33500,8 +33747,8 @@
         }
       ],
       "skills": [],
-      "version": "1.0.0",
-      "updated": "2026-12-01T05:44:22.3452898Z",
+      "version": "1.0.1",
+      "updated": "2026-12-24T11:01:57.0791224Z",
       "source": "graph",
       "privacyUrl": "https://www.virtualvaults.com/policies/privacy-statement",
       "termsUrl": "https://www.virtualvaults.com/terms/terms-of-use",
