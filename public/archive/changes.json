@@ -764,5 +764,44 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-26",
+    "added": [],
+    "updated": [
+      {
+        "name": "Effective AI",
+        "publisher": "Effective AI",
+        "slug": "effective-ai",
+        "reasons": [
+          "version 1.0.21 to 1.0.22"
+        ]
+      },
+      {
+        "name": "LedgerHand for QuickBooks",
+        "publisher": "LedgerHand",
+        "slug": "ledgerhand-for-quickbooks",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/24/2026 to 12/26/2026)"
+        ]
+      },
+      {
+        "name": "PDS Project MPP Connector",
+        "publisher": "WACG",
+        "slug": "pds-project-mpp-connector",
+        "reasons": [
+          "version 1.0.3 to 1.0.12"
+        ]
+      },
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/22/2026 to 12/26/2026)"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]
