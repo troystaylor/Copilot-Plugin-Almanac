@@ -39,6 +39,13 @@ test("text from the data is escaped, and links go to the plugin pages", () => {
   assert.ok(html.includes(`href="${SITE}/plugins/beta/"`));
 });
 
+test("a plugin without a page is named but not linked", () => {
+  const html = parse(renderFeed(LOG, { site: SITE, hasPage: (s) => s !== "alpha" })).getElementsByTagName("content")[1].textContent;
+  assert.ok(html.includes("<li>Alpha by Contoso"));
+  assert.ok(!html.includes("/plugins/alpha/"));
+  assert.ok(html.includes(`href="${SITE}/plugins/beta/"`));
+});
+
 test("control characters from the data cannot break the feed", () => {
   const xml = renderFeed([{ date: "2026-12-22", added: [item("Bad\u0001Name")], updated: [], removed: [] }], { site: SITE });
   parse(xml);

@@ -165,10 +165,12 @@ test("a moved page forwards to a live plugin, and the app shell is available for
   assert.ok(existsSync(join(dist, "404.html")));
   const aliasesFile = join(root, "public", "curated", "aliases.json");
   if (!existsSync(aliasesFile)) return;
+  const changes = read(join(dist, "archive", "changes.json"));
   for (const [from, to] of Object.entries(readJson(aliasesFile))) {
     if (!site.plugins.some((p) => p.slug === to)) continue;
     const html = read(join(dist, "plugins", from, "index.html"));
     assert.ok(html.includes(`url=/plugins/${to}/`) && html.includes(`${SITE}/plugins/${to}/`));
+    assert.ok(!changes.includes(`"slug":"${from}"`), `the published change log uses the new address for ${from}`);
   }
 });
 

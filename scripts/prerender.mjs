@@ -167,7 +167,8 @@ for (const p of [...plugins, ...removed]) {
 
 // Addresses that used to be a plugin's page and now belong to a live plugin (public/curated/aliases.json) forward to it.
 const aliasesPath = join(dist, "curated", "aliases.json");
-for (const [from, to] of Object.entries(existsSync(aliasesPath) ? read(aliasesPath) : {})) {
+const aliases = existsSync(aliasesPath) ? read(aliasesPath) : {};
+for (const [from, to] of Object.entries(aliases)) {
   if (!plugins.some((p) => p.slug === to)) continue;
   const target = `${SITE}/plugins/${to}/`;
   write(
@@ -188,12 +189,24 @@ write(join(dist, "404.html"), page({ title: homeTitle, description: homeDescript
 // The changelog is its own page. The app shows it from /archive/changes.json; the static copy below is what a crawler
 // that does not run scripts reads, and it covers the latest days only.
 const changesPath = join(root, "public", "archive", "changes.json");
-const changeLog = existsSync(changesPath) ? read(changesPath) : [];
+// A renamed plugin's earlier entries still carry its old address, so they are moved to the current one through the
+// aliases. The published copy is what the app, the MCP server and the weekly email read.
+const pageSlugs = new Set([...plugins, ...removed].map((p) => p.slug));
+const atCurrentAddress = (p) => (!pageSlugs.has(p.slug) && pageSlugs.has(aliases[p.slug]) ? { ...p, slug: aliases[p.slug] } : p);
+const changeLog = (existsSync(changesPath) ? read(changesPath) : []).map((e) => ({
+  ...e,
+  added: (e.added ?? []).map(atCurrentAddress),
+  updated: (e.updated ?? []).map(atCurrentAddress),
+  removed: (e.removed ?? []).map(atCurrentAddress),
+}));
+if (existsSync(changesPath)) write(join(dist, "archive", "changes.json"), JSON.stringify(changeLog));
+const unlinked = new Set(changeLog.flatMap((e) => [...e.added, ...e.updated, ...e.removed]).map((p) => p.slug).filter((s) => !pageSlugs.has(s)));
+if (unlinked.size) console.warn(`::warning file=public/curated/aliases.json::Change log entries with no page (renamed plugin?): ${[...unlinked].join(", ")}`);
 const changelogDescription = "New, updated and removed Microsoft Copilot plugins, day by day, as seen by the Copilot Plugin Almanac's nightly sync.";
 const changelogSection = (title, items, line) =>
   items.length
     ? `<h3>${title} (${items.length})</h3><ul>${items
-        .map((p) => `<li>${nameBySlug.has(p.slug) || removed.some((r) => r.slug === p.slug) ? `<a href="/plugins/${esc(p.slug)}/">${esc(p.name)}</a>` : esc(p.name)}${p.publisher ? ` by ${esc(p.publisher)}` : ""}${line(p)}</li>`)
+        .map((p) => `<li>${pageSlugs.has(p.slug) ? `<a href="/plugins/${esc(p.slug)}/">${esc(p.name)}</a>` : esc(p.name)}${p.publisher ? ` by ${esc(p.publisher)}` : ""}${line(p)}</li>`)
         .join("")}</ul>`
     : "";
 const changelogDays = [...changeLog]
@@ -344,6 +357,6 @@ write(
     .join("\n")}\n</urlset>\n`,
 );
 
-write(join(dist, "feed.xml"), renderFeed(changeLog, { site: SITE }));
+write(join(dist, "feed.xml"), renderFeed(changeLog, { site: SITE, hasPage: (slug) => pageSlugs.has(slug) }));
 
 console.log(`Prerendered ${plugins.length} plugin pages and ${removed.length} removed-plugin pages, the home page, 404.html, sitemap.xml and feed.xml.`);

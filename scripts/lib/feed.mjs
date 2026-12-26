@@ -23,19 +23,23 @@ export function visibleChanges(entry) {
   };
 }
 
-function section(title, items, site, line) {
+function section(title, items, site, hasPage, line) {
   if (items.length === 0) return "";
   const rows = items
-    .map((p) => `<li><a href="${esc(`${site}/plugins/${p.slug}/`)}">${esc(p.name)}</a>${p.publisher ? ` by ${esc(p.publisher)}` : ""}${line(p)}</li>`)
+    .map((p) => {
+      const name = hasPage(p.slug) ? `<a href="${esc(`${site}/plugins/${p.slug}/`)}">${esc(p.name)}</a>` : esc(p.name);
+      return `<li>${name}${p.publisher ? ` by ${esc(p.publisher)}` : ""}${line(p)}</li>`;
+    })
     .join("");
   return `<h3>${title} (${items.length})</h3><ul>${rows}</ul>`;
 }
 
 /**
  * @param log   entries of changes.json: { date, added[], updated[], removed[] }
- * @param opts  site: the site's origin; limit: most days to include; updated: the feed's own updated time
+ * @param opts  site: the site's origin; limit: most days to include; updated: the feed's own updated time;
+ *              hasPage: whether a slug has a page (names without one are not linked)
  */
-export function renderFeed(log, { site, limit = 45, updated } = {}) {
+export function renderFeed(log, { site, limit = 45, updated, hasPage = () => true } = {}) {
   const days = [...(log ?? [])]
     .filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e?.date ?? ""))
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -52,9 +56,9 @@ export function renderFeed(log, { site, limit = 45, updated } = {}) {
     if (changed.length) parts.push(`${changed.length} updated`);
     if (removed.length) parts.push(`${removed.length} removed`);
     const content =
-      section("New", added, site, (p) => (p.summary ? `: ${esc(p.summary)}` : "")) +
-      section("Updated", changed, site, (p) => (p.reasons?.length ? `: ${esc(p.reasons.join("; "))}` : "")) +
-      section("Removed", removed, site, () => "");
+      section("New", added, site, hasPage, (p) => (p.summary ? `: ${esc(p.summary)}` : "")) +
+      section("Updated", changed, site, hasPage, (p) => (p.reasons?.length ? `: ${esc(p.reasons.join("; "))}` : "")) +
+      section("Removed", removed, site, hasPage, () => "");
     return `  <entry>
     <id>tag:${domain},${entry.date}:changes</id>
     <title>${esc(`${usDate(entry.date)}: ${parts.join(", ")}`)}</title>
