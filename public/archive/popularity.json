@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:02:20.589Z",
+  "generatedAt": "2026-12-27T11:02:26.853Z",
   "days": 30,
   "top": [],
   "order": [
@@ -8,7 +8,6 @@
     "sellforte-mcp",
     "salesforce",
     "power-platform-admin-preview",
-    "pubmed",
     "trial-commander",
     "legalcode",
     "shopify",
@@ -23,6 +22,7 @@
     "pg-aiguide",
     "capital-markets-for-cowork",
     "docusign-mcp",
-    "microsoft-learn"
+    "microsoft-learn",
+    "pubmed"
   ]
 }

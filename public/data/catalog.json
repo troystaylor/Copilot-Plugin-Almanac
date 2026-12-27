@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:02:19.060Z",
+  "generatedAt": "2026-12-27T11:02:25.801Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -6804,7 +6804,7 @@
         }
       ],
       "version": "1.3.7",
-      "updated": "2026-12-01T05:23:31.9164236Z",
+      "updated": "2026-12-26T18:30:30.8563528Z",
       "source": "graph",
       "privacyUrl": "https://docs.daloopa.com/docs/daloopa-privacy-and-data-collection-disclosure-for-mcp-access",
       "termsUrl": "https://daloopa.com/terms-of-use",
@@ -9311,8 +9311,7 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-25T08:00:13.3531591Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_f18ce5c4-a1b8-621b-4fd8-c8c661a68c7b.png"
+      "source": "graph"
     },
     {
       "id": "P_3e10abe4-10c4-d600-ea7f-ff63b427ff71",

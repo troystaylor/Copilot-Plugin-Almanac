@@ -803,5 +803,20 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-27",
+    "added": [],
+    "updated": [
+      {
+        "name": "Daloopa MCP",
+        "publisher": "Daloopa",
+        "slug": "daloopa-mcp",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/01/2026 to 12/26/2026)"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]
