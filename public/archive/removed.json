@@ -1,5 +1,33 @@
 [
   {
+    "id": "P_d7dc4d6c-22d5-8fcb-d9ff-8ce8855c6e35",
+    "name": "Gamma for Copilot",
+    "publisher": "Microsoft Corporation",
+    "publisherType": "partner",
+    "shortDescription": "Connect to Gamma through its MCP tools and services.",
+    "description": "Use Gamma in Microsoft 365 Copilot to work with its connected MCP tools and services. An active Gamma account may be required to sign in. Learn more about Gamma at https://gamma.app/. For help with Gamma, visit https://help.gamma.app/. Responses may include AI-generated content; verify important information. To sign up, visit https://gamma.app/.",
+    "tags": [
+      "Productivity"
+    ],
+    "connectors": [
+      {
+        "id": "e07622f0-e975-4e09-98fa-c6d826240afe",
+        "displayName": "Gamma",
+        "description": "Use this tool to retrieve and work with Gamma data, content, resources, and workflows through Gamma.",
+        "mcpServerUrl": "https://mcp.gamma.app/mcp",
+        "authType": "OAuthPluginVault"
+      }
+    ],
+    "skills": [],
+    "version": "1.0.0",
+    "updated": "2026-11-30T21:24:13.1379067Z",
+    "source": "graph",
+    "removed": {
+      "on": "2026-12-28",
+      "lastSeen": "2026-12-27"
+    }
+  },
+  {
     "id": "P_b5389e02-7885-e11e-f5df-e60ea21b9a61",
     "name": "Office 365 Groups",
     "publisher": "Microsoft Corporation",

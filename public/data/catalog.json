@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:02:25.801Z",
+  "generatedAt": "2026-12-28T11:02:34.276Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -9311,7 +9311,8 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-25T08:00:13.3531591Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f18ce5c4-a1b8-621b-4fd8-c8c661a68c7b.png"
     },
     {
       "id": "P_3e10abe4-10c4-d600-ea7f-ff63b427ff71",
@@ -11194,8 +11195,8 @@
       "name": "FlowStudio MCP",
       "publisher": "Flow Studio Solutions",
       "publisherType": "partner",
-      "shortDescription": "Connect Copilot Chat and Cowork via Flow Studio MCP to build and debug flows and canvas apps.",
-      "description": "FlowStudio MCP connects Microsoft 365 Copilot Cowork and Microsoft 365 Copilot Chat to the Flow Studio MCP server, giving authorized users a governed way to work with Power Automate cloud flows and Power Apps canvas apps from natural language. You can discover flows, inspect definitions, review run history, diagnose failed runs with action-level details, and build or update flows using your configured Flow Studio and Microsoft Power Platform connections. You can also compare flow versions, recover deleted flows, and work with Dataverse tables and solutions. For canvas apps, you can inspect, create and edit apps, check Power Fx formulas, compare drafts and publish changes. Plans: Start free…",
+      "shortDescription": "Build and fix Power Automate flows and Power Apps canvas apps in Copilot Chat and Cowork.",
+      "description": "FlowStudio MCP lets you build, edit and troubleshoot Power Automate cloud flows and Power Apps canvas apps directly from Microsoft 365 Copilot Chat and Copilot Cowork. Describe what you want in plain English. Your AI agent can open an existing flow, inspect its run history, identify why it failed and apply changes through your authorised Power Platform connections. Try asking Why did my invoice approval flow fail this morning? Can you change my existing flow to save only PDF attachments? Build a flow that saves Outlook attachments to SharePoint and notifies my team. Which of my flows failed this week? Can you make my existing canvas app work on a phone? You can discover flows, inspect…",
       "tags": [
         "IT admin",
         "Utilities and tools",
@@ -11373,7 +11374,7 @@
         }
       ],
       "version": "1.0.19",
-      "updated": "2026-12-03T12:01:23.7621274Z",
+      "updated": "2026-12-28T10:01:44.7069472Z",
       "source": "graph",
       "privacyUrl": "https://mcp.flowstudio.app/privacy",
       "termsUrl": "https://flowstudio.app/terms",
@@ -11669,6 +11670,32 @@
       "iconUrl": "/data/icons/P_390a9f8d-1359-744c-b800-ada47b485dca.png"
     },
     {
+      "id": "P_edccfa99-7879-10d0-b837-66868cd067b8",
+      "name": "G Signals",
+      "publisher": "Altic LLC",
+      "publisherType": "partner",
+      "shortDescription": "Ask about your Google Ads, GA4 and Search Console data in plain language, right inside Microsoft 365",
+      "description": "G Signals connects Microsoft 365 Copilot to your Google Ads, Google Analytics 4 and Google Search Console accounts. Ask questions in plain language and get answers backed by your live reporting data: campaign and keyword performance, wasted spend, search terms, conversions, traffic channels, landing pages, organic queries and paid-vs-organic overlap. All tools are read-only: G Signals can never change campaigns, budgets, bids or settings. Requires a G Signals account (14-day free trial) with a Google Ads account connected. Limitations: answers come only from the Google Ads account that is active in G Signals (switch accounts in G Signals to ask about another), each question counts toward…",
+      "tags": [
+        "Data analytics",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "gsignals",
+          "displayName": "G Signals",
+          "description": "Read-only Google Ads, GA4 and Search Console reporting for the user's connected accounts: campaigns, keywords, search terms, conversions, wasted spend, traffic channels, landing pages and organic queries.",
+          "mcpServerUrl": "https://api.gsignals.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-28T10:01:13.2978402Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_edccfa99-7879-10d0-b837-66868cd067b8.png"
+    },
+    {
       "id": "P_064c4e93-f6b9-38a5-bcae-222815c9f322",
       "name": "G2 MCP",
       "publisher": "G2.com",
@@ -11761,30 +11788,6 @@
       "privacyUrl": "https://gamma.app/privacy",
       "termsUrl": "https://gamma.app/terms",
       "iconUrl": "/data/icons/P_3bb1c621-751c-6823-c72e-59f697d1e9b9.png"
-    },
-    {
-      "id": "P_d7dc4d6c-22d5-8fcb-d9ff-8ce8855c6e35",
-      "name": "Gamma for Copilot",
-      "publisher": "Microsoft Corporation",
-      "publisherType": "partner",
-      "shortDescription": "Connect to Gamma through its MCP tools and services.",
-      "description": "Use Gamma in Microsoft 365 Copilot to work with its connected MCP tools and services. An active Gamma account may be required to sign in. Learn more about Gamma at https://gamma.app/. For help with Gamma, visit https://help.gamma.app/. Responses may include AI-generated content; verify important information. To sign up, visit https://gamma.app/.",
-      "tags": [
-        "Productivity"
-      ],
-      "connectors": [
-        {
-          "id": "e07622f0-e975-4e09-98fa-c6d826240afe",
-          "displayName": "Gamma",
-          "description": "Use this tool to retrieve and work with Gamma data, content, resources, and workflows through Gamma.",
-          "mcpServerUrl": "https://mcp.gamma.app/mcp",
-          "authType": "OAuthPluginVault"
-        }
-      ],
-      "skills": [],
-      "version": "1.0.0",
-      "updated": "2026-11-30T21:24:13.1379067Z",
-      "source": "graph"
     },
     {
       "id": "P_6bd1d517-e885-bc02-eb24-a3fc1374f2f3",
@@ -15533,14 +15536,14 @@
         {
           "id": "klardaten-datev-connector",
           "displayName": "Klardaten DATEV-Connector",
-          "description": "DATEV accounting, master data, documents, order management and Lohn und Gehalt/LODAS payroll. Writes include uncommitted accounting sequences, DMS documents, client and addressee creation and updates, payroll changes and EO Comfort time booking.",
+          "description": "DATEV accounting, master data, DMS documents and order management. Authorized writes include uncommitted accounting sequences and client and addressee creation and updates. Separate tools update and delete payroll records in Lohn und Gehalt and LODAS.",
           "mcpServerUrl": "https://api.klardaten.com/mcp",
           "authType": "OAuthPluginVault"
         }
       ],
       "skills": [],
-      "version": "1.0.608",
-      "updated": "2026-12-01T13:00:54.2355505Z",
+      "version": "1.0.665",
+      "updated": "2026-12-28T10:02:36.7329957Z",
       "source": "graph",
       "privacyUrl": "https://klardaten.com/en/privacy-policy",
       "termsUrl": "https://klardaten.com/en/terms",
@@ -17762,6 +17765,108 @@
       "iconUrl": "/data/icons/P_e016aeba-fe8c-9baf-d9e6-009187c46f31.png"
     },
     {
+      "id": "P_20f79e7b-e876-2027-75af-a888a5926698",
+      "name": "Lexoris IQ",
+      "publisher": "Inovitus9",
+      "publisherType": "partner",
+      "shortDescription": "Research law, review contracts and search your Lexoris matters in Microsoft 365 Copilot and Teams.",
+      "description": "Ask Lexoris IQ a legal question in English or Slovenian in Copilot Chat or Microsoft Teams. Follow links to legislation and court decisions to check how each source applies to your question. In Copilot Cowork and Word, use Lexoris IQ to research Slovenian and EU law, draft clauses, review contracts, explore public procurement decisions or analyse a land register extract. Try asking “What notice periods apply under Slovenian employment law? Cite the relevant provisions.” Search your Lexoris clause library and templates. With Full Lexoris, you can also find matters and documents you have permission to access. You need a Lexoris account and an active paid Lexoris IQ or Full Lexoris…",
+      "tags": [
+        "Collaboration",
+        "Legal and HR",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "lexoris-legal-mcp",
+          "displayName": "Lexoris Legal Brain",
+          "description": "Lexoris MCP server: grounded Slovenian and EU legal answers, contract analysis, contract drafting, DKOM public procurement decisions, Land Register analysis, legislation and case-law research. Read-only legal tools; all data scoped to the signed-in Lexoris user's organisation.",
+          "mcpServerUrl": "https://mcp.lexoris.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/slovenian-contract-drafting",
+          "name": "slovenian-contract-drafting",
+          "description": "Drafts a new contract under Slovenian law with Lexoris from the facts the user gives,\noptionally using the firm's Lexoris templates and clause library. Use when the user asks\nto draft or prepare a contract governed by Slovenian law, e.g. \"pripravi pogodbo\",\n\"sestavi kupoprodajno pogodbo\", \"napiši najemno pogodbo\", \"pogodba o zaposlitvi\",\n\"draft a Slovenian contract\", \"prepare a sales agreement under Slovenian law\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9450880d-06d8-4b5e-aee5-44780b0d65e3/ef30f741-aca4-52db-9810-abeb4ff89c80/1.1.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2907
+            }
+          ]
+        },
+        {
+          "folder": "skills/slovenian-contract-review",
+          "name": "slovenian-contract-review",
+          "description": "Reviews a contract against mandatory Slovenian and EU law with Lexoris and proposes\ntracked-change fixes with the legal basis in a comment. Optionally also checks the\nfirm's Lexoris playbook. Use when the user asks to review, check or audit a contract\nunder Slovenian law, e.g. \"preveri pogodbo\", \"preglej to pogodbo po slovenskem pravu\",\n\"ali je pogodba skladna z OZ\", \"katere določbe so nične\", \"review this contract under\nSlovenian law\", \"check this agreement for Slovenian compliance\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9450880d-06d8-4b5e-aee5-44780b0d65e3/ae2e3cd6-c3e1-5ba3-b068-2417240fc3c1/1.1.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3524
+            }
+          ]
+        },
+        {
+          "folder": "skills/slovenian-land-register",
+          "name": "slovenian-land-register",
+          "description": "Analyses a Slovenian Land Register extract (izpisek iz zemljiške knjige, e-ZK) with\nLexoris: properties, owners and shares, mortgages, easements, building rights,\nprohibitions, enforcement and litigation notes, pending entries (plombe), cross-checked\nwith live GURS cadastre data, plus transaction risks. Use when the user shares an e-ZK\nextract or asks \"preveri zemljiškoknjižni izpisek\", \"ali so na nepremičnini bremena\",\n\"hipoteka\", \"služnost\", \"plomba\", \"parcela\", \"check this Slovenian land register extract\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9450880d-06d8-4b5e-aee5-44780b0d65e3/b0ae9b20-24db-5cee-99f0-02ad1665abd7/1.1.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2427
+            }
+          ]
+        },
+        {
+          "folder": "skills/slovenian-legal-question",
+          "name": "slovenian-legal-question",
+          "description": "Answers legal questions under Slovenian and EU law with verified citations from the\nLexoris legal database (legislation, EU law, VSRS and USRS case law). Use when the user\nasks a legal question about Slovenia or the EU, mentions Slovenian statutes such as OZ,\nZDR-1, ZGD-1, ZVPot-1, ZPP, ZIZ, SPZ, ZJN-3 or GDPR/ZVOP-2, or asks about the legal effect of a clause, e.g.\n\"kaj pravi zakon\", \"ali je to zakonito\", \"po slovenskem pravu\", \"kakšen je rok\",\n\"what does Slovenian law say\", \"is this clause valid in Slovenia\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9450880d-06d8-4b5e-aee5-44780b0d65e3/86e7da09-4cbd-5e99-b4cf-a66921a0e28b/1.1.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4270
+            }
+          ]
+        },
+        {
+          "folder": "skills/slovenian-legal-research",
+          "name": "slovenian-legal-research",
+          "description": "Finds and lists Slovenian and EU legal sources with Lexoris: legislation and articles,\nEU law, VSRS and USRS case law, official guidance. Use only when the user explicitly\nwants a list of sources or case law rather than an answer, e.g. \"poišči sodno prakso\",\n\"najdi sodbe VSRS o\", \"katere odločbe ustavnega sodišča\", \"seznam virov\", \"find\nSlovenian case law on\", \"list the relevant articles\", \"research sources for a memo\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9450880d-06d8-4b5e-aee5-44780b0d65e3/b79f5608-0f4a-5d29-85e1-eee0640b09af/1.1.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2389
+            }
+          ]
+        },
+        {
+          "folder": "skills/slovenian-public-procurement",
+          "name": "slovenian-public-procurement",
+          "description": "Assesses Slovenian public procurement (javna naročila) under ZJN-3 and ZPVPJN against\nmore than 7,500 DKOM decisions: chances of a review request, tender document and award\ndecision audits, bid checks before submission, and statutory deadlines. Use when the\nuser mentions DKOM, javno naročilo, zahtevek za revizijo, razpisna dokumentacija,\nodločitev o oddaji, ponudba, referenčni pogoji, ZJN-3, ZPVPJN, or asks \"ali se splača\nvložiti revizijo\", \"kakšen je rok za revizijo\", \"public procurement review in Slovenia\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9450880d-06d8-4b5e-aee5-44780b0d65e3/bd1b3b7e-a82b-577f-84f6-52c510f3428f/1.1.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3340
+            }
+          ]
+        }
+      ],
+      "version": "1.1.0",
+      "updated": "2026-12-28T10:00:35.8072602Z",
+      "source": "graph",
+      "privacyUrl": "https://www.lexoris.ai/privacy",
+      "termsUrl": "https://www.lexoris.ai/terms",
+      "iconUrl": "/data/icons/P_20f79e7b-e876-2027-75af-a888a5926698.png"
+    },
+    {
       "id": "P_f53ab552-4209-aee9-b56e-b4c6f592fcfe",
       "name": "Lexplorer Swiss Legal Research",
       "publisher": "Lexplorer",
@@ -19313,6 +19418,33 @@
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_de400358-d91c-56e4-37df-fc641209ad73.png"
+    },
+    {
+      "id": "P_e9ebce50-8835-c35e-e214-b3a92845508e",
+      "name": "Meridian Pusula",
+      "publisher": "Meridian Yönetim",
+      "publisherType": "partner",
+      "shortDescription": "Customer book, follow-ups and AI reply drafts for small businesses in Outlook and Microsoft Copilot",
+      "description": "Meridian Pusula is an AI business assistant for small and medium-sized businesses. It brings your Pusula customer book, follow-ups, collections, policy renewals and AI assistants into Outlook and Microsoft 365 Copilot. In Outlook: Open an email and select Meridian Pusula. The Customer tab shows the sender's customer record (phone, follow-up date, open balance, due date and notes) and open follow-up notes, and you can add a follow-up note in one click. In the AI tab, you ask Pusula's AI assistants, 10 business coaches, Personal TuBu and My Manager about the open email. Drafts open in an Outlook reply window; you review, edit and send them yourself. In Microsoft 365 Copilot: Ask about today's…",
+      "tags": [
+        "Accounting and finance",
+        "CRM",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "pusula-mcp",
+          "displayName": "Meridian Pusula",
+          "description": "Pusula customer, collection, policy, follow-up and assistant tools.",
+          "mcpServerUrl": "https://pusula.meridianyonetim.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.2.5",
+      "updated": "2026-12-28T10:03:32.5028562Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_e9ebce50-8835-c35e-e214-b3a92845508e.png"
     },
     {
       "id": "P_793b29bb-7f10-40a9-3d9a-978d14164f75",
@@ -30476,17 +30608,17 @@
           "folder": "skills/legal-research",
           "name": "legal-research",
           "description": "Use for any tax or legal question, including VAT, income tax, capital gains tax, corporation tax, inheritance tax, stamp duty, tax treaties, legislation, case law and official guidance such as tax authority manuals, even when the user does not mention Solved. Researches the question with the Solved Tax & Legal tools and answers with inline, linked citations.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/69ca900e-95f2-4a20-a24e-395d9324f6e0/476fd573-bbc6-58b6-b3ef-d2f65c933b4e/1.3.0",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/69ca900e-95f2-4a20-a24e-395d9324f6e0/476fd573-bbc6-58b6-b3ef-d2f65c933b4e/1.4.2",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 11735
+              "size": 12329
             }
           ]
         }
       ],
-      "version": "1.3.0",
-      "updated": "2026-12-07T14:01:13.2685532Z",
+      "version": "1.4.2",
+      "updated": "2026-12-28T10:03:20.0936345Z",
       "source": "graph",
       "privacyUrl": "https://solved.legal/privacy",
       "termsUrl": "https://solved.legal/terms-of-service",
@@ -33686,6 +33818,45 @@
       "iconUrl": "/data/icons/P_e5fed661-5316-af62-711d-5e5c44d21a64.png"
     },
     {
+      "id": "P_0509bf12-934a-0a54-54c9-3ad54391b11f",
+      "name": "Virto Charts Plus",
+      "publisher": "VirtoSoftware EU",
+      "publisherType": "partner",
+      "shortDescription": "Charts and dashboards of your SharePoint lists in Microsoft Teams",
+      "description": "Charts and dashboards of your SharePoint lists, in Microsoft Teams Virto Charts turns SharePoint lists into charts and dashboards for teams that track work, issues, requests or deals in lists and want to see where things stand without exporting to Excel. Key benefits A dashboard per list or team: status and workload by person, charts by any column, KPI tiles with targets, completion, burndown, lead time, cumulative flow, throughput, cycle time and aging. Several lists in one chart set: combine lists of one or more sites with the same columns, and filter the set by a list view or by conditions. History and reports: keep daily snapshots for burndown and flow charts, and send a chart set as an…",
+      "tags": [
+        "Data analytics",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "virtoCharts",
+          "displayName": "Virto Charts Plus",
+          "description": "Reads Virto Charts chart sets (dashboards of SharePoint lists): what their charts show now, the lists and columns of a site, and drafts new chart sets that the user opens and saves in Virto Charts.",
+          "mcpServerUrl": "https://charts-app.virtosoftware.com/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/virto-charts",
+          "name": "virto-charts",
+          "description": "Explain Virto Charts chart sets (dashboards of SharePoint lists) with their current numbers, and draft new chart sets on a list that the user opens and saves in Virto Charts. Use with the Virto Charts tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/34620d01-025f-43c6-87ef-797d20bfc5b8/557bec6d-6c63-5e05-bf36-d9df9f614c59/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4066
+            }
+          ]
+        }
+      ],
+      "version": "1.0.6",
+      "updated": "2026-12-28T10:02:03.8309699Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_0509bf12-934a-0a54-54c9-3ad54391b11f.png"
+    },
+    {
       "id": "P_f05a1472-3988-fafe-447c-faf290bf440a",
       "name": "Virto Forms",
       "publisher": "VirtoSoftware EU",
@@ -33723,6 +33894,46 @@
       "updated": "2026-12-25T08:00:25.5489767Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_f05a1472-3988-fafe-447c-faf290bf440a.png"
+    },
+    {
+      "id": "P_a537fff1-184c-43d1-576e-0dcb59c8bbb2",
+      "name": "Virto Kanban",
+      "publisher": "Virtosoftware",
+      "publisherType": "partner",
+      "shortDescription": "Kanban boards on your SharePoint lists, as a tab in channels, chats and meetings",
+      "description": "Kanban boards for every team, on your SharePoint lists Virto Kanban brings Kanban boards into Microsoft Teams. Add a board as a tab in a channel, a group chat or a meeting, and the team plans tasks where it already talks, on the desktop, on the web and on mobile. Every card is an item in your SharePoint list, with your columns and permissions, so tasks are not copied anywhere else. Key benefits A board in one step. Quick Board creates the SharePoint list and its fields for you. You can also start from a template or combine existing task lists from one site collection on one board. See where work is stuck. Set a work-in-progress limit for each column, and group cards into swimlanes by…",
+      "tags": [
+        "Collaboration",
+        "Productivity",
+        "Project management"
+      ],
+      "connectors": [
+        {
+          "id": "virtoKanban",
+          "displayName": "Virto Kanban",
+          "description": "Reads Virto Kanban Board boards and tasks on SharePoint lists (summaries, overdue tasks, workload, task details) and, after the user agrees, changes tasks, adds comments and creates tasks, also several at once from a meeting, an e-mail or a document.",
+          "mcpServerUrl": "https://kanban-app.virtosoftware.com/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/virto-kanban",
+          "name": "virto-kanban",
+          "description": "Answer questions about Virto Kanban Board boards and tasks on SharePoint lists (summaries, overdue, workload, task details) and, after the user agrees, change tasks, add comments and create tasks from meetings, e-mails and documents. Use with the Virto Kanban Board tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/8208C47D-6B4B-4A2E-AC5A-AAB374AE4357/d1d6dd45-f5ff-563f-9e04-1eb3fd5f2213/2.0.13",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5252
+            }
+          ]
+        }
+      ],
+      "version": "2.0.13",
+      "updated": "2026-12-28T10:01:49.3198835Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_a537fff1-184c-43d1-576e-0dcb59c8bbb2.png"
     },
     {
       "id": "P_a2bb1e67-ff1d-9590-7d09-87529e3ecf1e",
@@ -35156,6 +35367,33 @@
       "updated": "2026-12-23T16:03:32.3070984Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_6550c9cc-7d24-d4d0-9153-adfd881f64dd.png"
+    },
+    {
+      "id": "P_6423d5b0-227a-de4e-292c-1b4745be59db",
+      "name": "WorldWeather Live",
+      "publisher": "Wellbian Labs",
+      "publisherType": "partner",
+      "shortDescription": "Compare weather at 5.52M+ named locations across 248 countries and territories with station reports.",
+      "description": "WorldWeather Live helps field coordinators and logistics teams check conditions near work sites in Microsoft 365 Copilot through a configured agent connector. Search 5,522,257 named locations in 248 countries and territories, from cities to villages, or provide public coordinates. Nearby locations can share a weather grid cell. Before dispatching a crew, ask Copilot to compare the estimate near Seoul City Hall with nearby station readings. Show each source, time, distance and temperature difference. Check for precipitation evidence and air quality where available, then flag missing or delayed readings. The website offers daily forecast benchmarks at 288 verification sites with model errors…",
+      "tags": [
+        "Data analytics",
+        "Maps",
+        "News and weather"
+      ],
+      "connectors": [
+        {
+          "id": "worldweatherlive",
+          "displayName": "WorldWeather Live",
+          "description": "Compare current conditions and nearby station reports.",
+          "mcpServerUrl": "https://worldweatherlive.io/mcp",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.4",
+      "updated": "2026-12-28T10:03:42.5007746Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_6423d5b0-227a-de4e-292c-1b4745be59db.png"
     },
     {
       "id": "P_5641c644-ee5f-2ccb-09f0-bc7157d4e62b",

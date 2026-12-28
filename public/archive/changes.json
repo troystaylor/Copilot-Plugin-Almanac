@@ -818,5 +818,80 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-28",
+    "added": [
+      {
+        "name": "G Signals",
+        "publisher": "Altic LLC",
+        "slug": "g-signals",
+        "summary": "Ask about your Google Ads, GA4 and Search Console data in plain language, right inside Microsoft 365"
+      },
+      {
+        "name": "Lexoris IQ",
+        "publisher": "Inovitus9",
+        "slug": "lexoris-iq",
+        "summary": "Research law, review contracts and search your Lexoris matters in Microsoft 365 Copilot and Teams."
+      },
+      {
+        "name": "Meridian Pusula",
+        "publisher": "Meridian Yönetim",
+        "slug": "meridian-pusula",
+        "summary": "Customer book, follow-ups and AI reply drafts for small businesses in Outlook and Microsoft Copilot"
+      },
+      {
+        "name": "Virto Charts Plus",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-charts-plus",
+        "summary": "Charts and dashboards of your SharePoint lists in Microsoft Teams"
+      },
+      {
+        "name": "Virto Kanban",
+        "publisher": "Virtosoftware",
+        "slug": "virto-kanban",
+        "summary": "Kanban boards on your SharePoint lists, as a tab in channels, chats and meetings"
+      },
+      {
+        "name": "WorldWeather Live",
+        "publisher": "Wellbian Labs",
+        "slug": "worldweather-live",
+        "summary": "Compare weather at 5.52M+ named locations across 248 countries and territories with station reports."
+      }
+    ],
+    "updated": [
+      {
+        "name": "FlowStudio MCP",
+        "publisher": "Flow Studio Solutions",
+        "slug": "flowstudio-mcp",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/03/2026 to 12/28/2026)"
+        ]
+      },
+      {
+        "name": "Klardaten DATEV-Connector",
+        "publisher": "Klardaten GmbH",
+        "slug": "klardaten-datev-connector",
+        "reasons": [
+          "version 1.0.608 to 1.0.665"
+        ]
+      },
+      {
+        "name": "Solved Tax & Legal",
+        "publisher": "Solved Technologies Ltd",
+        "slug": "solved-tax-legal",
+        "reasons": [
+          "version 1.3.0 to 1.4.2",
+          "skill text changed (legal-research)"
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "name": "Gamma for Copilot",
+        "publisher": "Microsoft Corporation",
+        "slug": "gamma-for-copilot"
+      }
+    ]
   }
 ]
