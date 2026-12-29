@@ -893,5 +893,106 @@
         "slug": "gamma-for-copilot"
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "added": [
+      {
+        "name": "EasyTerritory MCP",
+        "publisher": "EasyTerritory",
+        "slug": "easyterritory-mcp",
+        "summary": "Build territories, geocode, plan a route, and schedule visits."
+      },
+      {
+        "name": "Loopio Agent",
+        "publisher": "Loopio",
+        "slug": "loopio-agent",
+        "summary": "Answer RFPs and questionnaires in Copilot with trusted, governed content"
+      },
+      {
+        "name": "Loopio EU Agent",
+        "publisher": "Loopio",
+        "slug": "loopio-eu-agent",
+        "summary": "Answer RFPs and questionnaires in Copilot with trusted, governed content"
+      },
+      {
+        "name": "Supersecret",
+        "publisher": "Supersecret",
+        "slug": "supersecret",
+        "summary": "Build internal web apps in Microsoft Copilot by describing what your team needs."
+      },
+      {
+        "name": "Virto Shared Calendar",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-shared-calendar",
+        "summary": "Free team and channel calendar for shifts, PTO, projects and events"
+      },
+      {
+        "name": "Wellness Project - Fitness AI",
+        "publisher": "Wellness Project",
+        "slug": "wellness-project-fitness-ai",
+        "summary": "AI fitness coach with a workout tracker, calorie counter and sleep tracker."
+      },
+      {
+        "name": "Wirespeed MCP",
+        "publisher": "Wirespeed Security",
+        "slug": "wirespeed-mcp",
+        "summary": "Investigate Wirespeed cases, detections, assets and events in Copilot."
+      }
+    ],
+    "updated": [
+      {
+        "name": "Darwinbox Super Agent",
+        "publisher": "Darwinbox Digital Solutions Private Limited",
+        "slug": "darwinbox-super-agent",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/01/2026 to 12/29/2026)"
+        ]
+      },
+      {
+        "name": "IRBANK Connect",
+        "publisher": "IRBANK Inc.",
+        "slug": "irbank-connect",
+        "reasons": [
+          "version 1.0.3 to 1.0.4"
+        ]
+      },
+      {
+        "name": "LedgerHand for QuickBooks",
+        "publisher": "LedgerHand",
+        "slug": "ledgerhand-for-quickbooks",
+        "reasons": [
+          "version 1.2.0 to 1.2.1",
+          "skill text changed (ledgerhand)"
+        ]
+      },
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/26/2026 to 12/29/2026)"
+        ]
+      },
+      {
+        "name": "Virto Calendar Pro",
+        "publisher": "Virtosoftware",
+        "slug": "virto-calendar-pro",
+        "reasons": [
+          "version 1.0.14 to 1.0.16",
+          "skill text changed (virto-calendar)"
+        ]
+      },
+      {
+        "name": "Virto Forms",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-forms",
+        "reasons": [
+          "version 2.2.8 to 2.2.10",
+          "skill text changed (virto-forms)"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]

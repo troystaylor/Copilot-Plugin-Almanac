@@ -1,14 +1,13 @@
 {
-  "generatedAt": "2026-12-28T11:02:35.490Z",
+  "generatedAt": "2026-12-29T11:02:20.514Z",
   "days": 30,
   "top": [],
   "order": [
+    "salesforce",
+    "power-platform-admin-preview",
     "aws-to-azure",
     "microsoft-power-bi-authoring",
     "sellforte-mcp",
-    "salesforce",
-    "power-platform-admin-preview",
-    "pubmed",
     "trial-commander",
     "legalcode",
     "shopify",
@@ -23,6 +22,8 @@
     "pg-aiguide",
     "capital-markets-for-cowork",
     "docusign-mcp",
-    "microsoft-learn"
+    "microsoft-learn",
+    "discern",
+    "pubmed"
   ]
 }

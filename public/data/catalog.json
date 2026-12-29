@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:02:34.276Z",
+  "generatedAt": "2026-12-29T11:02:18.124Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -6833,7 +6833,7 @@
       ],
       "skills": [],
       "version": "1.0.2",
-      "updated": "2026-12-01T05:08:04.0543545Z",
+      "updated": "2026-12-29T00:00:57.3654492Z",
       "source": "graph",
       "privacyUrl": "https://darwinbox.com/privacy-policy",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
@@ -8454,6 +8454,106 @@
       "updated": "2026-12-23T14:00:53.5113638Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_5978537c-9312-2e50-37ba-c1ee3588f8b7.png"
+    },
+    {
+      "id": "P_26330d4c-34ba-dc51-d441-7bd1587fb9c1",
+      "name": "EasyTerritory MCP",
+      "publisher": "EasyTerritory",
+      "publisherType": "partner",
+      "shortDescription": "Build territories, geocode, plan a route, and schedule visits.",
+      "description": "Sales and service teams use this app to balance the areas their people cover, look up ZIP and postal areas, and place addresses on a map. Plan the driving order for one day's stops, schedule which day a visit happens, and draw a drive-time area. An EasyTerritory account is required. That account can open a map, edit territories, and write territory results back to Dynamics 365 accounts. A reviewed 14-day free trial is available. Sign up Get started Contact us Help",
+      "tags": [
+        "Maps",
+        "Productivity",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "easyterritory-mcp",
+          "displayName": "EasyTerritory",
+          "description": "Build and balance territories, look up areas, geocode addresses, plan a day's route, schedule visits, and draw drive-time areas.",
+          "mcpServerUrl": "https://mcp.easyterritory.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/choose-workflow",
+          "name": "choose-workflow",
+          "description": "Choose the one EasyTerritory tool for a territory request. Use when the\nuser wants to build, balance, edit, route, schedule, import, or otherwise\nact on territories and the request is not only a lookup, a geocode, or a\ndrive-time area.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9176a0c1-d37c-4f55-b8b9-a058ee15bb3d/a8efe973-94e9-5ec9-b6cf-2e2c1d7c015b/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2104
+            }
+          ]
+        },
+        {
+          "folder": "skills/drive-time-areas",
+          "name": "drive-time-areas",
+          "description": "Draw the area someone can drive in a given number of minutes. Use when the\nuser asks for a drive-time area, a service area, a catchment, or an isochrone.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9176a0c1-d37c-4f55-b8b9-a058ee15bb3d/997507c8-3955-521a-96ee-7022954114e6/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1595
+            }
+          ]
+        },
+        {
+          "folder": "skills/geocoding",
+          "name": "geocoding",
+          "description": "Turn addresses into coordinates. Use when the user asks to geocode, locate\nan address, or check which rows in a spreadsheet can be placed on a map.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9176a0c1-d37c-4f55-b8b9-a058ee15bb3d/e2216e2a-ffb0-599b-bee6-34becb8d3a06/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1501
+            }
+          ]
+        },
+        {
+          "folder": "skills/routing",
+          "name": "routing",
+          "description": "Order one day's stops and return the road time. Use when the user asks for\na route, the best driving order, road distance, or tomorrow's run.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9176a0c1-d37c-4f55-b8b9-a058ee15bb3d/c3d8b6ab-6990-59fb-b851-b5742c570b55/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1715
+            }
+          ]
+        },
+        {
+          "folder": "skills/scheduling",
+          "name": "scheduling",
+          "description": "Decide which day each visit happens. Use when the user asks to schedule\nvisits, build a week, or pack stops into a daily capacity.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9176a0c1-d37c-4f55-b8b9-a058ee15bb3d/e4660b1d-34e9-5766-a1f3-edf572cc241d/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1349
+            }
+          ]
+        },
+        {
+          "folder": "skills/territory-lookup",
+          "name": "territory-lookup",
+          "description": "Look up ZIP codes, postal areas, and which accounts fall inside a territory.\nUse when the user asks which ZIPs are in a state, what id a postal area uses,\nor which points sit inside a territory or a drive-time area.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9176a0c1-d37c-4f55-b8b9-a058ee15bb3d/77ae4724-2b10-510c-b604-e53eb6d0761a/1.0.6",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1267
+            }
+          ]
+        }
+      ],
+      "version": "1.0.6",
+      "updated": "2026-12-29T00:00:47.2827962Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_26330d4c-34ba-dc51-d441-7bd1587fb9c1.png"
     },
     {
       "id": "P_308cddeb-cc48-828d-feea-f69a222593d0",
@@ -15297,8 +15397,8 @@
         }
       ],
       "skills": [],
-      "version": "1.0.3",
-      "updated": "2026-12-18T16:00:46.8518451Z",
+      "version": "1.0.4",
+      "updated": "2026-12-29T10:00:39.5964235Z",
       "source": "graph"
     },
     {
@@ -16937,18 +17037,18 @@
         {
           "folder": "skills/ledgerhand",
           "name": "ledgerhand",
-          "description": "How to work in QuickBooks Online through LedgerHand: choosing the company, following its saved notes and playbooks, finding the right tool, making changes safely and reconciling accounts. Read it before the first LedgerHand tool call in a conversation, for any QuickBooks question, report, entry or change.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/e38364d0-47dd-4e80-a6e9-49b973e860d9/d39b6c0e-5e87-5c20-8f9e-ac9a821243b1/1.2.0",
+          "description": "How to work in the user's QuickBooks Online companies through LedgerHand: choosing the company, following its saved notes and playbooks, finding the right tool, making changes safely and reconciling accounts. Read it before the first LedgerHand tool call in a conversation and for any request about the user's connected QuickBooks Online books, such as reports, unpaid bills, overdue invoices, entries, changes or reconciliations.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/e38364d0-47dd-4e80-a6e9-49b973e860d9/d39b6c0e-5e87-5c20-8f9e-ac9a821243b1/1.2.1",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 4043
+              "size": 5434
             }
           ]
         }
       ],
-      "version": "1.2.0",
-      "updated": "2026-12-26T00:00:27.4534975Z",
+      "version": "1.2.1",
+      "updated": "2026-12-28T14:00:37.4044693Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_d3553f02-e5c1-9105-b104-934c52cc2a25.png"
     },
@@ -18336,6 +18436,58 @@
       "updated": "2026-12-24T19:00:19.5229622Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_89eb81a0-602d-2258-e3ec-d1ef580e5a22.png"
+    },
+    {
+      "id": "P_f7dd1b76-b7dd-fd69-2d8a-05af9d2e9a69",
+      "name": "Loopio Agent",
+      "publisher": "Loopio",
+      "publisherType": "partner",
+      "shortDescription": "Answer RFPs and questionnaires in Copilot with trusted, governed content",
+      "description": "Connect Microsoft 365 Copilot to Loopio, the AI-powered RFP and proposal response platform. Securely access and manage your content Library, and coordinate and respond to Projects with Copilot. Effortless Evaluations: Deploy the knowledge to your team's hands. Easily find approved answers using content your team already trusts. Faster Responses: Respond to entire RFPs, security questionnaires, and DDQs faster by responding using approved content, track progress, and review results, with visibility into the content sources answers are drawn from. Always Up to Date: Keep your Library current without leaving Copilot. Add new entries and update existing ones as your products, policies, and…",
+      "tags": [
+        "Content management",
+        "Sales and marketing",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "loopio-agent",
+          "displayName": "Loopio Agent",
+          "description": "Search the Loopio Library, work with projects and entries, and generate answers from approved content.",
+          "mcpServerUrl": "https://mcp-server.loopio.com/v1/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-28T15:01:08.6860266Z",
+      "source": "graph"
+    },
+    {
+      "id": "P_2ff46a3d-8a90-c502-4f2a-36a2ffc154dc",
+      "name": "Loopio EU Agent",
+      "publisher": "Loopio",
+      "publisherType": "partner",
+      "shortDescription": "Answer RFPs and questionnaires in Copilot with trusted, governed content",
+      "description": "This app only works for the Loopio European Data Center. Connect Microsoft 365 Copilot to Loopio, the AI-powered RFP and proposal response platform. Securely access and manage your content Library, and coordinate and respond to Projects with Copilot. Effortless Evaluations: Deploy the knowledge to your team's hands. Easily find approved answers using content your team already trusts. Faster Responses: Respond to entire RFPs, security questionnaires, and DDQs faster by responding using approved content, track progress, and review results, with visibility into the content sources answers are drawn from. Always Up to Date: Keep your Library current without leaving Copilot. Add new entries and…",
+      "tags": [
+        "Content management",
+        "Sales and marketing",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "loopio-eu-agent",
+          "displayName": "Loopio EU Agent",
+          "description": "Search the Loopio Library, work with projects and entries, and generate answers from approved content.",
+          "mcpServerUrl": "https://mcp-server.eu.loopio.com/v1/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-28T15:01:24.8888624Z",
+      "source": "graph"
     },
     {
       "id": "P_f60b3c23-dd0c-a0d5-7caa-c7aeb60d8167",
@@ -26837,7 +26989,7 @@
         }
       ],
       "version": "70.26348.37",
-      "updated": "2026-12-26T03:45:49.8364613Z",
+      "updated": "2026-12-29T06:45:33.6364461Z",
       "source": "graph",
       "privacyUrl": "https://go.microsoft.com/fwlink/p/?linkid=521839",
       "termsUrl": "https://www.microsoft.com/licensing/terms",
@@ -31476,6 +31628,106 @@
       "iconUrl": "/data/icons/P_482b5243-c377-5a5d-d187-63349eb2d106.png"
     },
     {
+      "id": "P_ff7c6d6e-fa11-1f9d-5776-ac99d6020cdc",
+      "name": "Supersecret",
+      "publisher": "Supersecret",
+      "publisherType": "partner",
+      "shortDescription": "Build internal web apps in Microsoft Copilot by describing what your team needs.",
+      "description": "Supersecret helps people without technical skills turn an idea into a working internal app, such as a tracker, calculator, checklist or dashboard. Describe what your team needs in Microsoft Copilot. Supersecret builds the app in your company's workspace, using your workspace's design standards. You get a link you can open and share with colleagues. You can also: See your apps and check their status Change an existing app and preview the change before it goes live Review an app's release history For IT teams: apps open behind your company sign-in. IT approves sharing and outside connections, and has an audit log. What you need: a Supersecret account and workspace. The connection uses the…",
+      "tags": [
+        "Collaboration",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "supersecret",
+          "displayName": "Supersecret",
+          "description": "Lists, builds, changes and publishes the apps in your Supersecret workspace, with the permissions of the account you sign in with.",
+          "mcpServerUrl": "https://platform.supersecret.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/app-design",
+          "name": "app-design",
+          "description": "Apply workspace branding, layout patterns and accessibility checks when creating or changing a visible Supersecret interface. Consult the company guide for questions about workspace design standards.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/09ec8b16-02d5-4786-a9a2-281e6ebe9c91/10f5ef1e-eb39-5548-9e7a-4aba889c6afb/1.4.9",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 14859
+            },
+            {
+              "path": "files/references/accessibility.md",
+              "size": 6630
+            },
+            {
+              "path": "files/references/app-notes.md",
+              "size": 2392
+            },
+            {
+              "path": "files/references/imagine.md",
+              "size": 6583
+            },
+            {
+              "path": "files/references/patterns.md",
+              "size": 3699
+            },
+            {
+              "path": "files/references/taste.md",
+              "size": 5149
+            },
+            {
+              "path": "files/references/visual-loop.md",
+              "size": 4066
+            }
+          ]
+        },
+        {
+          "folder": "skills/get-started",
+          "name": "get-started",
+          "description": "Orient someone who just connected Supersecret, list their available apps, or suggest a first app for their team. A specific request to create or change an app goes directly to the corresponding skill.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/09ec8b16-02d5-4786-a9a2-281e6ebe9c91/4d6ddcea-f5c9-53a0-bdb5-9d94a8460de5/1.4.9",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1569
+            }
+          ]
+        },
+        {
+          "folder": "skills/improve-an-app",
+          "name": "improve-an-app",
+          "description": "Inspect, fix, or extend an existing Supersecret app. Use for requests about usage, release history, feedback, previews, or a change to an app someone already runs.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/09ec8b16-02d5-4786-a9a2-281e6ebe9c91/d47b1353-f22c-5e6e-8d65-d5b555aca858/1.4.9",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3307
+            }
+          ]
+        },
+        {
+          "folder": "skills/make-an-app",
+          "name": "make-an-app",
+          "description": "Build a new internal app in a connected Supersecret workspace, such as a tracker, poll, calculator, checklist, or app based on an attached spreadsheet. Also use it when someone describes, in any words, something their team keeps doing, forgetting or arguing about and wants \"something\" or \"a thing\" for it that they will use again. They mean an app they can open and share, not a list or a text in the chat, also when nothing needs saving. Use improve-an-app for changes to an existing app.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/09ec8b16-02d5-4786-a9a2-281e6ebe9c91/bcc0a83a-d8c3-5091-ab1f-4e97af8f35ae/1.4.9",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 6354
+            }
+          ]
+        }
+      ],
+      "version": "1.4.9",
+      "updated": "2026-12-28T23:00:22.1453815Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_ff7c6d6e-fa11-1f9d-5776-ac99d6020cdc.png"
+    },
+    {
       "id": "P_02d0769b-6410-f203-8a38-ab7572749860",
       "name": "SwitchWize Rates",
       "publisher": "SwitchWize",
@@ -33802,18 +34054,18 @@
         {
           "folder": "skills/virto-calendar",
           "name": "virto-calendar",
-          "description": "Answer questions about Virto Calendar calendars in Microsoft 365 (events of SharePoint lists, Outlook, group, Google and internet calendars; free time and overlaps; event details; who is out). Use with the Virto Calendar tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.14",
+          "description": "Answer questions about Virto Calendar calendars in Microsoft 365 (events of SharePoint lists, Outlook, group, Google and internet calendars; free time and overlaps; event details; who is out) and how-to questions about Virto Calendar. Use with the Virto Calendar tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.16",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 4570
+              "size": 5320
             }
           ]
         }
       ],
-      "version": "1.0.14",
-      "updated": "2026-12-24T17:00:29.7474283Z",
+      "version": "1.0.16",
+      "updated": "2026-12-28T15:00:20.3207788Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_e5fed661-5316-af62-711d-5e5c44d21a64.png"
     },
@@ -33881,17 +34133,17 @@
           "folder": "skills/virto-forms",
           "name": "virto-forms",
           "description": "Make or change SharePoint list form layouts in Virto Forms Designer: new forms from a description, sections, columns, show/hide/required rules, validation, default values and formulas. Use with the Virto Forms Designer tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/19fdcdfa-19e4-4d0c-8ac9-4b35526ad3e5/c14e49ae-352b-5788-a5ff-1adce4ec11ee/2.2.8",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/19fdcdfa-19e4-4d0c-8ac9-4b35526ad3e5/c14e49ae-352b-5788-a5ff-1adce4ec11ee/2.2.10",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 8264
+              "size": 7031
             }
           ]
         }
       ],
-      "version": "2.2.8",
-      "updated": "2026-12-25T08:00:25.5489767Z",
+      "version": "2.2.10",
+      "updated": "2026-12-28T15:00:45.5416512Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_f05a1472-3988-fafe-447c-faf290bf440a.png"
     },
@@ -33934,6 +34186,46 @@
       "updated": "2026-12-28T10:01:49.3198835Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_a537fff1-184c-43d1-576e-0dcb59c8bbb2.png"
+    },
+    {
+      "id": "P_c8fa9615-0b0a-7cc7-36d4-7c2db1876e20",
+      "name": "Virto Shared Calendar",
+      "publisher": "VirtoSoftware EU",
+      "publisherType": "partner",
+      "shortDescription": "Free team and channel calendar for shifts, PTO, projects and events",
+      "description": "Virto Shared Calendar gives a team or a project one calendar that everyone can see. Add it as a tab to a Microsoft Teams channel, or open it in the browser as a web app. Plan shifts, PTO and vacations, deadlines and events in one place, apart from personal calendars. It also opens in Outlook. Key benefits A calendar for every team and channel. Add Virto Shared Calendar to a channel in Teams on desktop or mobile, or use it on the web. Color tags you read at a glance. Tag events as a shift, PTO, a deadline or a meeting and give each tag its own color. Subscribe to internet calendars by iCal or ICS link, such as public holidays, and see them next to your own events. Sharing beyond your…",
+      "tags": [
+        "Collaboration",
+        "Productivity",
+        "Project management"
+      ],
+      "connectors": [
+        {
+          "id": "virtoSharedCalendar",
+          "displayName": "Virto Shared Calendar",
+          "description": "Reads the calendars a team shares in Virto Shared Calendar and creates, changes and deletes their events; searches the product's documentation.",
+          "mcpServerUrl": "https://teams-calendar.app/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/virto-shared-calendar",
+          "name": "virto-shared-calendar",
+          "description": "Read and change the calendars a team shares in Virto Shared Calendar (teams-calendar.app, Microsoft Teams): events of a period, new, recurring and several events, and how-to questions about the app. Use with the Virto Shared Calendar tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/d02fa1c7-ef98-459f-ac0c-a12cf3b1819c/1b899f76-1bc7-548f-94de-52968cfa970e/1.0.11",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5019
+            }
+          ]
+        }
+      ],
+      "version": "1.0.11",
+      "updated": "2026-12-29T08:00:34.1519724Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_c8fa9615-0b0a-7cc7-36d4-7c2db1876e20.png"
     },
     {
       "id": "P_a2bb1e67-ff1d-9590-7d09-87529e3ecf1e",
@@ -34545,6 +34837,32 @@
       "iconUrl": "/data/icons/P_846009c9-700e-5eaa-67d7-6a19ad92e6a2.png"
     },
     {
+      "id": "P_302f99ac-73e4-b57c-9afc-34a84c866367",
+      "name": "Wellness Project - Fitness AI",
+      "publisher": "Wellness Project",
+      "publisherType": "partner",
+      "shortDescription": "AI fitness coach with a workout tracker, calorie counter and sleep tracker.",
+      "description": "Your all-in-one AI health and fitness coach. Connect your workouts, nutrition, sleep, recovery and wearable data to get personalized insights based on your actual history. Log meals in seconds, track strength progression, analyze sleep quality and discover how your daily habits affect your performance. Ask Microsoft 365 Copilot about your progress How has my bench press changed over the last three months? How often did I hit my protein goal this week? How did my sleep and resting heart rate compare with my usual baseline? Log a workout or meal in chat Try “Log three sets of eight squats at 135 lb” or “Add a chicken burrito bowl to my lunch.” The Wellness Project agent can read and update…",
+      "tags": [
+        "Data analytics",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "wellnessProjectReadOnly",
+          "displayName": "Wellness Project",
+          "description": "Read your own Wellness Project training, nutrition, sleep, activity, recovery, body measurements, and goals from connected devices and logged entries. Read-only: does not create or change records.",
+          "mcpServerUrl": "https://wellnessproject.ai/api/mcp/read-only",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "2.0.0",
+      "updated": "2026-12-28T21:00:33.4721824Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_302f99ac-73e4-b57c-9afc-34a84c866367.png"
+    },
+    {
       "id": "P_64a5e710-c3c0-d319-53ca-06d99bf03723",
       "name": "WEM Price Compare",
       "publisher": "WEM3",
@@ -34717,6 +35035,32 @@
       "privacyUrl": "https://privacy.microsoft.com/en-us/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_7bcba18a-d0f3-74a9-d755-667e6985e1eb.png"
+    },
+    {
+      "id": "P_9b3239a5-652b-a9c7-847b-a9d0bf56767b",
+      "name": "Wirespeed MCP",
+      "publisher": "Wirespeed Security",
+      "publisherType": "partner",
+      "shortDescription": "Investigate Wirespeed cases, detections, assets and events in Copilot.",
+      "description": "Connect Microsoft 365 Copilot to Wirespeed, the managed detection and response platform, to investigate security activity in plain language. Ask Copilot to summarize a case timeline and action plan, explain a detection, find the assets and users involved in recent detections, or search the security events Wirespeed collects from your integrations. Works in Microsoft 365 Copilot Chat, through the Wirespeed MCP agent, and in Copilot Cowork, through the Wirespeed MCP connector. Each user signs in with their own Wirespeed account. Wirespeed checks that account's current team access on every request, so Copilot only sees the teams and data the user can already see in Wirespeed. Requirements and…",
+      "tags": [
+        "Data analytics",
+        "IT admin"
+      ],
+      "connectors": [
+        {
+          "id": "wirespeed-mcp",
+          "displayName": "Wirespeed MCP",
+          "description": "Investigate Wirespeed cases, detections, assets, groups, integrations and security events for the teams the signed-in user can access. Use it when the user asks about Wirespeed cases (for example WSPD-23), detections (for example DTN-12), assets, users, log sources or security events.",
+          "mcpServerUrl": "https://api.wirespeed.co/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.3",
+      "updated": "2026-12-29T08:00:22.1207689Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_9b3239a5-652b-a9c7-847b-a9d0bf56767b.png"
     },
     {
       "id": "P_07d26519-01f2-6ea1-db79-51999b0c9359",
