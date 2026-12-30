@@ -994,5 +994,132 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-30",
+    "added": [
+      {
+        "name": "BizTalk to Azure Integration Services Modernization",
+        "publisher": "Office Solution AI Labs",
+        "slug": "biztalk-to-azure-integration-services-modernization",
+        "summary": "Modernize BizTalk orchestrations, maps & EDI to Azure Integration Services."
+      },
+      {
+        "name": "Fynd",
+        "publisher": "Fynd",
+        "slug": "fynd",
+        "summary": "Search, read and cite the primary sources of Dutch law, linked by article."
+      },
+      {
+        "name": "IMPACD",
+        "publisher": "IMPACD LLC",
+        "slug": "impacd",
+        "summary": "Work your sales pipeline, contacts and follow-ups in plain words."
+      },
+      {
+        "name": "PeerSpot",
+        "publisher": "PeerSpot Ltd",
+        "slug": "peerspot",
+        "summary": "Real user reviews, rankings and comparisons of B2B software products."
+      },
+      {
+        "name": "Responsive",
+        "publisher": "Responsive",
+        "slug": "responsive",
+        "summary": "Find content, manage projects, and draft responses."
+      },
+      {
+        "name": "Rootly AI",
+        "publisher": "Rootly Inc",
+        "slug": "rootly-ai",
+        "summary": "Incident response in Microsoft Teams and Microsoft 365 Copilot."
+      },
+      {
+        "name": "Ryze AI",
+        "publisher": "Ryze AI",
+        "slug": "ryze-ai",
+        "summary": "Audit and manage Google and Meta ads, and check SEO and analytics data."
+      },
+      {
+        "name": "VoltView",
+        "publisher": "VoltView",
+        "slug": "voltview",
+        "summary": "Compare energy use, bills and tariffs across your buildings with VoltView."
+      },
+      {
+        "name": "Workshop (EU)",
+        "publisher": "Workshop Software, Inc.",
+        "slug": "workshop-eu",
+        "summary": "Ask Microsoft 365 Copilot about EU-region Workshop email performance and drafts"
+      }
+    ],
+    "updated": [
+      {
+        "name": "13F.ai",
+        "publisher": "13F.AI LLC",
+        "slug": "13f-ai",
+        "reasons": [
+          "version 1.7.0 to 1.10.0"
+        ]
+      },
+      {
+        "name": "Daloopa MCP",
+        "publisher": "Daloopa",
+        "slug": "daloopa-mcp",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/26/2026 to 12/29/2026)"
+        ]
+      },
+      {
+        "name": "Moby for Copilot",
+        "publisher": "Moby Analytics",
+        "slug": "moby-for-copilot",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/23/2026 to 12/29/2026)"
+        ]
+      },
+      {
+        "name": "Omniteam",
+        "publisher": "Omniteam.ai",
+        "slug": "omniteam",
+        "reasons": [
+          "version 1.0.2 to 1.0.3"
+        ]
+      },
+      {
+        "name": "Phenom People",
+        "publisher": "Phenom People, Inc",
+        "slug": "phenom-people",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/09/2026 to 12/29/2026)"
+        ]
+      },
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/29/2026 to 12/30/2026)"
+        ]
+      },
+      {
+        "name": "Virto Calendar Pro",
+        "publisher": "Virtosoftware",
+        "slug": "virto-calendar-pro",
+        "reasons": [
+          "version 1.0.16 to 1.0.17",
+          "skill text changed (virto-calendar)"
+        ]
+      },
+      {
+        "name": "Wordsmith AI",
+        "publisher": "Wordsmith AI",
+        "slug": "wordsmith-ai",
+        "reasons": [
+          "version 1.0.23 to 1.0.24"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:02:18.124Z",
+  "generatedAt": "2026-12-30T11:03:01.613Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -7,7 +7,7 @@
       "publisher": "13F.AI LLC",
       "publisherType": "partner",
       "shortDescription": "Insider trades, Congress trades and 13F fund holdings from public filings.",
-      "description": "13F.ai gives Microsoft 365 Copilot the public filings that investors read: trades by members of Congress under the STOCK Act, insider trades from SEC Forms 3, 4 and 5, the quarterly 13F reports of institutional fund managers, 13D and 13G stakes, IPO registrations, deals, lobbying disclosures and federal contract awards. Ask in plain English and Copilot looks the answer up in the filings, with a link to the official source behind every row. Each person signs in to 13F.ai with their own account, so Copilot only reads what that person is entitled to. Every tool is read-only. Congress data (trades, members, bills, votes and PAC donations) is free on a Basic 13F.ai account; the other datasets…",
+      "description": "13F.ai gives Microsoft 365 Copilot the public filings that investors read: trades by members of Congress under the STOCK Act, insider trades from SEC Forms 3, 4 and 5, the quarterly 13F reports of institutional fund managers, 13D and 13G stakes, IPO registrations, deals, lobbying disclosures and federal contract awards. Ask in plain English and Copilot looks the answer up in the filings, with a link to the official source behind every row. Get started Sign up for a free account: https://13f.ai/login Get started guide: https://13f.ai/connect/copilot Help: https://13f.ai/support Contact us: support@13f.ai Each person signs in to 13F.ai with their own account, so Copilot only reads what that…",
       "tags": [
         "Accounting and finance",
         "Data analytics"
@@ -22,8 +22,8 @@
         }
       ],
       "skills": [],
-      "version": "1.7.0",
-      "updated": "2026-12-23T13:02:03.2266899Z",
+      "version": "1.10.0",
+      "updated": "2026-12-30T10:00:44.2909436Z",
       "source": "graph",
       "privacyUrl": "https://13f.ai/privacy",
       "termsUrl": "https://13f.ai/terms",
@@ -3540,6 +3540,33 @@
       "iconUrl": "/data/icons/P_580576a8-ba9c-6799-ad61-62bf7291ed26.png"
     },
     {
+      "id": "P_84fe54b5-4865-da1a-b2d0-b0227b5a9697",
+      "name": "BizTalk to Azure Integration Services Modernization",
+      "publisher": "Office Solution AI Labs",
+      "publisherType": "partner",
+      "shortDescription": "Modernize BizTalk orchestrations, maps & EDI to Azure Integration Services.",
+      "description": "BizTalk to Azure Integration Services Modernization by Office Solution AI Labs is an enterprise integration modernization Microsoft Copilot agent designed to assess, size, and plan the modernization of Microsoft BizTalk Server applications (orchestrations, receive/send ports and adapters, maps, schemas and flat files, pipelines, Business Rules Engine, MessageBox publish/subscribe, EDI / AS2, and BAM tracking) into Azure Integration Services (Logic Apps Standard, Service Bus, API Management, Event Grid, Azure Functions, and Integration Account). Supported In-Agent Capabilities: Migration Scope Inspection: Reviews automated coverage across orchestrations & workflows, adapters & ports, maps &…",
+      "tags": [
+        "Data analytics",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "biztalk-to-azure-integration-services-connector",
+          "displayName": "BizTalk to Azure Integration Services Modernization",
+          "description": "Modernize BizTalk orchestrations, maps & EDI to Azure Integration Services.",
+          "mcpServerUrl": "https://mcp.innovationalofficesolution.com/biztalk-to-azure-integration-services",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-30T07:00:12.9602461Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_84fe54b5-4865-da1a-b2d0-b0227b5a9697.png"
+    },
+    {
       "id": "P_cd541ae3-efd7-0bdc-1933-191a8ed632f5",
       "name": "Blackbaud",
       "publisher": "Blackbaud Inc",
@@ -6804,7 +6831,7 @@
         }
       ],
       "version": "1.3.7",
-      "updated": "2026-12-26T18:30:30.8563528Z",
+      "updated": "2026-12-29T23:02:08.6165888Z",
       "source": "graph",
       "privacyUrl": "https://docs.daloopa.com/docs/daloopa-privacy-and-data-collection-disclosure-for-mcp-access",
       "termsUrl": "https://daloopa.com/terms-of-use",
@@ -7767,8 +7794,6 @@
       "version": "1.0.0",
       "updated": "2026-12-01T05:15:06.641823Z",
       "source": "graph",
-      "privacyUrl": "https://www.docusign.com/privacy",
-      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_b53e6da7-9033-8896-7f03-9bfac7eb28e6.png"
     },
     {
@@ -11741,6 +11766,57 @@
       "iconUrl": "/data/icons/P_00abd633-cab3-5414-0ac6-93aa4413813d.png"
     },
     {
+      "id": "P_f0473c29-b6bb-ceee-5b6a-679bd104564d",
+      "name": "Fynd",
+      "publisher": "Fynd",
+      "publisherType": "partner",
+      "shortDescription": "Search, read and cite the primary sources of Dutch law, linked by article.",
+      "description": "Fynd opens up the primary sources of Dutch law, linked to the statutory articles they cite. It is made for lawyers, tax advisers, students and anyone who wants to check a legal answer against the source. What you can do: - Read a statutory article as it applies today, or as it read on an earlier date. - Find case law of the Dutch courts and the Court of Justice of the EU, and read the relevant grounds. For the European Court of Human Rights, Fynd gives the case details and a link to the ruling. - List every ruling that mentions a given article, with totals per court and per year. - Follow a ruling through appeal and cassation, and see which sources cite it. - Read Dutch tax treaties with…",
+      "tags": [
+        "Legal and HR",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "fynd",
+          "displayName": "Fynd",
+          "description": "Primary sources of Dutch law: legislation on any date, case law, tax treaties, policy and parliamentary documents, linked to the statutory articles they cite. Read-only.",
+          "mcpServerUrl": "https://app.fynd.nl/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/fynd",
+          "name": "fynd",
+          "description": "Gebruik bij vragen over Nederlands recht, ook eenvoudige, en als een Nederlandse of Europese bron geciteerd moet worden, ook als de gebruiker Fynd niet noemt: belastingrecht (IB, Vpb, btw, loonheffing, erf- en schenkbelasting, AWR), belastingverdragen met het MLI, het OESO-modelverdrag en de OESO-richtlijnen voor verrekenprijzen, jurisprudentie (ECLI, Hoge Raad, gerechtshof, rechtbank, Raad van State, CRvB, CBb, HvJ EU, A-G-conclusie, EHRM, EVRM), wetsartikelen (BW, Awb, Rv, Wet IB 2001, Wet Vpb 1969; ook zoals ze vroeger luidden), bestuursrecht, arbeidsrecht, sociale zekerheid, burgerlijk recht, strafrecht en vreemdelingenrecht, kennisgroepstandpunten, besluiten en kamerstukken. Fynd houdt de primaire bronnen in één database en legt vast welke wetsartikelen en uitspraken een bron noemt. Vijf tools voor alle brontypen: guide, search, browse, fetch en related. Ook bij vragen als 'welke bronnen noemen artikel X van wet Y' of 'wat doet het MLI met artikel X van het verdrag met land Y'.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6b0a7f5e-3c1d-4f0b-9a55-2e8d4c7f1b36/dac8d0cb-e0a6-5d36-b024-77201ad9fafa/1.0.9",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 40372
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 17464
+            },
+            {
+              "path": "files/references/filters.md",
+              "size": 7913
+            },
+            {
+              "path": "files/references/ids.md",
+              "size": 1434
+            }
+          ]
+        }
+      ],
+      "version": "1.0.9",
+      "updated": "2026-12-29T18:00:55.2712215Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f0473c29-b6bb-ceee-5b6a-679bd104564d.png"
+    },
+    {
       "id": "P_390a9f8d-1359-744c-b800-ada47b485dca",
       "name": "Fynsight",
       "publisher": "Fynsight",
@@ -14374,6 +14450,33 @@
       "privacyUrl": "https://imanage.com/about/privacy-notice",
       "termsUrl": "https://imanage.com/about/terms-of-service",
       "iconUrl": "/data/icons/P_40758701-850c-7ea0-aad7-e14ff46847a3.png"
+    },
+    {
+      "id": "P_22468853-3afc-ff5b-749d-47fe3568d883",
+      "name": "IMPACD",
+      "publisher": "IMPACD LLC",
+      "publisherType": "partner",
+      "shortDescription": "Work your sales pipeline, contacts and follow-ups in plain words.",
+      "description": "IMPACD is a CRM built for outside salespeople who sell services or products. This plugin connects IMPACD to Microsoft 365 Copilot, so a sales rep can work their pipeline by asking for what they need. What you can do See a pipeline summary, what is due today and which deals have gone quiet Look up contacts, facilities, companies and opportunities Log calls, meetings and site visits, and set follow-up reminders Add and update contacts, facilities and opportunities Record commission on a deal and add order lines from a product catalog Copilot reaches only the signed-in user's own IMPACD records, and opportunities a teammate shared with them. It can add and update records, but it cannot remove…",
+      "tags": [
+        "CRM",
+        "Productivity",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "impacd-crm",
+          "displayName": "IMPACD",
+          "description": "The signed-in user's IMPACD sales CRM: opportunities (deals), contacts, facilities (customer sites), companies, activities, reminders, commission, catalog products and sale sheets. Looks up, adds and updates the user's own records.",
+          "mcpServerUrl": "https://app.impacd.net/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-30T08:00:14.3074793Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_22468853-3afc-ff5b-749d-47fe3568d883.png"
     },
     {
       "id": "P_a30a4639-4829-29b8-94c9-680e73eb3802",
@@ -20046,8 +20149,6 @@
       "version": "1.0.2",
       "updated": "2026-12-01T05:41:08.8412816Z",
       "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
-      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_2fbcec16-b6bb-9d5a-887a-1a8266d24ab0.png"
     },
     {
@@ -20387,7 +20488,7 @@
         }
       ],
       "version": "1.0.35",
-      "updated": "2026-12-23T07:00:39.7627231Z",
+      "updated": "2026-12-29T23:00:45.6736007Z",
       "source": "graph",
       "privacyUrl": "https://app.mobyanalytics.com/privacy-policy",
       "termsUrl": "https://app.mobyanalytics.com/terms-of-use",
@@ -23000,26 +23101,27 @@
     },
     {
       "id": "P_a124c8af-5022-be2f-eaeb-45abdd96feda",
-      "name": "Omniteam.ai",
+      "name": "Omniteam",
       "publisher": "Omniteam.ai",
       "publisherType": "partner",
-      "shortDescription": "Hiring decision workspace: see the evidence, act with your approval",
-      "description": "Every candidate. Same criteria. One clear picture. For HR teams, recruiters and hiring managers: bring what is on record in your Omniteam.ai workspace into your Microsoft 365 Copilot conversation to prepare interviews and follow up on open points. Ask about your hiring Find the jobs, candidates, interviews and Talent Pool profiles your account can see. See, per candidate and job competency, whether the planned interview question was answered, answered in part or not asked yet, and where the evidence needs a person's review. Check whether a job's Job summary and each Candidate summary are up to date. Open the record in Omniteam.ai to check the source. Act with your approval Create or update…",
+      "shortDescription": "Ask about jobs, candidates and interviews; every change waits for your approval",
+      "description": "Every candidate. Same criteria. One clear picture. Omniteam works with Microsoft 365 Copilot. HR teams, recruiters and hiring managers: ask about your Omniteam jobs, candidates and interviews in the chat you already use. What you can do Find the jobs, candidates, interviews and Talent Pool profiles your account can see. See, per candidate and job competency, whether the planned interview question was answered, answered in part or not seen in the interviews. See where the evidence needs a person's review, and whether summaries are up to date. Open the record in Omniteam to check the source. Try asking \"Which planned questions are still open for the candidates on my newest job?\" Changes only…",
       "tags": [
-        "Legal and HR"
+        "Legal and HR",
+        "Productivity"
       ],
       "connectors": [
         {
           "id": "omniteamStoreConnector",
-          "displayName": "Omniteam.ai",
+          "displayName": "Omniteam",
           "description": "Find jobs, candidates, interviews and Talent Pool profiles in Omniteam.ai, see the evidence on record, and prepare changes that run only after you approve them. No scores, ranking or hiring recommendation; a person decides.",
           "mcpServerUrl": "https://api.omniteam.ai/mcp/standard",
           "authType": "OAuthPluginVault"
         }
       ],
       "skills": [],
-      "version": "1.0.2",
-      "updated": "2026-12-14T08:01:01.388987Z",
+      "version": "1.0.3",
+      "updated": "2026-12-29T18:01:23.9044197Z",
       "source": "graph",
       "privacyUrl": "https://omniteam.ai/en/privacy-policy",
       "termsUrl": "https://omniteam.ai/en/terms-and-conditions",
@@ -23886,6 +23988,32 @@
       "iconUrl": "/data/icons/P_db252b19-64f6-b7d7-37a0-1dacb019998d.png"
     },
     {
+      "id": "P_8d34c36c-07ba-584f-5055-b411fae286a6",
+      "name": "PeerSpot",
+      "publisher": "PeerSpot Ltd",
+      "publisherType": "partner",
+      "shortDescription": "Real user reviews, rankings and comparisons of B2B software products.",
+      "description": "PeerSpot is the review platform for enterprise technology. This app works with Microsoft Copilot Studio and Microsoft 365 Copilot, and gives your agents PeerSpot's published, verified reviews of B2B software written by real enterprise users. What your agents can do with PeerSpot: Fetch product reviews, filtered by date, country, industry, company size and job title Get a product profile: rating, review count, AI summaries of pros, cons and pricing, awards, and top alternatives Browse software categories and see products ranked by rating and mindshare Compare 2 to 5 products head to head Get download links for PeerSpot PDF product, category and comparison reports Who it's for: IT leaders…",
+      "tags": [
+        "Data analytics",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "peerspot-mcp",
+          "displayName": "PeerSpot",
+          "description": "Published B2B software reviews, product profiles, category rankings and comparisons from PeerSpot.",
+          "mcpServerUrl": "https://www.peerspot.com/mcp",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-30T06:00:58.0307557Z",
+      "source": "graph"
+    },
+    {
       "id": "P_204270bc-d3a6-b4d3-107e-152335906aad",
       "name": "Perdoo",
       "publisher": "Perdoo GmbH",
@@ -24052,7 +24180,7 @@
         }
       ],
       "version": "1.0.1",
-      "updated": "2026-12-09T01:00:36.5937985Z",
+      "updated": "2026-12-29T23:00:55.7010167Z",
       "source": "graph",
       "privacyUrl": "https://www.phenom.com/privacy-policy",
       "termsUrl": "https://www.phenom.com/terms--conditions",
@@ -25519,6 +25647,33 @@
       "iconUrl": "/data/icons/P_92305577-a9c7-253e-e0b3-2ee8bf1d53f1.png"
     },
     {
+      "id": "P_e573b029-a6b5-5392-f68c-52ba293aec4a",
+      "name": "Responsive",
+      "publisher": "Responsive",
+      "publisherType": "partner",
+      "shortDescription": "Find content, manage projects, and draft responses.",
+      "description": "Get the information you need and move response projects forward from supported Microsoft apps. Responsive MCP connects your Responsive content and project information with Microsoft Copilot. Find content in your Responsive Content Library, track project progress, and draft responses for RFPs, proposals, due diligence questionnaires, and security questionnaires. Whether you manage proposals or contribute as a subject matter expert, you can identify work that needs attention, access supporting information, and contribute to responses. Requirements: A Responsive account is required. Responsive MCP Server must be enabled for your organization. The information and actions available to you depend…",
+      "tags": [
+        "Collaboration",
+        "Content management",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "Responsive",
+          "displayName": "Responsive",
+          "description": "Responsive MCP connects your Responsive content and project information with Microsoft Copilot. Find content in your Responsive Content Library, track project progress, and draft responses for RFPs, proposals, due diligence questionnaires, and security questionnaires. A Responsive account is required. Responsive AI must be enabled for your organization.",
+          "mcpServerUrl": "https://app.rfpio.com/oa/v1/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-29T13:00:55.750688Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_e573b029-a6b5-5392-f68c-52ba293aec4a.png"
+    },
+    {
       "id": "P_8ec907b7-5fd6-877f-c3dd-2fc260fb2887",
       "name": "ResumeNext Career Assistant",
       "publisher": "ResumeNext",
@@ -25799,6 +25954,370 @@
       "privacyUrl": "https://rogo.com/legal/privacy-policy",
       "termsUrl": "https://rogo.com/legal/terms-of-use",
       "iconUrl": "/data/icons/P_586e3e99-43fc-da86-c61a-9c78a420c52b.png"
+    },
+    {
+      "id": "P_137b7db7-b620-0d9d-6269-8997aeccd9fb",
+      "name": "Rootly AI",
+      "publisher": "Rootly Inc",
+      "publisherType": "partner",
+      "shortDescription": "Incident response in Microsoft Teams and Microsoft 365 Copilot.",
+      "description": "Rootly AI brings incident response and on-call workflows to Microsoft Teams and Microsoft 365 Copilot Cowork in one app. In Microsoft Teams, declare incidents, collaborate with responders, manage incident channels, and keep stakeholders informed through Rootly's existing Teams integration. In Microsoft 365 Copilot Cowork, seven Rootly workflows help you: - Triage alerts and separate facts from hypotheses. - Investigate incident evidence and identify missing information. - Review deployment risk and service health. - Prepare on-call handoffs and coverage reviews. - Draft incident updates and retrospectives for human review. Connect your Rootly account separately to make permitted incident…",
+      "tags": [
+        "Collaboration",
+        "Productivity",
+        "Utilities and tools"
+      ],
+      "connectors": [
+        {
+          "id": "rootly",
+          "displayName": "Rootly",
+          "description": "Rootly incidents, alerts, services, on-call schedules, and retrospectives for the Rootly skills.",
+          "mcpServerUrl": "https://mcp.rootly.com/mcp?toolsets=core,incidents,alerts,oncall,workflows,workflow_tasks,catalog,status_pages,config,users,investigations,audit",
+          "authType": "DynamicClientRegistration"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/alert-triage",
+          "name": "alert-triage",
+          "description": "Assess a Rootly alert or alert group and recommend opening an incident, attaching it to one, waiting with a clear recheck condition, or dismissing verified noise. Use for pages and alerts before the incident investigation begins.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/a30ba34f-d3d0-5131-bbee-6337e5bf63f0/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3955
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 458
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 1485
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 855
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 1994
+            }
+          ]
+        },
+        {
+          "folder": "skills/deploy-check",
+          "name": "deploy-check",
+          "description": "Assess a proposed deploy using its diff, review and test evidence, rollout safeguards, and Rootly incident context. Recommend GO, CAUTION, or NO-GO with reasons; use before deploying a branch, PR, release, or configuration change, without executing it.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/27f07b23-ccbd-5d2a-8ab1-a852b13cad21/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 6516
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 460
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 2775
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 5365
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 1924
+            }
+          ]
+        },
+        {
+          "folder": "skills/incident-communications",
+          "name": "incident-communications",
+          "description": "Draft responder, executive, customer, or incident commander handoff updates from Rootly incident evidence. Use for stakeholder briefs and status-update drafts; distinguish confirmed impact from internal hypotheses and never publish messages.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/dd029079-e4c3-58c7-bb74-38796b2a6836/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5658
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 480
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 1532
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 2691
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 1722
+            }
+          ]
+        },
+        {
+          "folder": "skills/incident-response",
+          "name": "incident-response",
+          "description": "Investigate outages and active incidents with Rootly context. Use when asked to investigate a failure, assess impact, compare simultaneous incidents, choose mitigation or responders, or decide whether to wait for a vendor, including when the user supplies the evidence. Use alert-triage for unassigned alerts and incident-communications for audience-specific updates.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/9b565fb2-e332-577c-ba97-3bb7e0348a63/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 8187
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 463
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 2265
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 8086
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 2651
+            }
+          ]
+        },
+        {
+          "folder": "skills/on-call",
+          "name": "on-call",
+          "description": "Look up Rootly on-call coverage and personal shifts, prepare shift handoffs, and recommend coverage changes using schedule, workload, expertise, and explicit availability. Use for shifts, handoffs, swaps, or coverage planning without modifying schedules.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/b6eb177a-297c-5639-9625-015ba1083551/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4014
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 449
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 1514
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 1270
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 3224
+            }
+          ]
+        },
+        {
+          "folder": "skills/retrospective",
+          "name": "retrospective",
+          "description": "Prepare a Rootly post-incident review with sourced metadata, timeline, impact evidence, facilitation questions, and action proposals. Use for retrospectives and incident action-item reviews; preserve human ownership of conclusions, disputed causes, and roadmap commitments.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/0a7bb117-1a7f-58ef-aa49-4b8d8dd85469/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5084
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 463
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 1850
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 1376
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 1713
+            }
+          ]
+        },
+        {
+          "folder": "skills/service-health",
+          "name": "service-health",
+          "description": "Assess whether a service is down, healthy, or deteriorating from errors, latency, traffic, and their baselines. Use for zero-traffic questions, recurring spikes, health checks and trends, service or owner lookup, and recent deploy context, including when evidence is already supplied. Include available Rootly incident, ownership, and on-call records; incident counts alone cannot establish health.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ab3a3f72-188b-4f7f-9d6c-85bf5840e33f/47cd61b7-5e69-5901-ac9b-97c57ffdf75a/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3839
+            },
+            {
+              "path": "files/agents/openai.yaml",
+              "size": 465
+            },
+            {
+              "path": "files/references/common.md",
+              "size": 4291
+            },
+            {
+              "path": "files/references/customer-context.md",
+              "size": 1189
+            },
+            {
+              "path": "files/references/evidence.md",
+              "size": 4863
+            },
+            {
+              "path": "files/references/example.md",
+              "size": 1555
+            },
+            {
+              "path": "files/references/output.md",
+              "size": 900
+            },
+            {
+              "path": "files/references/repo-context.md",
+              "size": 1089
+            },
+            {
+              "path": "files/references/responder-judgment.md",
+              "size": 1523
+            },
+            {
+              "path": "files/references/tools.md",
+              "size": 1605
+            }
+          ]
+        }
+      ],
+      "version": "1.2.0",
+      "updated": "2026-12-30T05:01:15.7914593Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_137b7db7-b620-0d9d-6269-8997aeccd9fb.png"
     },
     {
       "id": "P_249104a7-daa0-7bc2-4798-64b7570fef4f",
@@ -26119,6 +26638,141 @@
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_349d1979-95e3-f45b-0729-1aed8baf893f.png"
+    },
+    {
+      "id": "P_d62486ba-3ab5-1661-7be4-e83a8415e053",
+      "name": "Ryze AI",
+      "publisher": "Ryze AI",
+      "publisherType": "partner",
+      "shortDescription": "Audit and manage Google and Meta ads, and check SEO and analytics data.",
+      "description": "Ryze AI helps marketers and agencies find wasted ad spend, fix it, and see how ads and search work together. It connects Microsoft 365 Copilot to your Ryze AI workspace and the accounts you link there: Google Ads, Meta Ads, Google Analytics 4, Search Console, TikTok Ads, LinkedIn Ads, Microsoft Advertising and 100+ other platforms. What you can ask: - Audit my Google Ads account and show where budget is wasted. - Which search terms cost money without conversions? - Which of my Meta ads are wearing out? - Am I on track with my monthly Google Ads budget? - Which Search Console queries could bring more clicks? - Build a Google Search campaign for my product as a paused draft. Ryze AI can also…",
+      "tags": [
+        "Data analytics",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "ryze-ai",
+          "displayName": "Ryze AI",
+          "description": "Reads and manages the ad, search and analytics accounts connected in a Ryze AI workspace: Google Ads, Meta Ads, Google Analytics 4, Search Console and other platforms. Reports on spend, conversions, search terms, creatives, queries and pages. Creates, edits, pauses and removes campaigns, ads, keywords and budgets after the user approves the change. Launches campaigns that Ryze AI builds and manages.",
+          "mcpServerUrl": "https://connector.get-ryze.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/google-ads-audit",
+          "name": "google-ads-audit",
+          "description": "Google Ads audit: check conversion tracking, wasted spend, profit, bidding, ads and Google recommendations across the account, and rank PPC problems by the money they touch. Use when asked \"audit my Google Ads\", \"where am I wasting money in Google Ads\", \"why did my cost per conversion go up\" or \"should I apply these Google recommendations\". Can also make the fixes: pause, change budgets, apply recommendations. For one topic in depth, use google-ads-search-terms or google-ads-budget-pacing.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/adc1e740-ba96-54b0-8d10-14d57e34fcc6/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 12376
+            }
+          ]
+        },
+        {
+          "folder": "skills/google-ads-budget-pacing",
+          "name": "google-ads-budget-pacing",
+          "description": "Google Ads budget pacing: compare month-to-date ad spend with your monthly budget, spot overspend or underspend, and get the daily budget you need for the rest of the month. Shows which campaigns are held back by their budget and can change daily budgets. Use when asked \"am I on track with my Google Ads budget\", \"will I overspend this month\", \"how much should I spend per day\" or \"what daily budgets hit the monthly target\". For profit and tracking problems, use google-ads-audit.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/c6e4cd9e-64ab-5ce9-a38e-d87ff009ea12/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 9498
+            }
+          ]
+        },
+        {
+          "folder": "skills/google-ads-build-campaign",
+          "name": "google-ads-build-campaign",
+          "description": "Build a Google Ads Search campaign from scratch by hand: budget, campaign, locations, ad group, keywords, negatives and a responsive search ad, as a paused draft or live. Use when asked \"create a Google Ads campaign\", \"set up a Search campaign\", \"build a paused draft campaign\" or \"add an ad group with keywords and ads\". For a campaign that Ryze AI builds and then keeps optimizing, use launch-managed-campaign.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/5ebc22ab-9e35-53b5-a295-8b5fcb9c126b/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 10131
+            }
+          ]
+        },
+        {
+          "folder": "skills/google-ads-search-terms",
+          "name": "google-ads-search-terms",
+          "description": "Google Ads search terms cleanup: find wasted ad spend, build a negative keywords list, spot negatives that block good searches, and get keyword ideas from converting queries. Can also add the negatives and new keywords. Use when asked \"which search terms waste money\", \"find negative keywords\", \"clean up my search terms\" or \"what new keywords should I add\". Covers Search campaigns, not Performance Max.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/1a6a609d-893c-59b7-a0eb-5075781c8b01/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 10768
+            }
+          ]
+        },
+        {
+          "folder": "skills/launch-managed-campaign",
+          "name": "launch-managed-campaign",
+          "description": "Launch a new ad campaign that Ryze AI builds and runs in the ad account of the user: agree on the budget, platforms, ad accounts, goal and landing page, launch it, and later check, answer, change, pause or resume it. Use when asked \"launch a campaign\", \"run ads for my product\", \"start advertising on Google and Meta\", \"how is my Ryze campaign doing\" or \"pause my managed campaign\". To build a campaign by hand or as a paused draft, use google-ads-build-campaign or meta-ads-build-campaign.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/8dcd1200-53e8-5796-9a84-a831c468f232/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 6745
+            }
+          ]
+        },
+        {
+          "folder": "skills/meta-ads-audit",
+          "name": "meta-ads-audit",
+          "description": "Meta Ads audit (Facebook Ads and Instagram Ads): find wasted spend, tracking problems, wrong goals, weak placements and ad sets to pause, ranked by the money they touch. Use when asked \"audit my Meta ads\", \"where do I waste money on Facebook ads\", \"which ad sets should I pause\". Can also make the fixes: pause, change budgets, edit targeting.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/4b40f2cd-9ba0-5f44-b1bf-63e81ce8bbbc/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 8929
+            }
+          ]
+        },
+        {
+          "folder": "skills/meta-ads-build-campaign",
+          "name": "meta-ads-build-campaign",
+          "description": "Build a Meta Ads campaign from scratch by hand (Facebook Ads and Instagram Ads): campaign, ad set with audience and budget, creative and ad, as a paused draft or live. Use when asked \"create a Facebook campaign\", \"set up a new ad set\", \"build a paused draft campaign on Meta\" or \"add a new ad to this ad set\". For a campaign that Ryze AI builds and then keeps optimizing, use launch-managed-campaign.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/984b8011-4d24-5bd5-ab48-33f36714a447/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 7980
+            }
+          ]
+        },
+        {
+          "folder": "skills/meta-ads-creative-fatigue",
+          "name": "meta-ads-creative-fatigue",
+          "description": "Meta Ads creative fatigue check: find Facebook and Instagram ads that are wearing out by click-through rate (CTR) and frequency, and see which ad creative to replace first. Compares each ad with its own first weeks on click rate and frequency, sorts ads into tired, watch and healthy, and gives the extra cost per week and a replacement order. Use when asked \"which Meta ads are fatigued\", \"is my creative tired\", \"what should I replace first on Instagram\". Can also put a new version live and pause the tired ad. For a whole account review, use meta-ads-audit.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/63ef6b5a-4003-5fba-a5ef-b0bfe25cfe74/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 8564
+            }
+          ]
+        },
+        {
+          "folder": "skills/search-console-quick-wins",
+          "name": "search-console-quick-wins",
+          "description": "Search Console click report (SEO quick wins): shows pages with low CTR and striking distance keywords in your Google Search Console data, and drafts titles and meta descriptions to consider. Use when asked \"which queries can get more clicks\", \"low CTR pages in Search Console\", \"what titles should I rewrite\" or \"striking distance keywords\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/b2e4fd96-afa4-4435-adcb-11a76d27728c/8b06d3e4-7ec1-5f63-a474-1f1d265f5e5c/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 6528
+            }
+          ]
+        }
+      ],
+      "version": "1.0.2",
+      "updated": "2026-12-30T07:00:43.9260254Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_d62486ba-3ab5-1661-7be4-e83a8415e053.png"
     },
     {
       "id": "P_4e1bccda-57f6-d7c6-8cc9-644402337b5a",
@@ -26989,7 +27643,7 @@
         }
       ],
       "version": "70.26348.37",
-      "updated": "2026-12-29T06:45:33.6364461Z",
+      "updated": "2026-12-30T02:32:37.3885081Z",
       "source": "graph",
       "privacyUrl": "https://go.microsoft.com/fwlink/p/?linkid=521839",
       "termsUrl": "https://www.microsoft.com/licensing/terms",
@@ -27671,10 +28325,7 @@
           "description": "Analyze closed opportunities, win rates, loss stages, objections, and deal patterns for coaching and process improvements."
         }
       ],
-      "source": "learn",
-      "privacyUrl": "https://aka.ms/WorkIQPrivacy",
-      "termsUrl": "https://aka.ms/AboutWorkIQ",
-      "iconUrl": "/data/icons/learn-salesforce.png"
+      "source": "learn"
     },
     {
       "id": "P_4b6fa199-1916-3955-8d87-29459f88814b",
@@ -34055,17 +34706,17 @@
           "folder": "skills/virto-calendar",
           "name": "virto-calendar",
           "description": "Answer questions about Virto Calendar calendars in Microsoft 365 (events of SharePoint lists, Outlook, group, Google and internet calendars; free time and overlaps; event details; who is out) and how-to questions about Virto Calendar. Use with the Virto Calendar tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.16",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.17",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5320
+              "size": 5647
             }
           ]
         }
       ],
-      "version": "1.0.16",
-      "updated": "2026-12-28T15:00:20.3207788Z",
+      "version": "1.0.17",
+      "updated": "2026-12-30T10:00:19.9261705Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_e5fed661-5316-af62-711d-5e5c44d21a64.png"
     },
@@ -34497,6 +35148,31 @@
       "updated": "2026-12-17T12:00:49.4600541Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_4472bd8e-2e16-d959-c0ce-cbd3d7374462.png"
+    },
+    {
+      "id": "P_4a805528-3b41-8058-441f-27a583b2fd25",
+      "name": "VoltView",
+      "publisher": "VoltView",
+      "publisherType": "partner",
+      "shortDescription": "Compare energy use, bills and tariffs across your buildings with VoltView.",
+      "description": "Compare energy costs across your buildings, check billed and estimated consumption, and see which tariffs apply to each meter. Review invoice findings and verified building details. Sign in with your VoltView account. Access is read-only and limited to the sites you can see in VoltView. You need a Microsoft 365 Copilot licence, administrator approval and a paid VoltView account with access to at least one site. There is no separate connector charge. Sign up for VoltView or get started with your existing account. In Microsoft 365 Copilot, select VoltView and choose Connect. Check your business and site count before selecting Allow access. Contact us or get help with your connection.",
+      "tags": [
+        "Data analytics"
+      ],
+      "connectors": [
+        {
+          "id": "voltview",
+          "displayName": "VoltView",
+          "description": "Compare energy costs across your buildings, check billed and estimated consumption, and see which tariffs apply to each meter. Review invoice findings and verified building details. Sign in with your VoltView account. Access is read-only and limited to the sites you can see in VoltView.",
+          "mcpServerUrl": "https://api.voltview.co.uk/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-29T22:00:13.7235532Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_4a805528-3b41-8058-441f-27a583b2fd25.png"
     },
     {
       "id": "P_14969e9a-9595-1341-19ee-03ddb3404a71",
@@ -35236,7 +35912,7 @@
           "folder": "skills/wordsmith-contract-drafting",
           "name": "wordsmith-contract-drafting",
           "description": "Drafts a contract or legal document from the organisation's own Wordsmith blueprints (its approved\ntemplates and standard terms) and returns the Word document. Use for any contract the organisation\nsigns, such as an NDA, consulting or services agreement, MSA, DPA or employment contract, before\nwriting one from scratch: the legal team expects its own templates and positions, which only Wordsmith\nholds. Also use when the user says \"use our template\", \"our standard terms\", \"draft in Wordsmith\",\nnames a blueprint, or gives a term sheet to draft from.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9f3a0076-44f5-41dc-a232-a709243aa892/cbf43110-9aa1-5bbc-832a-5ccc7b621d8f/1.0.23",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9f3a0076-44f5-41dc-a232-a709243aa892/cbf43110-9aa1-5bbc-832a-5ccc7b621d8f/1.0.24",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -35248,7 +35924,7 @@
           "folder": "skills/wordsmith-contract-review",
           "name": "wordsmith-contract-review",
           "description": "Reviews a contract in Wordsmith against the organisation's own playbook, or against the user's\ninstructions, and lists the issues to push back on. Use when the user asks to \"review this contract\",\n\"check this NDA against our playbook\", \"what should we push back on\", \"mark up this agreement\" or\n\"is this vendor agreement acceptable\", or attaches a contract and asks for a review.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9f3a0076-44f5-41dc-a232-a709243aa892/7df07c81-6a4c-5b22-919e-54234d33722a/1.0.23",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9f3a0076-44f5-41dc-a232-a709243aa892/7df07c81-6a4c-5b22-919e-54234d33722a/1.0.24",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -35260,7 +35936,7 @@
           "folder": "skills/wordsmith-legal-question",
           "name": "wordsmith-legal-question",
           "description": "Answers legal, contract, compliance and policy questions with Wordsmith, from the organisation's\nplaybooks and knowledge base, and finds case law and legislation. Use when the user asks a legal\nquestion (\"can we...\", \"what does the law say about...\", \"is this clause enforceable\"), asks about the\ncompany's legal policies or positions, or asks to \"find cases on\", \"research the law on\" or \"find the\nlegislation for\" a topic.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9f3a0076-44f5-41dc-a232-a709243aa892/945a50f3-3843-5648-a078-3f87e67e27c1/1.0.23",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/9f3a0076-44f5-41dc-a232-a709243aa892/945a50f3-3843-5648-a078-3f87e67e27c1/1.0.24",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -35269,8 +35945,8 @@
           ]
         }
       ],
-      "version": "1.0.23",
-      "updated": "2026-12-22T22:03:47.209781Z",
+      "version": "1.0.24",
+      "updated": "2026-12-29T15:00:27.0183411Z",
       "source": "graph",
       "privacyUrl": "https://www.wordsmith.ai/privacy-policy",
       "termsUrl": "https://www.wordsmith.ai/terms-of-service",
@@ -35298,10 +35974,7 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T21:00:09.3799835Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_93f58b48-2e51-6ec4-e922-4b4d12da897a.png"
+      "source": "graph"
     },
     {
       "id": "P_7c1b045d-7a9c-275a-b8df-6b54093a48a8",
@@ -35325,10 +35998,7 @@
       "skills": [],
       "version": "2.2.0",
       "updated": "2026-12-01T05:17:29.780944Z",
-      "source": "graph",
-      "privacyUrl": "https://aka.ms/workiq/mcp",
-      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
-      "iconUrl": "/data/icons/P_7c1b045d-7a9c-275a-b8df-6b54093a48a8.png"
+      "source": "graph"
     },
     {
       "id": "P_c2c1d75c-3852-6c56-e413-05f0c19401b2",
@@ -35352,10 +36022,7 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-12T15:00:14.3343784Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_c2c1d75c-3852-6c56-e413-05f0c19401b2.png"
+      "source": "graph"
     },
     {
       "id": "P_fc24652e-b60b-018d-229b-517302e9c027",
@@ -35379,10 +36046,7 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T19:00:17.298998Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_fc24652e-b60b-018d-229b-517302e9c027.png"
+      "source": "graph"
     },
     {
       "id": "P_0f9ae8d1-0177-9b2a-b184-459697d4eca3",
@@ -35406,10 +36070,7 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T14:00:16.0757064Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_0f9ae8d1-0177-9b2a-b184-459697d4eca3.png"
+      "source": "graph"
     },
     {
       "id": "P_14a5f18d-e15e-82fe-7c39-fb733feef5ed",
@@ -35433,10 +36094,7 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-12T16:00:36.5863875Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_14a5f18d-e15e-82fe-7c39-fb733feef5ed.png"
+      "source": "graph"
     },
     {
       "id": "P_2f09d026-a7bc-e548-8337-15eab3628a86",
@@ -35460,10 +36118,7 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T19:00:12.9933107Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_2f09d026-a7bc-e548-8337-15eab3628a86.png"
+      "source": "graph"
     },
     {
       "id": "P_801df142-bd1b-ea04-0523-210425c78c6a",
@@ -35487,10 +36142,7 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T17:00:28.243363Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_801df142-bd1b-ea04-0523-210425c78c6a.png"
+      "source": "graph"
     },
     {
       "id": "P_dcde1cdb-8ef4-7e0a-9499-80b12d7d5f43",
@@ -35514,10 +36166,7 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T18:00:15.0255727Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_dcde1cdb-8ef4-7e0a-9499-80b12d7d5f43.png"
+      "source": "graph"
     },
     {
       "id": "P_905c64a0-03f7-95a3-7639-39e1d4f31e2d",
@@ -35683,6 +36332,31 @@
       "skills": [],
       "version": "1.3.3",
       "updated": "2026-12-22T13:01:25.4751373Z",
+      "source": "graph"
+    },
+    {
+      "id": "P_198a7fad-1f5f-702f-2190-b3196745d8e3",
+      "name": "Workshop (EU)",
+      "publisher": "Workshop Software, Inc.",
+      "publisherType": "partner",
+      "shortDescription": "Ask Microsoft 365 Copilot about EU-region Workshop email performance and drafts",
+      "description": "Workshop (EU) brings Workshop’s internal comms insights into Microsoft 365 Copilot for companies whose Workshop account is in the EU region. If your company signs in to Workshop at app-eu.useworkshop.com, this is the app for you. Copilot connects to Workshop’s EU service at mcp-eu.useworkshop.com, which reads from your company’s EU-region Workshop account. What Workshop (EU) does Ask Cici about your comms. Ask questions like “How did last week’s all-hands email perform?” or “Which campaigns reached the most frontline employees this quarter?” Cici, Workshop’s AI agent, answers with the numbers and sources behind them, from your emails, texts, campaigns, journeys, and engagement data in…",
+      "tags": [
+        "Content management",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "workshop-eu",
+          "displayName": "Workshop (EU)",
+          "description": "Ask Cici about your internal communications and draft emails in Workshop. For Workshop accounts in the EU region, at app-eu.useworkshop.com.",
+          "mcpServerUrl": "https://mcp-eu.useworkshop.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-30T07:00:24.2737381Z",
       "source": "graph"
     },
     {
@@ -36015,10 +36689,7 @@
       "skills": [],
       "version": "1.0.1",
       "updated": "2026-12-01T05:37:02.8050655Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_89c83dcb-e7e5-4082-a6c6-e9442141bb8b.png"
+      "source": "graph"
     },
     {
       "id": "P_bcd66b85-c763-5135-e899-973bb6d235c9",
@@ -36928,10 +37599,7 @@
       "skills": [],
       "version": "1.0.1",
       "updated": "2026-12-01T05:15:59.1028513Z",
-      "source": "graph",
-      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
-      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
-      "iconUrl": "/data/icons/P_048f5135-b4f6-f53d-b239-69a3c81aaadb.png"
+      "source": "graph"
     },
     {
       "id": "P_6a174b82-2501-ce20-a37b-8aeb3b9008ff",
