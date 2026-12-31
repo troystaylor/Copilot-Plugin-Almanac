@@ -176,5 +176,34 @@
       "on": "2026-12-18",
       "lastSeen": "2026-12-08"
     }
+  },
+  {
+    "id": "P_d7f30466-df8e-0c47-a6bd-e32097de53c1",
+    "name": "Vista Finance",
+    "publisher": "Microsoft Corporation",
+    "publisherType": "partner",
+    "shortDescription": "Query Trimble Vista construction job-cost, contract, and WIP financials.",
+    "description": "Vista Finance brings Trimble Vista construction-ERP job-cost and financial reporting into Microsoft 365 Copilot. Ask in natural language to review job cost and committed cost, total spend versus budget, contract status, work-in-progress (WIP), revenue and profit, billed-versus-received collections, and vendor and subcontract summaries across your companies and jobs. Copilot runs Vista's built-in Job Cost report catalog and returns read-only results, so no financial data is ever changed. An active Trimble Vista Finance account is required to sign in. Learn more about Vista Finance at https://www.trimble.com/. Responses may include AI-generated content; verify important information. To sign…",
+    "tags": [
+      "Accounting and finance",
+      "Data analytics"
+    ],
+    "connectors": [
+      {
+        "id": "c545a9ef-7b1f-4b9e-af57-b27cc8832466",
+        "displayName": "Vista Finance",
+        "description": "Use this tool to retrieve and work with Easily connect physical and digital worlds with Trimble industrial technologies. Our intelligent data and industry solutions transform. through Vista Finance.",
+        "mcpServerUrl": "https://mcp-server.fin-ops.qa.apps.trimble.com/mcp",
+        "authType": "OAuthPluginVault"
+      }
+    ],
+    "skills": [],
+    "version": "1.0.1",
+    "updated": "2026-12-01T01:26:13.3913516Z",
+    "source": "graph",
+    "removed": {
+      "on": "2026-12-31",
+      "lastSeen": "2026-12-30"
+    }
   }
 ]

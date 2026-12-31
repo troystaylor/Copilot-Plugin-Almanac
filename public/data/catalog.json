@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:03:01.613Z",
+  "generatedAt": "2026-12-31T11:03:30.462Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -1981,8 +1981,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T14:00:52.1759765Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_f21a1fce-704a-9387-3302-a6a0ca42f1b2.png"
+      "source": "graph"
     },
     {
       "id": "P_6deea684-3cfc-824c-a1a0-8a4fcc66f2a2",
@@ -2092,8 +2091,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T01:01:45.930748Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_b94320b9-6d7a-226b-5e4b-f01626e4dfb2.png"
+      "source": "graph"
     },
     {
       "id": "P_5dd0843e-c98b-fb5b-7915-09a8d03d7af4",
@@ -2148,8 +2146,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-22T15:00:40.262866Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_d1dfb4df-9a02-5833-7fd7-6586e812bf7f.png"
+      "source": "graph"
     },
     {
       "id": "P_876674aa-c493-3df8-9729-905a7d5f4bc9",
@@ -2441,8 +2438,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T12:00:51.8092636Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_99050e25-e34f-988c-1589-1a7c7c314bd9.png"
+      "source": "graph"
     },
     {
       "id": "P_9f466339-132a-2499-2feb-191b384868b7",
@@ -2495,8 +2491,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-21T19:03:29.7838459Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_0f3d8aab-5198-70be-1ef4-fc1deeb2e18f.png"
+      "source": "graph"
     },
     {
       "id": "P_98747998-3c99-9802-0b92-8d2726373c07",
@@ -2522,8 +2517,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:02:44.2847348Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_98747998-3c99-9802-0b92-8d2726373c07.png"
+      "source": "graph"
     },
     {
       "id": "P_1f8b6bc8-4f87-c699-42f9-eb6ff075601b",
@@ -3563,8 +3557,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-30T07:00:12.9602461Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_84fe54b5-4865-da1a-b2d0-b0227b5a9697.png"
+      "source": "graph"
     },
     {
       "id": "P_cd541ae3-efd7-0bdc-1933-191a8ed632f5",
@@ -4731,6 +4724,32 @@
       "iconUrl": "/data/icons/P_203fb220-43d0-0a19-7c12-deb3e4353e11.png"
     },
     {
+      "id": "P_bb3c7c0f-85f6-7c43-c80f-7fca73f93889",
+      "name": "Celonis (EU)",
+      "publisher": "Celonis GmbH",
+      "publisherType": "partner",
+      "shortDescription": "Bring Celonis process context and actions into Microsoft 365 Copilot.",
+      "description": "Give Microsoft 365 Copilot context on how your business runs. Connect to Celonis to search for process information, query process data, and run available orchestrations using natural language. You need a Celonis account with access to the relevant data and tools. Available capabilities depend on your Celonis configuration and permissions. Use this plugin for Celonis teams in the EU region. Get started: https://docs.celonis.com/en/mcp-integrations.html Contact support: https://www.celonis.com/company/contact-us",
+      "tags": [
+        "Data analytics",
+        "Productivity",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "celonis",
+          "displayName": "Celonis (EU)",
+          "description": "Get Celonis process context, query data, and run available orchestrations.",
+          "mcpServerUrl": "https://mcp.eu.celonis.cloud/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-31T08:02:15.5213285Z",
+      "source": "graph"
+    },
+    {
       "id": "P_94df76fd-8e7a-cf89-15ba-80176148bcaa",
       "name": "Celonis (US)",
       "publisher": "Celonis GmbH",
@@ -5226,8 +5245,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T09:00:24.3523341Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_847c3d2a-3033-6a62-7faa-02214a2d5b9c.png"
+      "source": "graph"
     },
     {
       "id": "P_243fef2f-1956-3af4-fea0-5e9230062a74",
@@ -5362,8 +5380,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:01:09.629647Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_be65235d-5df1-7d32-7a1c-220976cfff6a.png"
+      "source": "graph"
     },
     {
       "id": "P_78e570ea-16c8-dd61-1e0b-1e5032a80016",
@@ -5840,8 +5857,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T09:01:31.4488017Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_3c994f60-e63c-370d-1cfe-76d4e787ee51.png"
+      "source": "graph"
     },
     {
       "id": "P_a74449f0-74f5-0f7a-97ae-0dd38076e099",
@@ -6890,8 +6906,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T07:00:59.4910309Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_5431eca3-4c4d-e490-deb7-00e16918a141.png"
+      "source": "graph"
     },
     {
       "id": "P_128ba936-ba78-2b16-c3e8-f67eea1c806e",
@@ -6942,8 +6957,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T06:00:33.6697225Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_3225bc61-ec8d-08b1-c7f0-69c18f439749.png"
+      "source": "graph"
     },
     {
       "id": "P_f73f420d-f7d2-e3a5-445a-f1937492becc",
@@ -7794,6 +7808,8 @@
       "version": "1.0.0",
       "updated": "2026-12-01T05:15:06.641823Z",
       "source": "graph",
+      "privacyUrl": "https://www.docusign.com/privacy",
+      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_b53e6da7-9033-8896-7f03-9bfac7eb28e6.png"
     },
     {
@@ -8987,8 +9003,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T09:01:28.3608801Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_d81e67aa-7875-a551-baea-9848c3500dc8.png"
+      "source": "graph"
     },
     {
       "id": "P_3fd6c58a-86c1-5bf8-8181-f43afb5a0beb",
@@ -9572,7 +9587,7 @@
       ],
       "skills": [],
       "version": "2.0.3",
-      "updated": "2026-11-30T22:43:55.4185066Z",
+      "updated": "2026-12-31T10:01:28.7854063Z",
       "source": "graph",
       "privacyUrl": "https://esimcopilot.com/privacy",
       "termsUrl": "https://esimcopilot.com/terms-and-conditions",
@@ -10038,7 +10053,7 @@
       ],
       "skills": [],
       "version": "3.20.0",
-      "updated": "2026-12-10T00:49:18.2752376Z",
+      "updated": "2026-12-30T14:00:08.1552391Z",
       "source": "graph",
       "privacyUrl": "https://www.factset.com/privacy",
       "termsUrl": "https://www.factset.com/hubfs/Misc/FactSet%20Teams%20Terms%20of%20Use.pdf",
@@ -13149,6 +13164,32 @@
       "iconUrl": "/data/icons/P_5aa668b6-b855-1708-c397-fb650c7f2563.png"
     },
     {
+      "id": "P_9f376276-5b57-09d1-0e7d-20ec0d876d27",
+      "name": "Greenplum Warehouse to Databricks",
+      "publisher": "Office Solution AI Labs",
+      "publisherType": "partner",
+      "shortDescription": "Migrate Greenplum tables, PL/pgSQL, gpfdist/PXF loads & MADlib to Databricks.",
+      "description": "Greenplum Warehouse to Databricks by Office Solution AI Labs is an enterprise data warehouse modernization Microsoft Copilot agent designed to assess, size, and plan the migration of Greenplum Database warehouses (DISTRIBUTED BY tables, append-optimized columnar storage, partitions, PL/pgSQL functions, gpfdist / PXF external tables, gpload jobs, resource groups, and MADlib analytics) into Databricks (Delta Lake, Unity Catalog, Databricks SQL, Databricks Workflows, and MLflow). Supported In-Agent Capabilities: Migration Scope Inspection: Reviews automated coverage across distribution & storage, PL/pgSQL & SQL dialect, external tables & loading, batch & orchestration, security & resource…",
+      "tags": [
+        "Data analytics",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "greenplum-to-databricks-connector",
+          "displayName": "Greenplum Warehouse to Databricks",
+          "description": "Migrate Greenplum tables, PL/pgSQL, gpfdist/PXF loads & MADlib to Databricks.",
+          "mcpServerUrl": "https://mcp.innovationalofficesolution.com/greenplum-to-databricks",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-31T10:00:29.6130274Z",
+      "source": "graph"
+    },
+    {
       "id": "P_f01771a7-d7a0-6b31-b786-be647b576461",
       "name": "GSC Wizard",
       "publisher": "GSC Wizard",
@@ -13754,6 +13795,46 @@
       "iconUrl": "/data/icons/P_4986ddd7-56c1-3ebd-caad-372f93c77446.png"
     },
     {
+      "id": "P_e839d900-477b-fdcf-97cd-408114657650",
+      "name": "Hive",
+      "publisher": "Hive Technology, Inc.",
+      "publisherType": "partner",
+      "shortDescription": "Collaborative project and task management with flexible views and integrations.",
+      "description": "Hive is a powerful project management and collaboration platform that helps teams plan, track, and execute work more efficiently. With flexible project views such as Gantt charts, Kanban boards, tables, and calendars, teams can organize their work in the way that suits them best — with real-time updates reflected across all views. Action cards allow users to manage tasks in detail, including subactions, dependencies, file attachments, comments, and assignments. Dashboards offer a high-level perspective across projects, while filters like status, assignee, or label make it easy to stay focused. Built-in chat and email integrations with Microsoft Outlook and Gmail enable seamless…",
+      "tags": [
+        "Productivity",
+        "Project management",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "hive-projects",
+          "displayName": "Hive Project Management",
+          "description": "Read Hive projects, tasks, owners, due dates, dependencies, approvals and goals with the signed-in user's permissions.",
+          "mcpServerUrl": "https://mcp.hive.com/mcp/copilot",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/hive-project-brief",
+          "name": "hive-project-brief",
+          "description": "Prepare a status brief for a Hive project from its open tasks, deadlines, dependencies and pending approvals. Use when someone asks for Hive project status, risks or a meeting update.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4a863b83-e52f-412d-ba6a-3b9608090c7d/c9558431-6e0f-5b0c-9572-6659e2c6f8f1/1.2.0",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1720
+            }
+          ]
+        }
+      ],
+      "version": "1.2.0",
+      "updated": "2026-12-31T10:01:15.8349844Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_e839d900-477b-fdcf-97cd-408114657650.png"
+    },
+    {
       "id": "P_d2418df9-120c-70e9-0028-619d960b198b",
       "name": "Hive Metastore to Databricks",
       "publisher": "Office Solution AI Labs",
@@ -13777,8 +13858,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T07:01:27.57447Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_d2418df9-120c-70e9-0028-619d960b198b.png"
+      "source": "graph"
     },
     {
       "id": "P_a2735c67-a7ed-6f7e-0af5-5fad6b05c080",
@@ -13804,8 +13884,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-23T11:02:40.4115474Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_a2735c67-a7ed-6f7e-0af5-5fad6b05c080.png"
+      "source": "graph"
     },
     {
       "id": "P_9cc34024-74a4-cc64-07f2-112126764975",
@@ -14750,8 +14829,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:02:22.3706462Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_b1ee5158-d8aa-39da-de53-dc972a777847.png"
+      "source": "graph"
     },
     {
       "id": "P_d33436b0-d78e-06b6-d398-d9e3b3409952",
@@ -14777,8 +14855,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:01:08.0598582Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_d33436b0-d78e-06b6-d398-d9e3b3409952.png"
+      "source": "graph"
     },
     {
       "id": "P_654d2969-8b1f-09be-b11e-8503ff44ebcf",
@@ -14862,6 +14939,32 @@
       "privacyUrl": "https://www.instrumentl.com/privacy-policy",
       "termsUrl": "https://www.instrumentl.com/terms-of-use",
       "iconUrl": "/data/icons/P_cdebd71e-59fd-238e-8994-02a5fdad07ce.png"
+    },
+    {
+      "id": "P_1a88e235-16c9-b748-4e00-f01dae0a6050",
+      "name": "Insuleo",
+      "publisher": "Insuleo",
+      "publisherType": "partner",
+      "shortDescription": "Lisez vos copropriétés Insuleo : comptes, impayés, AG, documents et travaux.",
+      "description": "Insuleo est le logiciel de gestion de copropriété des cabinets de syndic. Ce connecteur permet à Microsoft Copilot de lire ce que vous voyez déjà dans Insuleo. Utilisez Insuleo dans Microsoft 365 Copilot pour interroger vos copropriétés. Par exemple : « Montre les impayés de mes copropriétés. » Ce que vous pouvez demander Le portefeuille du cabinet et la fiche de chaque copropriété Les copropriétaires, les lots et les impayés Le budget, les balances et la trésorerie Les assemblées générales et leurs résolutions Les travaux, les contrats, les fournisseurs et les documents Lecture seule Copilot ne peut rien créer, modifier, payer ni envoyer. Il agit dans votre compte Insuleo et avec vos…",
+      "tags": [
+        "Accounting and finance",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "insuleo-mcp",
+          "displayName": "Insuleo",
+          "description": "Lecture seule des copropriétés gérées dans Insuleo : comptes, impayés, assemblées générales, documents et travaux.",
+          "mcpServerUrl": "https://syndic.insuleo.fr/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-31T08:01:02.7508789Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_1a88e235-16c9-b748-4e00-f01dae0a6050.png"
     },
     {
       "id": "P_ae9b48a8-79db-87c3-1e88-2e8ec49239e8",
@@ -15586,6 +15689,32 @@
       "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_0d3bc0a1-b523-a1ef-4317-484df092aa7b.png"
+    },
+    {
+      "id": "P_1e56448e-ebab-d69a-d436-93954d9dcecf",
+      "name": "Judaro: Israeli Law",
+      "publisher": "Judaro",
+      "publisherType": "partner",
+      "shortDescription": "Israeli legal skills, playbooks and references for lawyers.",
+      "description": "Judaro gives Microsoft Copilot working material on Israeli law, organized by practice area. It is built for lawyers, in-house counsel and legal teams who work with Israeli law. What it contains: legal skills, playbooks, knowledge notes, guides to the governing legislation, regulatory guidance and indexes of leading case law. A skill is a structured method for one legal task, such as drafting a clause, running a due diligence checklist or analyzing a dispute. How it works: Copilot browses the catalog by practice area, opens the skill that fits the task, and reads the playbooks and references that skill relies on. Example: \"Using Judaro, which rule governs the interpretation of a business…",
+      "tags": [
+        "Legal and HR",
+        "Reference"
+      ],
+      "connectors": [
+        {
+          "id": "judaro-israeli-law",
+          "displayName": "Judaro: Israeli Law",
+          "description": "Read-only catalog of Israeli legal skills, playbooks, knowledge notes and references for lawyers, organized by practice area.",
+          "mcpServerUrl": "https://mcp.judaro.com/mcp",
+          "authType": "DynamicClientRegistration"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-31T08:01:10.6028078Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_1e56448e-ebab-d69a-d436-93954d9dcecf.png"
     },
     {
       "id": "P_b8e90576-caeb-bd0a-360d-b2977d7df13d",
@@ -16776,7 +16905,7 @@
       ],
       "skills": [],
       "version": "1.0.8",
-      "updated": "2026-12-08T10:01:17.5907257Z",
+      "updated": "2026-12-30T15:54:25.2003342Z",
       "source": "graph",
       "privacyUrl": "https://www.lawtoolbox.com/Ads/Adchk.cfm?eaid=662",
       "termsUrl": "https://www.lawtoolbox.com/Ads/Adchk.cfm?eaid=661",
@@ -17161,7 +17290,7 @@
       "publisher": "Legal 500",
       "publisherType": "partner",
       "shortDescription": "Answers questions about Legal 500's published rankings of law firms and lawyers.",
-      "description": "The Legal 500 agent for Microsoft 365 Copilot answers questions about Legal 500's published rankings of law firms and lawyers. It is for in-house teams choosing outside counsel, and for law firms checking where they are ranked. Ask in plain language, for example \"Which firms are Tier 1 for banking and finance in London?\". The agent searches Legal 500's rankings and replies with the firms or lawyers ranked, their tier or recognition, and the country and practice area. With the agent you can: - Find the firms and lawyers ranked for a practice area in a country, tier by tier. - Check whether a named firm or lawyer is ranked, and in which tables. - See which countries and practice areas Legal…",
+      "description": "The Legal 500 agent for Microsoft 365 Copilot answers questions about Legal 500's published rankings of law firms, lawyers and barristers. It is for in-house teams choosing outside counsel, and for law firms checking where they are ranked. Ask in plain language, for example \"Which firms are Tier 1 for banking and finance in London?\". The agent searches Legal 500's rankings and replies with the firms or lawyers ranked, their tier or recognition, and the country and practice area. With the agent you can: - Find the firms, lawyers and barristers ranked for a practice area in a country, tier by tier. - Check whether a named firm, lawyer or barrister is ranked, and in which tables. - See which…",
       "tags": [
         "Legal and HR",
         "Reference"
@@ -17176,8 +17305,8 @@
         }
       ],
       "skills": [],
-      "version": "1.7.4",
-      "updated": "2026-12-23T18:01:30.7389752Z",
+      "version": "1.8.0",
+      "updated": "2026-12-30T12:00:48.1384394Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_6fdcf33d-a7ca-bc25-2b8d-9749de09ffc9.png"
     },
@@ -18873,6 +19002,32 @@
       "iconUrl": "/data/icons/P_cf3706be-8748-a537-826e-b53dfe474a00.png"
     },
     {
+      "id": "P_9c2348e3-33af-a001-382e-98cda6ad8497",
+      "name": "Mainframe to Azure",
+      "publisher": "Office Solution AI Labs",
+      "publisherType": "partner",
+      "shortDescription": "Migrate mainframe COBOL, JCL, CICS, Db2 & VSAM workloads to Microsoft Azure.",
+      "description": "Mainframe to Azure by Office Solution AI Labs is an enterprise mainframe modernization Microsoft Copilot agent designed to assess, size, and plan the migration of IBM z/OS mainframe workloads (COBOL / PL/I programs, copybooks, JCL batch, CICS online transactions, Db2 for z/OS, VSAM, IMS, and RACF) into Microsoft Azure through refactoring to C# / .NET or Java, or replatforming on Rocket Enterprise Server, with Azure SQL, Azure Batch, AKS / App Service, API Management, and Logic Apps IBM connectors. Supported In-Agent Capabilities: Migration Scope Inspection: Reviews automated coverage across portfolio analysis, code modernization, batch & JCL, online transactions, data migration, hybrid…",
+      "tags": [
+        "Data analytics",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "mainframe-to-azure-connector",
+          "displayName": "Mainframe to Azure",
+          "description": "Migrate mainframe COBOL, JCL, CICS, Db2 & VSAM workloads to Microsoft Azure.",
+          "mcpServerUrl": "https://mcp.innovationalofficesolution.com/mainframe-to-azure",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-31T10:01:31.6473236Z",
+      "source": "graph"
+    },
+    {
       "id": "P_72b08be4-4553-0c14-c794-a2412e3a52b1",
       "name": "Mainframe to Databricks",
       "publisher": "Office Solution AI Labs",
@@ -20149,6 +20304,8 @@
       "version": "1.0.2",
       "updated": "2026-12-01T05:41:08.8412816Z",
       "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
+      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_2fbcec16-b6bb-9d5a-887a-1a8266d24ab0.png"
     },
     {
@@ -21886,8 +22043,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T01:00:15.909616Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_19d976c2-5565-a46d-e497-511952cdb2b6.png"
+      "source": "graph"
     },
     {
       "id": "P_f20109a6-95f1-e403-b00b-8cefb66139dc",
@@ -21913,8 +22069,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T21:00:25.5423078Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_f20109a6-95f1-e403-b00b-8cefb66139dc.png"
+      "source": "graph"
     },
     {
       "id": "P_f2628327-5a12-58c5-b1d2-263202ba3cfb",
@@ -21940,8 +22095,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T18:00:30.861397Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_f2628327-5a12-58c5-b1d2-263202ba3cfb.png"
+      "source": "graph"
     },
     {
       "id": "P_06bcc3d5-c13e-53c8-5a04-7f90d91d6216",
@@ -21967,8 +22121,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-23T11:01:46.6627326Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_06bcc3d5-c13e-53c8-5a04-7f90d91d6216.png"
+      "source": "graph"
     },
     {
       "id": "P_c5ed1c01-022e-d6f2-65f6-27694b4f65e9",
@@ -22025,6 +22178,33 @@
       "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_87997726-65e0-82ad-a82e-35d1fc76b281.png"
+    },
+    {
+      "id": "P_5a3b7324-0433-1ee1-9bbf-3e55ccfd5b74",
+      "name": "Nimbata",
+      "publisher": "Nimbata",
+      "publisherType": "partner",
+      "shortDescription": "Track calls, compare marketing sources and follow up on missed leads.",
+      "description": "Find out which marketing campaigns drive calls and where leads go unanswered. With Nimbata for Microsoft 365 Copilot, you can ask questions about your call tracking data in natural language. Compare call volume and missed calls across marketing channels. Review call transcripts, text messages and form submissions. Explore tracking numbers and call flows. Tag calls, update notes and manage call routing with your permission. Requires a Microsoft 365 Copilot license, administrator approval and a Nimbata account with MCP access. A separate Nimbata subscription may be required. Sign up for Nimbata | Get started | Contact us | Help center For support, email support@nimbata.com.",
+      "tags": [
+        "Data analytics",
+        "Productivity",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "nimbata",
+          "displayName": "Nimbata",
+          "description": "Use Nimbata to find calls, texts and form submissions, compare call volume and missed calls by marketing source, and review tracking numbers and call flows. With permission, tag calls, update notes and manage call routing.",
+          "mcpServerUrl": "https://mcp.nimbata.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2026-12-31T08:00:27.5027805Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_5a3b7324-0433-1ee1-9bbf-3e55ccfd5b74.png"
     },
     {
       "id": "P_4a4cadfb-0b0b-3278-8c76-f21e44afc643",
@@ -23069,8 +23249,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T01:01:12.0006539Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_4900466d-1b60-ddd3-454b-ddb547f5e044.png"
+      "source": "graph"
     },
     {
       "id": "P_10396c17-18b4-28b9-6928-ac01cddccc86",
@@ -23431,8 +23610,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:01:35.7940349Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_8ec2ce06-2c1a-aa14-5c3d-a4d0d7841c92.png"
+      "source": "graph"
     },
     {
       "id": "P_42f14b93-fd55-acb5-4b8e-5ea4d49dc4f2",
@@ -24122,7 +24300,7 @@
           "folder": "skills/get-jobs",
           "name": "get-jobs",
           "description": "List the open jobs a hiring manager owns, so they can pick one to work on. Use this whenever a hiring manager asks what's waiting on them, what they should work on, or whether there are any pending hiring tasks, requisitions, intakes or approvals for them — for example \"Are there any pending hiring tasks for me to take a look at?\", \"What's on my plate?\", or \"Do I have anything to review?\". This is the entry point for the hiring flow: it surfaces the manager's open requisitions and hands off to intake (define the role) or to screening (review applicants). Do NOT use to define a role that the manager already named (use the intake skill), or to review applicants for a specific job (use screening-assessments).",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/aa174965-0fd3-5c10-afba-2ff3c11d8720/1.0.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/aa174965-0fd3-5c10-afba-2ff3c11d8720/1.0.2",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -24133,12 +24311,12 @@
         {
           "folder": "skills/intake-meeting",
           "name": "intake-meeting",
-          "description": "Run a hiring intake with a hiring manager using the Phenom intake agent: define what a role needs, then either complete intake on an existing requisition or create and post a new opening. Use this whenever a hiring manager wants help hiring for a role, even if they never mention \"intake\" or a job ID. They may give only a job title (\"I need a pharmacy tech\"), describe a replacement or backfill (\"one of my associates quit and I need to replace them\"), mention new headcount, ask to kick off, continue or change an intake, or ask what hiring tasks are pending for them (start intake if an intake task is among them). Do NOT use to find candidates for a role that is already defined, to review, score or rank applicants (use screening-assessments), or to schedule interviews.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/d0c4845f-8f22-5683-a466-ae0b9a877640/1.0.1",
+          "description": "Run a hiring intake with a hiring manager using the Phenom intake agent: define what a role needs, then complete intake on the manager's existing approved requisition. Use this whenever a hiring manager wants help hiring for a role, even if they never mention \"intake\" or a job ID. They may give only a job title (\"I need a pharmacy tech\"), describe a replacement or backfill (\"one of my associates quit and I need to replace them\"), mention new headcount, ask to kick off, continue or change an intake, or ask what hiring tasks are pending for them (start intake if an intake task is among them). Do NOT use to find candidates for a role that is already defined, to review, score or rank applicants (use screening-assessments), or to schedule interviews.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/d0c4845f-8f22-5683-a466-ae0b9a877640/1.0.2",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 33000
+              "size": 22382
             }
           ]
         },
@@ -24146,7 +24324,7 @@
           "folder": "skills/screening-assessments",
           "name": "screening-assessments",
           "description": "Use when a hiring manager asks who has been screened for a requisition, how candidates scored, or wants to page through screening results — calls phenom_get_screening_assessments to retrieve exactly one page of three already-screened candidates, then phenom_get_screening_interview_answers once per candidate on that page, rendered in one Adaptive Card with up to three distinct candidate card-style panels, each showing only the name while collapsed and expanding inline to reveal all remaining details plus that candidate's interview questions as their own expandable question panels, and a text next-page offer. Do NOT use to start a new screening (not available in this package) or submit verdicts (use submit-screening-evaluation).",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/2efefd5d-d2ef-56bb-b408-d2d365430d7d/1.0.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/2efefd5d-d2ef-56bb-b408-d2d365430d7d/1.0.2",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -24158,7 +24336,7 @@
           "folder": "skills/screening-interview-answers",
           "name": "screening-interview-answers",
           "description": "Use when a hiring manager wants to read what a candidate actually said in a completed screening interview — calls phenom_get_screening_interview_answers to retrieve that screening's questions and answers in interview order, rendered in one Adaptive Card with a candidate header and one independently expandable panel per question, each showing only the question while collapsed and expanding inline to reveal the answer. Do NOT use to list who was screened (use screening-assessments) or to submit verdicts (use submit-screening-evaluation).",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/cd427a51-c1dd-58ec-a1d9-e76ee508aefc/1.0.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/cd427a51-c1dd-58ec-a1d9-e76ee508aefc/1.0.2",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -24170,7 +24348,7 @@
           "folder": "skills/submit-screening-evaluation",
           "name": "submit-screening-evaluation",
           "description": "Use when a hiring manager wants to evaluate one or more already-screened candidates — renders one Adaptive Card rating form (via render_ui) with a section per candidate showing only the name, a Yes / No / Maybe choice and a Reasoning box, waits for the user to submit it, then calls phenom_submit_screening_evaluation once per candidate with the submitted values and reports one receipt. Do NOT use to list who was screened (use screening-assessments) or to read answers (use screening-interview-answers).",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/28364eb5-04af-5ac6-93c5-269220ed7737/1.0.1",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/4fe21b14-321f-4632-a9bd-e9ec27edf187/28364eb5-04af-5ac6-93c5-269220ed7737/1.0.2",
           "files": [
             {
               "path": "files/SKILL.md",
@@ -24179,8 +24357,8 @@
           ]
         }
       ],
-      "version": "1.0.1",
-      "updated": "2026-12-29T23:00:55.7010167Z",
+      "version": "1.0.2",
+      "updated": "2026-12-31T10:01:02.506675Z",
       "source": "graph",
       "privacyUrl": "https://www.phenom.com/privacy-policy",
       "termsUrl": "https://www.phenom.com/terms--conditions",
@@ -25341,8 +25519,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:00:51.0193572Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_ed756154-f44d-60bc-9bf0-0694965489b5.png"
+      "source": "graph"
     },
     {
       "id": "P_c87d4fbc-2f2f-85d4-10e9-7f42275dec20",
@@ -27026,8 +27203,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T18:00:14.982165Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_3e94a7d2-8ccd-ea0a-a444-102a5ecb3824.png"
+      "source": "graph"
     },
     {
       "id": "P_35a304ab-be78-ed50-b290-eebbe7183c4f",
@@ -27643,7 +27819,7 @@
         }
       ],
       "version": "70.26348.37",
-      "updated": "2026-12-30T02:32:37.3885081Z",
+      "updated": "2026-12-30T11:07:05.4545951Z",
       "source": "graph",
       "privacyUrl": "https://go.microsoft.com/fwlink/p/?linkid=521839",
       "termsUrl": "https://www.microsoft.com/licensing/terms",
@@ -28325,7 +28501,10 @@
           "description": "Analyze closed opportunities, win rates, loss stages, objections, and deal patterns for coaching and process improvements."
         }
       ],
-      "source": "learn"
+      "source": "learn",
+      "privacyUrl": "https://aka.ms/WorkIQPrivacy",
+      "termsUrl": "https://aka.ms/AboutWorkIQ",
+      "iconUrl": "/data/icons/learn-salesforce.png"
     },
     {
       "id": "P_4b6fa199-1916-3955-8d87-29459f88814b",
@@ -29145,8 +29324,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:01:00.376643Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_9de71f9e-7c28-0c2c-5a00-01c4477cf825.png"
+      "source": "graph"
     },
     {
       "id": "P_0f4595a1-8b87-121e-af56-ca47cac6e62e",
@@ -29286,8 +29464,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:00:31.4248465Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_f183215c-93fa-1053-4054-a0cffecd7843.png"
+      "source": "graph"
     },
     {
       "id": "P_4c1d4344-9878-ebc9-f105-a007cb3b0521",
@@ -29979,6 +30156,48 @@
       "privacyUrl": "https://legislat.ai/en/privacy",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_a54ea2d3-fdef-7bb2-248a-5a4fce54da29.png"
+    },
+    {
+      "id": "P_571ea911-c833-887c-5c60-372371333687",
+      "name": "Sentometrics",
+      "publisher": "Sentometrics",
+      "publisherType": "partner",
+      "shortDescription": "Research company ownership, financials, media reputation and ESG cases in Microsoft 365 Copilot.",
+      "description": "Sentometrics helps analysts, compliance, risk and communications teams research companies in Microsoft 365 Copilot. Find companies by name or registration number, or screen them by criteria such as location and employee count. Explore company profiles, ownership links, annual financial statements, media sentiment trends, Media Scores and ESG case previews. In Copilot Chat, the included Company Report skill creates a downloadable one- or two-page PDF with links to available sources. Try asking “Write a two-page PDF report on Proximus in Belgium.” A Sentometrics account is required. The free seven-day trial includes a selection of tools. Full access requires a paid subscription. Data and tool…",
+      "tags": [
+        "Data analytics"
+      ],
+      "connectors": [
+        {
+          "id": "sentometrics",
+          "displayName": "Sentometrics",
+          "description": "Company search and screening, profiles, ownership, financial statements, media sentiment, Media Scores and ESG cases from Sentometrics.",
+          "mcpServerUrl": "https://app.sentometrics.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/company-report",
+          "name": "company-report",
+          "description": "Create a one- or two-page PDF report on a specific company using Sentometrics data. Use for requests like \"write a report on Proximus\", company briefings, and due diligence overviews covering ownership, financials, media reputation, and ESG cases.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/fed8b54b-b588-4335-a300-194331fb27bc/9fbb6350-84c6-5dc9-bff7-62247ffc2d0a/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 12189
+            },
+            {
+              "path": "files/LICENSE.txt",
+              "size": 2484
+            }
+          ]
+        }
+      ],
+      "version": "1.0.2",
+      "updated": "2026-12-31T08:02:05.6221585Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_571ea911-c833-887c-5c60-372371333687.png"
     },
     {
       "id": "P_8d7e4bfc-764c-3887-4df3-2fd51d1b62dc",
@@ -31616,8 +31835,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:01:44.4067625Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_8835929a-4241-55cf-a422-3b124c5216e5.png"
+      "source": "graph"
     },
     {
       "id": "P_f817245f-06e9-315a-54f1-6b22807c2cdf",
@@ -31700,8 +31918,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T17:00:56.8954005Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_71fc7fe7-f198-c4c9-ca0a-e483878c990c.png"
+      "source": "graph"
     },
     {
       "id": "P_7b3c5c22-291e-67b3-f886-6d59fc8054d5",
@@ -32705,8 +32922,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T12:02:37.6754349Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_11c1d5dd-8b3c-ddfe-f4f3-9fdbaaaf89f4.png"
+      "source": "graph"
     },
     {
       "id": "P_9726b136-f379-20db-ae6c-1078622991c1",
@@ -33052,6 +33268,33 @@
       "iconUrl": "/data/icons/P_bb130977-e63f-4fde-182d-3b16dda7e77c.png"
     },
     {
+      "id": "P_916dea63-aecf-421d-977c-418d46829011",
+      "name": "Tempo Connect",
+      "publisher": "Use Tempo",
+      "publisherType": "partner",
+      "shortDescription": "Ask about field visits and follow up on open issues in Microsoft 365 Copilot.",
+      "description": "Tempo Connect brings your field team's work into Microsoft 365 Copilot. Find a location, check the latest visit notes or see which issues still need attention. Try asking “Which locations did we visit last week?” or “What changed between the last two visits?” Sign in to your workspace to use your Tempo permissions. You can draft and apply changes your role allows. Your existing approval settings apply. Check important details against the original records in Tempo. Requires a Tempo workspace account and a Microsoft 365 Copilot license. Your Microsoft administrator may need to enable the connection. For access or support, contact hello@usetempo.co.",
+      "tags": [
+        "Data analytics",
+        "Productivity",
+        "Workflow and process management"
+      ],
+      "connectors": [
+        {
+          "id": "tempo",
+          "displayName": "Tempo Connect",
+          "description": "Find locations, review visits and track open issues. Draft and apply changes allowed by the signed-in user's current Tempo role and approval settings.",
+          "mcpServerUrl": "https://api.usetempo.co/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.2",
+      "updated": "2026-12-31T08:00:38.5496895Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_916dea63-aecf-421d-977c-418d46829011.png"
+    },
+    {
       "id": "P_d37ba632-07f2-cd02-a114-8d9dfe8437cd",
       "name": "Teradata to Databricks",
       "publisher": "Office Solution AI Labs",
@@ -33218,6 +33461,33 @@
       "privacyUrl": "https://timeglass.ai/privacy",
       "termsUrl": "https://timeglass.ai/terms",
       "iconUrl": "/data/icons/P_239f7aa8-4b85-7e2a-9912-95fb0805c3e3.png"
+    },
+    {
+      "id": "P_5dd5422d-53b9-1ae0-b10d-20b2ab0f6951",
+      "name": "Tisket",
+      "publisher": "Scryer",
+      "publisherType": "partner",
+      "shortDescription": "Read and write documents, reports and tickets in your team's Tisket projects.",
+      "description": "Tisket is where a team keeps a project's documents, plans, reports and tickets together. Each project is a git repository that Tisket hosts, so every change is a commit with an author and a date. This connector lets your AI assistant work in those projects as you. It can read and search a project, write a document or a report, create and update tickets, and commit the result. It reaches only the projects you can reach, with the role you hold on each. What it writes is a pending change that only you can see until it is committed. A commit goes into the project's history under your name, where your team can read and collaborate on it. The connector can also change and remove things. It can…",
+      "tags": [
+        "Collaboration",
+        "Productivity",
+        "Project management"
+      ],
+      "connectors": [
+        {
+          "id": "tisket",
+          "displayName": "Tisket",
+          "description": "Read and write documents, reports and tickets in your team's Tisket projects.",
+          "mcpServerUrl": "https://mcp.tisket.com",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-31T08:02:25.2456286Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_5dd5422d-53b9-1ae0-b10d-20b2ab0f6951.png"
     },
     {
       "id": "P_f8751dd9-5205-f069-b859-ea2afb3caa70",
@@ -34745,17 +35015,17 @@
           "folder": "skills/virto-charts",
           "name": "virto-charts",
           "description": "Explain Virto Charts chart sets (dashboards of SharePoint lists) with their current numbers, and draft new chart sets on a list that the user opens and saves in Virto Charts. Use with the Virto Charts tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/34620d01-025f-43c6-87ef-797d20bfc5b8/557bec6d-6c63-5e05-bf36-d9df9f614c59/1.0.6",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/34620d01-025f-43c6-87ef-797d20bfc5b8/557bec6d-6c63-5e05-bf36-d9df9f614c59/1.0.7",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 4066
+              "size": 4944
             }
           ]
         }
       ],
-      "version": "1.0.6",
-      "updated": "2026-12-28T10:02:03.8309699Z",
+      "version": "1.0.7",
+      "updated": "2026-12-30T12:00:33.6491144Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_0509bf12-934a-0a54-54c9-3ad54391b11f.png"
     },
@@ -34864,17 +35134,17 @@
           "folder": "skills/virto-shared-calendar",
           "name": "virto-shared-calendar",
           "description": "Read and change the calendars a team shares in Virto Shared Calendar (teams-calendar.app, Microsoft Teams): events of a period, new, recurring and several events, and how-to questions about the app. Use with the Virto Shared Calendar tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/d02fa1c7-ef98-459f-ac0c-a12cf3b1819c/1b899f76-1bc7-548f-94de-52968cfa970e/1.0.11",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/d02fa1c7-ef98-459f-ac0c-a12cf3b1819c/1b899f76-1bc7-548f-94de-52968cfa970e/1.0.12",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5019
+              "size": 5180
             }
           ]
         }
       ],
-      "version": "1.0.11",
-      "updated": "2026-12-29T08:00:34.1519724Z",
+      "version": "1.0.12",
+      "updated": "2026-12-30T16:01:01.9818666Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_c8fa9615-0b0a-7cc7-36d4-7c2db1876e20.png"
     },
@@ -35097,32 +35367,6 @@
       "iconUrl": "/data/icons/P_a6e793d5-ac00-295e-5d27-011fdaf9ca92.png"
     },
     {
-      "id": "P_d7f30466-df8e-0c47-a6bd-e32097de53c1",
-      "name": "Vista Finance",
-      "publisher": "Microsoft Corporation",
-      "publisherType": "partner",
-      "shortDescription": "Query Trimble Vista construction job-cost, contract, and WIP financials.",
-      "description": "Vista Finance brings Trimble Vista construction-ERP job-cost and financial reporting into Microsoft 365 Copilot. Ask in natural language to review job cost and committed cost, total spend versus budget, contract status, work-in-progress (WIP), revenue and profit, billed-versus-received collections, and vendor and subcontract summaries across your companies and jobs. Copilot runs Vista's built-in Job Cost report catalog and returns read-only results, so no financial data is ever changed. An active Trimble Vista Finance account is required to sign in. Learn more about Vista Finance at https://www.trimble.com/. Responses may include AI-generated content; verify important information. To sign…",
-      "tags": [
-        "Accounting and finance",
-        "Data analytics"
-      ],
-      "connectors": [
-        {
-          "id": "c545a9ef-7b1f-4b9e-af57-b27cc8832466",
-          "displayName": "Vista Finance",
-          "description": "Use this tool to retrieve and work with Easily connect physical and digital worlds with Trimble industrial technologies. Our intelligent data and industry solutions transform. through Vista Finance.",
-          "mcpServerUrl": "https://mcp-server.fin-ops.qa.apps.trimble.com/mcp",
-          "authType": "OAuthPluginVault"
-        }
-      ],
-      "skills": [],
-      "version": "1.0.1",
-      "updated": "2026-12-01T01:26:13.3913516Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_d7f30466-df8e-0c47-a6bd-e32097de53c1.png"
-    },
-    {
       "id": "P_4472bd8e-2e16-d959-c0ce-cbd3d7374462",
       "name": "VMware to AWS",
       "publisher": "Office Solution AI Labs",
@@ -35146,8 +35390,7 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T12:00:49.4600541Z",
-      "source": "graph",
-      "iconUrl": "/data/icons/P_4472bd8e-2e16-d959-c0ce-cbd3d7374462.png"
+      "source": "graph"
     },
     {
       "id": "P_4a805528-3b41-8058-441f-27a583b2fd25",
@@ -35739,6 +35982,81 @@
       "iconUrl": "/data/icons/P_9b3239a5-652b-a9c7-847b-a9d0bf56767b.png"
     },
     {
+      "id": "P_0209cd9f-9b6b-d768-45b4-4ee65dc3c51a",
+      "name": "Wisertrack",
+      "publisher": "Wisertrack",
+      "publisherType": "partner",
+      "shortDescription": "Log time, submit and approve timesheets, and see project profitability.",
+      "description": "Wisertrack helps firms that sell their time see where it went and what each client and project earned. It is made for agencies, consultancies and other service teams. With Wisertrack connected to Microsoft 365 Copilot, you can: ask what is still unsubmitted this week log time against a client, project and task submit your week for approval review and approve your team's weeks see hours by project, client or person ask for project profitability, if you are an Owner or Admin Wisertrack applies your own role to every request. Owners and Admins see money figures. Everyone else sees hours only. By default, Copilot asks for your approval before anything is added or changed. Wisertrack does not…",
+      "tags": [
+        "Productivity",
+        "Project management"
+      ],
+      "connectors": [
+        {
+          "id": "wisertrack",
+          "displayName": "Wisertrack",
+          "description": "Time entries, weekly timesheets, clients, projects, tasks, billing rates and profitability from the signed-in person's own Wisertrack account.",
+          "mcpServerUrl": "https://mcp.wisertrack.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/wisertrack-profitability",
+          "name": "wisertrack-profitability",
+          "description": "Use when a Wisertrack Owner or Admin asks about client rates, internal rates, profit, margin, project budgets, billing reports or currencies.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6955e494-f27d-4d61-a852-3b86d9527cbb/cb653eee-7544-51b8-840e-c04e0a782a35/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1053
+            }
+          ]
+        },
+        {
+          "folder": "skills/wisertrack-setup",
+          "name": "wisertrack-setup",
+          "description": "Use when a Wisertrack Owner or Admin wants to set up their company, invite their team, give someone a role, create teams, or add clients and projects.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6955e494-f27d-4d61-a852-3b86d9527cbb/be3ce4dc-05be-5d3c-baaf-c14529776175/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1416
+            }
+          ]
+        },
+        {
+          "folder": "skills/wisertrack-support",
+          "name": "wisertrack-support",
+          "description": "Help with Wisertrack problems, such as something not working, something a person cannot see or do, or the assistant being unable to see their data.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6955e494-f27d-4d61-a852-3b86d9527cbb/d3f31aa5-2675-5e09-8461-b202e1c43289/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2031
+            }
+          ]
+        },
+        {
+          "folder": "skills/wisertrack-timesheets",
+          "name": "wisertrack-timesheets",
+          "description": "Use when a Wisertrack user asks about logging time, timers, submitting a week, approving or returning a timesheet, recalling or reopening a week, a returned week, or locked entries.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6955e494-f27d-4d61-a852-3b86d9527cbb/bb26a9c6-4e84-5865-a538-d397386ad718/1.0.2",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1004
+            }
+          ]
+        }
+      ],
+      "version": "1.0.2",
+      "updated": "2026-12-31T08:01:44.2929976Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_0209cd9f-9b6b-d768-45b4-4ee65dc3c51a.png"
+    },
+    {
       "id": "P_07d26519-01f2-6ea1-db79-51999b0c9359",
       "name": "Wix",
       "publisher": "Wix.com LTD",
@@ -35974,7 +36292,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T21:00:09.3799835Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_93f58b48-2e51-6ec4-e922-4b4d12da897a.png"
     },
     {
       "id": "P_7c1b045d-7a9c-275a-b8df-6b54093a48a8",
@@ -35998,7 +36319,10 @@
       "skills": [],
       "version": "2.2.0",
       "updated": "2026-12-01T05:17:29.780944Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://aka.ms/workiq/mcp",
+      "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
+      "iconUrl": "/data/icons/P_7c1b045d-7a9c-275a-b8df-6b54093a48a8.png"
     },
     {
       "id": "P_c2c1d75c-3852-6c56-e413-05f0c19401b2",
@@ -36022,7 +36346,10 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-12T15:00:14.3343784Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_c2c1d75c-3852-6c56-e413-05f0c19401b2.png"
     },
     {
       "id": "P_fc24652e-b60b-018d-229b-517302e9c027",
@@ -36046,7 +36373,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T19:00:17.298998Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_fc24652e-b60b-018d-229b-517302e9c027.png"
     },
     {
       "id": "P_0f9ae8d1-0177-9b2a-b184-459697d4eca3",
@@ -36070,7 +36400,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T14:00:16.0757064Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_0f9ae8d1-0177-9b2a-b184-459697d4eca3.png"
     },
     {
       "id": "P_14a5f18d-e15e-82fe-7c39-fb733feef5ed",
@@ -36094,7 +36427,10 @@
       "skills": [],
       "version": "1.0.4",
       "updated": "2026-12-12T16:00:36.5863875Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_14a5f18d-e15e-82fe-7c39-fb733feef5ed.png"
     },
     {
       "id": "P_2f09d026-a7bc-e548-8337-15eab3628a86",
@@ -36118,7 +36454,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T19:00:12.9933107Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_2f09d026-a7bc-e548-8337-15eab3628a86.png"
     },
     {
       "id": "P_801df142-bd1b-ea04-0523-210425c78c6a",
@@ -36142,7 +36481,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T17:00:28.243363Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_801df142-bd1b-ea04-0523-210425c78c6a.png"
     },
     {
       "id": "P_dcde1cdb-8ef4-7e0a-9499-80b12d7d5f43",
@@ -36166,7 +36508,10 @@
       "skills": [],
       "version": "1.0.7",
       "updated": "2026-12-12T18:00:15.0255727Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_dcde1cdb-8ef4-7e0a-9499-80b12d7d5f43.png"
     },
     {
       "id": "P_905c64a0-03f7-95a3-7639-39e1d4f31e2d",
@@ -36689,7 +37034,10 @@
       "skills": [],
       "version": "1.0.1",
       "updated": "2026-12-01T05:37:02.8050655Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_89c83dcb-e7e5-4082-a6c6-e9442141bb8b.png"
     },
     {
       "id": "P_bcd66b85-c763-5135-e899-973bb6d235c9",
@@ -37599,7 +37947,10 @@
       "skills": [],
       "version": "1.0.1",
       "updated": "2026-12-01T05:15:59.1028513Z",
-      "source": "graph"
+      "source": "graph",
+      "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
+      "iconUrl": "/data/icons/P_048f5135-b4f6-f53d-b239-69a3c81aaadb.png"
     },
     {
       "id": "P_6a174b82-2501-ce20-a37b-8aeb3b9008ff",

@@ -1121,5 +1121,152 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2026-12-31",
+    "added": [
+      {
+        "name": "Celonis (EU)",
+        "publisher": "Celonis GmbH",
+        "slug": "celonis-eu",
+        "summary": "Bring Celonis process context and actions into Microsoft 365 Copilot."
+      },
+      {
+        "name": "Greenplum Warehouse to Databricks",
+        "publisher": "Office Solution AI Labs",
+        "slug": "greenplum-warehouse-to-databricks",
+        "summary": "Migrate Greenplum tables, PL/pgSQL, gpfdist/PXF loads & MADlib to Databricks."
+      },
+      {
+        "name": "Hive",
+        "publisher": "Hive Technology, Inc.",
+        "slug": "hive",
+        "summary": "Collaborative project and task management with flexible views and integrations."
+      },
+      {
+        "name": "Insuleo",
+        "publisher": "Insuleo",
+        "slug": "insuleo",
+        "summary": "Lisez vos copropriétés Insuleo : comptes, impayés, AG, documents et travaux."
+      },
+      {
+        "name": "Judaro: Israeli Law",
+        "publisher": "Judaro",
+        "slug": "judaro-israeli-law",
+        "summary": "Israeli legal skills, playbooks and references for lawyers."
+      },
+      {
+        "name": "Mainframe to Azure",
+        "publisher": "Office Solution AI Labs",
+        "slug": "mainframe-to-azure",
+        "summary": "Migrate mainframe COBOL, JCL, CICS, Db2 & VSAM workloads to Microsoft Azure."
+      },
+      {
+        "name": "Nimbata",
+        "publisher": "Nimbata",
+        "slug": "nimbata",
+        "summary": "Track calls, compare marketing sources and follow up on missed leads."
+      },
+      {
+        "name": "Sentometrics",
+        "publisher": "Sentometrics",
+        "slug": "sentometrics",
+        "summary": "Research company ownership, financials, media reputation and ESG cases in Microsoft 365 Copilot."
+      },
+      {
+        "name": "Tempo Connect",
+        "publisher": "Use Tempo",
+        "slug": "tempo-connect",
+        "summary": "Ask about field visits and follow up on open issues in Microsoft 365 Copilot."
+      },
+      {
+        "name": "Tisket",
+        "publisher": "Scryer",
+        "slug": "tisket",
+        "summary": "Read and write documents, reports and tickets in your team's Tisket projects."
+      },
+      {
+        "name": "Wisertrack",
+        "publisher": "Wisertrack",
+        "slug": "wisertrack",
+        "summary": "Log time, submit and approve timesheets, and see project profitability."
+      }
+    ],
+    "updated": [
+      {
+        "name": "eSIM Copilot",
+        "publisher": "Mindszi Technologies Ltd",
+        "slug": "esim-copilot",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 11/30/2026 to 12/31/2026)"
+        ]
+      },
+      {
+        "name": "FactSet",
+        "publisher": "FactSet",
+        "slug": "factset",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/10/2026 to 12/30/2026)"
+        ]
+      },
+      {
+        "name": "LawToolBox",
+        "publisher": "LawToolBox.com Inc.",
+        "slug": "lawtoolbox",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/08/2026 to 12/30/2026)"
+        ]
+      },
+      {
+        "name": "Legal 500",
+        "publisher": "Legal 500",
+        "slug": "legal-500",
+        "reasons": [
+          "version 1.7.4 to 1.8.0"
+        ]
+      },
+      {
+        "name": "Phenom People",
+        "publisher": "Phenom People, Inc",
+        "slug": "phenom-people",
+        "reasons": [
+          "version 1.0.1 to 1.0.2",
+          "skill text changed (intake-meeting)"
+        ]
+      },
+      {
+        "name": "Sales",
+        "publisher": "Microsoft Corporation",
+        "slug": "sales",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/30/2026 to 12/30/2026)"
+        ]
+      },
+      {
+        "name": "Virto Charts Plus",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-charts-plus",
+        "reasons": [
+          "version 1.0.6 to 1.0.7",
+          "skill text changed (virto-charts)"
+        ]
+      },
+      {
+        "name": "Virto Shared Calendar",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-shared-calendar",
+        "reasons": [
+          "version 1.0.11 to 1.0.12",
+          "skill text changed (virto-shared-calendar)"
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "name": "Vista Finance",
+        "publisher": "Microsoft Corporation",
+        "slug": "vista-finance"
+      }
+    ]
   }
 ]
