@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T11:03:30.462Z",
+  "generatedAt": "2027-01-01T11:02:43.857Z",
   "plugins": [
     {
       "id": "P_99f33631-f30d-634b-f74c-7726e41ea1fb",
@@ -1981,7 +1981,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T14:00:52.1759765Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f21a1fce-704a-9387-3302-a6a0ca42f1b2.png"
     },
     {
       "id": "P_6deea684-3cfc-824c-a1a0-8a4fcc66f2a2",
@@ -2091,7 +2092,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T01:01:45.930748Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_b94320b9-6d7a-226b-5e4b-f01626e4dfb2.png"
     },
     {
       "id": "P_5dd0843e-c98b-fb5b-7915-09a8d03d7af4",
@@ -2146,7 +2148,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-22T15:00:40.262866Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_d1dfb4df-9a02-5833-7fd7-6586e812bf7f.png"
     },
     {
       "id": "P_876674aa-c493-3df8-9729-905a7d5f4bc9",
@@ -2438,7 +2441,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T12:00:51.8092636Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_99050e25-e34f-988c-1589-1a7c7c314bd9.png"
     },
     {
       "id": "P_9f466339-132a-2499-2feb-191b384868b7",
@@ -2491,7 +2495,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-21T19:03:29.7838459Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_0f3d8aab-5198-70be-1ef4-fc1deeb2e18f.png"
     },
     {
       "id": "P_98747998-3c99-9802-0b92-8d2726373c07",
@@ -2517,7 +2522,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:02:44.2847348Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_98747998-3c99-9802-0b92-8d2726373c07.png"
     },
     {
       "id": "P_1f8b6bc8-4f87-c699-42f9-eb6ff075601b",
@@ -3557,7 +3563,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-30T07:00:12.9602461Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_84fe54b5-4865-da1a-b2d0-b0227b5a9697.png"
     },
     {
       "id": "P_cd541ae3-efd7-0bdc-1933-191a8ed632f5",
@@ -3894,7 +3901,7 @@
         }
       ],
       "version": "2.4.2",
-      "updated": "2026-12-24T19:55:22.6704069Z",
+      "updated": "2026-12-31T17:51:13.7152738Z",
       "source": "graph",
       "privacyUrl": "https://www.box.com/legal/privacypolicy",
       "termsUrl": "https://www.box.com/legal/termsofservice",
@@ -4899,6 +4906,32 @@
       "iconUrl": "/data/icons/P_efc3d325-3777-e429-e0a9-5d71df26f8f2.png"
     },
     {
+      "id": "P_6d971c31-1e4e-ae9d-4ad0-8330c3bf1807",
+      "name": "Chui Connector",
+      "publisher": "Generative Chaos",
+      "publisherType": "partner",
+      "shortDescription": "Ask Microsoft Copilot what was said, decided and promised in the meetings you recorded with Chui.",
+      "description": "Chui Connector lets Microsoft Copilot work with the meetings you recorded with Chui. Connect it once, sign in to your Chui account, and Copilot can: search every transcript, summary and note for what was said or decided read one meeting's summary, or its exact words when they matter say who was in a meeting, what was agreed and what you promised make changes in Chui that you approve, such as naming a speaker, correcting a summary or labelling a meeting Answers name the meeting they come from. Requirements. A Microsoft 365 Copilot licence and a Chui account. Pricing. A Chui account is needed. Chui is free for ten meetings a month. Chui Pro is 9.99 euros a month or 99.99 euros a year and…",
+      "tags": [
+        "Collaboration",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "chui",
+          "displayName": "Chui",
+          "description": "The user's recorded meetings: transcripts, summaries, notes, promises, the people in them and their calendar. Use it for any question about what was said, decided or promised in a meeting.",
+          "mcpServerUrl": "https://mcp.chui.io/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2027-01-01T00:00:17.7761914Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_6d971c31-1e4e-ae9d-4ad0-8330c3bf1807.png"
+    },
+    {
       "id": "P_1c500979-175c-bec3-f895-777c9cfa3d58",
       "name": "Cisco Workspaces MCP",
       "publisher": "Microsoft Corporation",
@@ -5245,7 +5278,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T09:00:24.3523341Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_847c3d2a-3033-6a62-7faa-02214a2d5b9c.png"
     },
     {
       "id": "P_243fef2f-1956-3af4-fea0-5e9230062a74",
@@ -5380,7 +5414,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:01:09.629647Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_be65235d-5df1-7d32-7a1c-220976cfff6a.png"
     },
     {
       "id": "P_78e570ea-16c8-dd61-1e0b-1e5032a80016",
@@ -5857,7 +5892,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T09:01:31.4488017Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_3c994f60-e63c-370d-1cfe-76d4e787ee51.png"
     },
     {
       "id": "P_a74449f0-74f5-0f7a-97ae-0dd38076e099",
@@ -6906,7 +6942,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T07:00:59.4910309Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_5431eca3-4c4d-e490-deb7-00e16918a141.png"
     },
     {
       "id": "P_128ba936-ba78-2b16-c3e8-f67eea1c806e",
@@ -6957,7 +6994,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T06:00:33.6697225Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_3225bc61-ec8d-08b1-c7f0-69c18f439749.png"
     },
     {
       "id": "P_f73f420d-f7d2-e3a5-445a-f1937492becc",
@@ -9003,7 +9041,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T09:01:28.3608801Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_d81e67aa-7875-a551-baea-9848c3500dc8.png"
     },
     {
       "id": "P_3fd6c58a-86c1-5bf8-8181-f43afb5a0beb",
@@ -13187,7 +13226,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-31T10:00:29.6130274Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_9f376276-5b57-09d1-0e7d-20ec0d876d27.png"
     },
     {
       "id": "P_f01771a7-d7a0-6b31-b786-be647b576461",
@@ -13858,7 +13898,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T07:01:27.57447Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_d2418df9-120c-70e9-0028-619d960b198b.png"
     },
     {
       "id": "P_a2735c67-a7ed-6f7e-0af5-5fad6b05c080",
@@ -13884,7 +13925,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-23T11:02:40.4115474Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_a2735c67-a7ed-6f7e-0af5-5fad6b05c080.png"
     },
     {
       "id": "P_9cc34024-74a4-cc64-07f2-112126764975",
@@ -14829,7 +14871,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:02:22.3706462Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_b1ee5158-d8aa-39da-de53-dc972a777847.png"
     },
     {
       "id": "P_d33436b0-d78e-06b6-d398-d9e3b3409952",
@@ -14855,7 +14898,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:01:08.0598582Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_d33436b0-d78e-06b6-d398-d9e3b3409952.png"
     },
     {
       "id": "P_654d2969-8b1f-09be-b11e-8503ff44ebcf",
@@ -15588,7 +15632,7 @@
       "publisher": "IRBANK Inc.",
       "publisherType": "partner",
       "shortDescription": "Research Japanese and US company financials, prices and disclosures.",
-      "description": "IRBANK Connect provides factual Japanese and US company data for research and comparison. Retrieve company profiles, financial histories, share prices, valuation metrics, disclosures, dividends, segments and shareholder information. Available tools and coverage vary by market. Screen Japanese companies using financial and industry criteria supplied by the user. An IRBANK account and OAuth sign-in are required. Register your name and address in your IRBANK account before using the MCP service. Free and paid plans are available, with usage limits depending on the account. All 29 tools are read-only. The service does not execute trades, place orders or provide investment advice. Some TDnet…",
+      "description": "IRBANK Connect provides factual Japanese and US company data for research and comparison. Retrieve company profiles, financial histories, share prices, valuation metrics, disclosures, dividends, segments and shareholder information. For US stocks, look up monthly analyst ratings, price targets, insider transactions, trends, filing details and proposed sales. A proposed sale is not evidence of a completed trade. Available tools and coverage vary by market. Screen Japanese companies using financial and industry criteria supplied by the user. An IRBANK account and OAuth sign-in are required. Register your name and address in your IRBANK account before using the MCP service. Free and paid plans…",
       "tags": [
         "Accounting and finance",
         "Data analytics"
@@ -15604,7 +15648,7 @@
       ],
       "skills": [],
       "version": "1.0.4",
-      "updated": "2026-12-29T10:00:39.5964235Z",
+      "updated": "2027-01-01T11:00:15.2805672Z",
       "source": "graph"
     },
     {
@@ -18663,9 +18707,78 @@
           "authType": "OAuthPluginVault"
         }
       ],
-      "skills": [],
-      "version": "1.0.2",
-      "updated": "2026-12-24T19:00:19.5229622Z",
+      "skills": [
+        {
+          "folder": "skills/local-falcon",
+          "name": "local-falcon",
+          "description": "Use when a user asks about local-business SEO, Google Business Profile optimization, local Maps or AI visibility, Local Falcon reports and metrics, or multi-location visibility strategy.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6f0c5a52-3b0e-4f0e-9d53-2a7c1b8e4d61/9ea439d4-4f4b-5b2e-bf28-f4f79ca89e00/1.2.0",
+          "files": [
+            {
+              "path": "files/references/ai-platforms.md",
+              "size": 6013
+            },
+            {
+              "path": "files/references/mcp-workflows.md",
+              "size": 20998
+            },
+            {
+              "path": "files/references/metrics-glossary.md",
+              "size": 8255
+            },
+            {
+              "path": "files/references/prompt-templates.md",
+              "size": 10036
+            },
+            {
+              "path": "files/references/scan-and-campaign-setup.md",
+              "size": 7236
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 18921
+            }
+          ]
+        },
+        {
+          "folder": "skills/local-falcon-mcp",
+          "name": "local-falcon-mcp",
+          "description": "Use when a user works with their Local Falcon account through connected tools: local rankings, map pack and Scan Reports, AI visibility (ChatGPT, Gemini, AI Overviews, AI Mode), competitors, trends, campaigns, Falcon Guard, Reviews Analysis, or reading and changing a connected Google Business Profile (reviews and replies, posts, photos, hours, categories, services, attributes). Also use when interpreting Local Falcon metrics or planning a scan.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/6f0c5a52-3b0e-4f0e-9d53-2a7c1b8e4d61/5446ab87-6ed1-5cf0-a0e8-249ebfda3bbf/1.2.0",
+          "files": [
+            {
+              "path": "files/references/analysis-frameworks.md",
+              "size": 18012
+            },
+            {
+              "path": "files/references/gbp-management.md",
+              "size": 11475
+            },
+            {
+              "path": "files/references/intent-routing.md",
+              "size": 16436
+            },
+            {
+              "path": "files/references/metrics-interpretation.md",
+              "size": 19501
+            },
+            {
+              "path": "files/references/platform-differences.md",
+              "size": 8578
+            },
+            {
+              "path": "files/references/workflows.md",
+              "size": 8507
+            },
+            {
+              "path": "files/SKILL.md",
+              "size": 13239
+            }
+          ]
+        }
+      ],
+      "version": "1.2.0",
+      "updated": "2027-01-01T00:02:27.5379935Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_89eb81a0-602d-2258-e3ec-d1ef580e5a22.png"
     },
@@ -19002,6 +19115,33 @@
       "iconUrl": "/data/icons/P_cf3706be-8748-a537-826e-b53dfe474a00.png"
     },
     {
+      "id": "P_1930cefa-be0a-dc52-3ee7-5da7cf761f5c",
+      "name": "Mainframe to AWS",
+      "publisher": "Office Solution AI Labs",
+      "publisherType": "partner",
+      "shortDescription": "Migrate mainframe COBOL, JCL, CICS, Db2 & VSAM workloads to AWS.",
+      "description": "Mainframe to AWS by Office Solution AI Labs is an enterprise mainframe modernization Microsoft Copilot agent designed to assess, size, and plan the migration of IBM z/OS mainframe workloads (COBOL / PL/I programs, copybooks, JCL batch, CICS online transactions, Db2 for z/OS, VSAM, IMS, and RACF) into AWS through refactoring to Java with AWS Transform for mainframe or replatforming on Rocket Enterprise Server, with Amazon Aurora PostgreSQL, AWS Step Functions / AWS Batch, and Amazon ECS / EKS. Supported In-Agent Capabilities: Migration Scope Inspection: Reviews automated coverage across portfolio analysis, code modernization, batch & JCL, online transactions, data migration, and security &…",
+      "tags": [
+        "Data analytics",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "mainframe-to-aws-connector",
+          "displayName": "Mainframe to AWS",
+          "description": "Migrate mainframe COBOL, JCL, CICS, Db2 & VSAM workloads to AWS.",
+          "mcpServerUrl": "https://mcp.innovationalofficesolution.com/mainframe-to-aws",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2027-01-01T01:00:13.1944998Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_1930cefa-be0a-dc52-3ee7-5da7cf761f5c.png"
+    },
+    {
       "id": "P_9c2348e3-33af-a001-382e-98cda6ad8497",
       "name": "Mainframe to Azure",
       "publisher": "Office Solution AI Labs",
@@ -19025,7 +19165,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-31T10:01:31.6473236Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_9c2348e3-33af-a001-382e-98cda6ad8497.png"
     },
     {
       "id": "P_72b08be4-4553-0c14-c794-a2412e3a52b1",
@@ -19855,6 +19996,46 @@
       "updated": "2026-12-28T10:03:32.5028562Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_e9ebce50-8835-c35e-e214-b3a92845508e.png"
+    },
+    {
+      "id": "P_fa80f1ab-aa6d-b8ce-42be-ff26e3cd7b07",
+      "name": "Meticulate",
+      "publisher": "Meticulate",
+      "publisherType": "partner",
+      "shortDescription": "Find companies, research industrial sites, and build contact lists with Meticulate in Microsoft 365 Copilot.",
+      "description": "Meticulate helps B2B sales teams decide which accounts to pursue and who to contact. Connect your Meticulate workspace to Microsoft 365 Copilot to research companies, find people by role, and organize prospects into lists. For example, ask “Which food processing plants in Ohio are expanding?” If your workspace includes Meticulate Industrials, you can review evidence of expansion, see equipment and permit details, and find operations leaders at those sites. Ask which companies are already in your CRM, then save the remaining prospects to a list. You can also review outreach drafts, check replies, and update sequences. Your Meticulate workspace permissions determine what you can see and…",
+      "tags": [
+        "CRM",
+        "Data analytics",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "meticulate",
+          "displayName": "Meticulate",
+          "description": "Use Meticulate to research companies, people and industrial sites, manage prospect lists, and review or update sales outreach.",
+          "mcpServerUrl": "https://brain.meticulate.ai/new-mcp/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/meticulate",
+          "name": "meticulate",
+          "description": "Use Meticulate to research companies, people and industrial sites, manage prospect lists, and review or update sales outreach. Use when the user mentions Meticulate, or asks to find companies, decision-makers, plants, facilities or equipment, or to work with their Meticulate lists, sequences or replies.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/c060c791-2377-4973-85c5-cf2dc74e19cb/e9e81753-85f0-5760-a298-63c5a7767127/1.0.1",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 1176
+            }
+          ]
+        }
+      ],
+      "version": "1.0.1",
+      "updated": "2027-01-01T04:00:24.1953512Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_fa80f1ab-aa6d-b8ce-42be-ff26e3cd7b07.png"
     },
     {
       "id": "P_793b29bb-7f10-40a9-3d9a-978d14164f75",
@@ -22043,7 +22224,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T01:00:15.909616Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_19d976c2-5565-a46d-e497-511952cdb2b6.png"
     },
     {
       "id": "P_f20109a6-95f1-e403-b00b-8cefb66139dc",
@@ -22069,7 +22251,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T21:00:25.5423078Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f20109a6-95f1-e403-b00b-8cefb66139dc.png"
     },
     {
       "id": "P_f2628327-5a12-58c5-b1d2-263202ba3cfb",
@@ -22095,7 +22278,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T18:00:30.861397Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f2628327-5a12-58c5-b1d2-263202ba3cfb.png"
     },
     {
       "id": "P_06bcc3d5-c13e-53c8-5a04-7f90d91d6216",
@@ -22121,7 +22305,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-23T11:01:46.6627326Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_06bcc3d5-c13e-53c8-5a04-7f90d91d6216.png"
     },
     {
       "id": "P_c5ed1c01-022e-d6f2-65f6-27694b4f65e9",
@@ -23249,7 +23434,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-18T01:01:12.0006539Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_4900466d-1b60-ddd3-454b-ddb547f5e044.png"
     },
     {
       "id": "P_10396c17-18b4-28b9-6928-ac01cddccc86",
@@ -23610,7 +23796,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:01:35.7940349Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_8ec2ce06-2c1a-aa14-5c3d-a4d0d7841c92.png"
     },
     {
       "id": "P_42f14b93-fd55-acb5-4b8e-5ea4d49dc4f2",
@@ -24455,6 +24642,166 @@
       "iconUrl": "/data/icons/P_917d7ec9-a658-83ec-3cf4-e4fb2b0656de.png"
     },
     {
+      "id": "P_192cd5cb-cfe6-f7bf-4524-af6a7de44fc4",
+      "name": "Pikes AI",
+      "publisher": "Pikes AI",
+      "publisherType": "partner",
+      "shortDescription": "Turn a product photo into videos, editable ads and campaign variations.",
+      "description": "Use Pikes AI in Microsoft 365 Copilot to turn a product photo into a launch video or an editable ad. Ask for a new headline, move the text or swap the product shot. Each layer stays editable in your Pikes project. Marketing teams can find saved assets, generate product photos, edit clips, add voiceovers and organize campaign variations on a board. Review connected campaign reports to plan your next creative test. [Sign up for Pikes](https://pikes.ai/signup), select Pikes AI in Copilot Chat and sign in. Try “Find my latest product photos.” [Get started with example prompts](https://pikes.ai/docs/mcp#four-creative-suite-workflows), [find help](https://pikes.ai/docs/mcp#when-something-fails)…",
+      "tags": [
+        "Content management",
+        "Productivity",
+        "Sales and marketing"
+      ],
+      "connectors": [
+        {
+          "id": "pikes-ai",
+          "displayName": "Pikes AI",
+          "description": "Turn a product photo into videos, editable ads and campaign variations.",
+          "mcpServerUrl": "https://pikes.ai/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/pikes-asset-finder",
+          "name": "pikes-asset-finder",
+          "description": "Find or compare existing Pikes packshots, product variants, images, videos, campaign folders or board items. Use for requests such as find the original bottle photo or link the hero image on this board.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/7965c666-da5f-5cd1-9de5-fe882d84f749/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3338
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-audio",
+          "name": "pikes-audio",
+          "description": "Create Pikes voiceovers and sound effects, audition available voices, or plan audio for campaign videos.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/fc0cce0f-ad3b-5c6f-943b-15da875a1e8d/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2165
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-brand-review",
+          "name": "pikes-brand-review",
+          "description": "Check copy or an existing draft against Pikes brand voice, headline, color palette and usage rules. Also use for exact brand color and tone lookups.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/ab4166db-9f1c-5d80-950d-79da51be9605/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2802
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-campaign-brief",
+          "name": "pikes-campaign-brief",
+          "description": "Draft a product launch brief, campaign one-pager or designer handoff from an existing Pikes brief, product photos and campaign board. Use when the user wants a written brief, including in Word.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/3ade62cb-d80c-5301-8756-aad52ce0893d/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3299
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-campaign-insights",
+          "name": "pikes-campaign-insights",
+          "description": "Analyze Meta campaign performance, compare ad creative or research advertising ideas with Pikes.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/3addb7ce-f991-5376-bb31-01dced0b4e53/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2293
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-frames",
+          "name": "pikes-frames",
+          "description": "Build editable ads, social layouts, carousels and frame variations on a Pikes project canvas. Revise text, images or individual layers.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/c70d2405-62a7-5f6d-8f66-11174769f3db/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3138
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-image-studio",
+          "name": "pikes-image-studio",
+          "description": "Generate or edit product photography, isolate a subject, extend a crop, make an SVG or separate an image into layers in Pikes.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/8e88b544-c268-56a1-920b-44784c9c7fda/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2446
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-launch-check",
+          "name": "pikes-launch-check",
+          "description": "Audit a Pikes campaign board against a launch checklist or asset matrix. Identify missing formats, product variants, duplicate files and unresolved approvals before handoff.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/16c81b1b-82a5-5104-a177-54efcb85ed27/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3155
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-slide-plan",
+          "name": "pikes-slide-plan",
+          "description": "Match existing Pikes visuals to presentation slides or build a PowerPoint storyboard with source links, layout suggestions and missing imagery.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/90a17c49-edc9-5df7-90b6-bb8984aa0c5d/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2979
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-video",
+          "name": "pikes-video",
+          "description": "Create or edit a Pikes video from a product image, reference clips or a written brief. Animate stills and plan motion for social ads.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/239cba52-a73a-5107-9693-a4a33ff6e041/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2738
+            }
+          ]
+        },
+        {
+          "folder": "skills/pikes-workspace",
+          "name": "pikes-workspace",
+          "description": "Organize assets and boards, manage Pikes projects, brand kits, folders and sharing, or save product references.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/3d39140f-bda8-4fdd-9aa0-66da27695984/a61df88a-6098-5ff8-81cb-8a77952e591f/2.0.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 2374
+            }
+          ]
+        }
+      ],
+      "version": "2.0.3",
+      "updated": "2027-01-01T00:01:02.2644915Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_192cd5cb-cfe6-f7bf-4524-af6a7de44fc4.png"
+    },
+    {
       "id": "P_4937a21a-c600-7dff-6e92-78fe7f8d4e60",
       "name": "Pipedrive MCP",
       "publisher": "Microsoft Corporation",
@@ -24624,6 +24971,32 @@
       "privacyUrl": "https://www.microsoft.com/privacy/privacystatement",
       "termsUrl": "https://go.microsoft.com/fwlink/?linkid=2041178",
       "iconUrl": "/data/icons/P_290983d4-dfcc-df7a-7959-0fe1e781cdae.png"
+    },
+    {
+      "id": "P_bc3b3079-fc18-9fa2-1acd-faf55f78a5d6",
+      "name": "Policy Scope",
+      "publisher": "一般社団法人SONOBA",
+      "publisherType": "partner",
+      "shortDescription": "Search Japanese government council and policy documents with cited sources.",
+      "description": "Policy Scope is a service for searching and reading policy documents published by Japanese ministries and government councils (shingikai). With this agent, you can search Policy Scope directly from Microsoft 365 Copilot and check the documents while you write answers or build slides. What you can do Search policy documents by keyword and date range Read document text and summarize key points Check recent meetings and published materials for each council Find and compare related documents Cite the document title, meeting, date, and original source URL in answers and slides In PowerPoint, add Policy Scope from Copilot's \"+\" → \"Plugins\" menu to build slides from council documents. Requirements…",
+      "tags": [
+        "Productivity",
+        "Reference"
+      ],
+      "connectors": [
+        {
+          "id": "policyScopeMcp",
+          "displayName": "Policy Scope",
+          "description": "Search and review Japanese public policy documents, councils, meetings, and their sources. Read-only.",
+          "mcpServerUrl": "https://policyscope.jp/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.1",
+      "updated": "2027-01-01T04:00:11.9990864Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_bc3b3079-fc18-9fa2-1acd-faf55f78a5d6.png"
     },
     {
       "id": "P_e9a2da8b-96f4-bf37-8718-bbd69420a974",
@@ -24871,6 +25244,58 @@
       "privacyUrl": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "termsUrl": "https://learn.microsoft.com/en-us/legal/microsoft-365/supplemental-terms",
       "iconUrl": "/data/icons/P_a180ffe4-b6a0-bcdd-f8e6-7856ade3bfca.png"
+    },
+    {
+      "id": "P_8166317a-de1f-6f16-65e1-e509b5de22d5",
+      "name": "Powtoon AI",
+      "publisher": "Powtoon AI",
+      "publisherType": "partner",
+      "shortDescription": "Corporate AI videos, slides, courses and avatars from docs, chats and notebooks.",
+      "description": "Powtoon AI is the unified AI visual communications platform for enterprise training, enablement and corporate content. It brings employee- and customer-facing videos, presentations, avatar experiences and full courses together in one secure workspace. Connect Powtoon AI to Microsoft 365 Copilot and turn your organization's knowledge, documents, research and conversations in your chats or notebooks into engaging visual content, right from where your team already works. With Powtoon AI, you can: Create AI-powered videos from prompts, policies, process guides and other documents, with narration, on-screen text and visuals. Turn business knowledge and documents into dynamic presentations…",
+      "tags": [
+        "Productivity",
+        "Sales and marketing",
+        "Training and tutorial"
+      ],
+      "connectors": [
+        {
+          "id": "powtoon",
+          "displayName": "Powtoon AI",
+          "description": "Create AI-powered videos, presentations and courses in Powtoon from organizational knowledge, prompts, documents, chats and notebooks, with script approval and brand compliance. Outputs can include interactive quizzes and branching scenarios, are fully editable in the Powtoon Studio, and can be shared, downloaded or exported as SCORM packages for LMS integration, where supported.",
+          "mcpServerUrl": "https://mcp.powtoon.com/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/batch-creation",
+          "name": "batch-creation",
+          "description": "Batch-creation (ADKAR®-led course automation): plans and creates a series of short Powtoon videos that take an audience through a change or new learning, stage by stage, following the ADKAR® Model (Prosci) - Awareness, Desire, Knowledge, Ability, Reinforcement. Gathers context from the prompt, the conversation, attached files and connected sources, gets a series plan approved before any credits are spent, then makes every video with the Powtoon MCP, in a different visual style per stage, with knowledge checks and branching scenarios (clickable in the Powtoon player and the SCORM export) where they fit. Use when someone asks to batch-create or bulk-create videos, for an ADKAR series, a change-management or adoption video series, a rollout or training course of several videos, or several training videos or modules from one document or brief. Not for a single video (use create_video directly).",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/5a52455a-f839-4d3a-91b8-b6be5d52f863/1c3fcd51-919c-5e2c-a835-f0c1191d7339/1.2.7",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 20790
+            }
+          ]
+        },
+        {
+          "folder": "skills/interactive-video-script",
+          "name": "interactive-video-script",
+          "description": "Write a Powtoon video script with quiz questions, a knowledge check, a questionnaire at the end, or branching (\"choose your path\") that become clickable in the Powtoon player and the SCORM export. Use only when the request asks for, or clearly implies, questions, a quiz, a knowledge check, branching or a \"go to\" button in a video made with the Powtoon create_video tool. Not for ordinary Powtoon videos.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/5a52455a-f839-4d3a-91b8-b6be5d52f863/67f6b71b-ca11-568f-be4b-7cb6d05074ab/1.2.7",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5977
+            }
+          ]
+        }
+      ],
+      "version": "1.2.7",
+      "updated": "2026-12-31T23:01:04.0198424Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_8166317a-de1f-6f16-65e1-e509b5de22d5.png"
     },
     {
       "id": "P_7d69cbe7-9eb9-d1bf-0b9f-76b0d9a62028",
@@ -25519,7 +25944,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:00:51.0193572Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_ed756154-f44d-60bc-9bf0-0694965489b5.png"
     },
     {
       "id": "P_c87d4fbc-2f2f-85d4-10e9-7f42275dec20",
@@ -27203,7 +27629,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T18:00:14.982165Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_3e94a7d2-8ccd-ea0a-a444-102a5ecb3824.png"
     },
     {
       "id": "P_35a304ab-be78-ed50-b290-eebbe7183c4f",
@@ -29324,7 +29751,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:01:00.376643Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_9de71f9e-7c28-0c2c-5a00-01c4477cf825.png"
     },
     {
       "id": "P_0f4595a1-8b87-121e-af56-ca47cac6e62e",
@@ -29464,7 +29892,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-15T18:00:31.4248465Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_f183215c-93fa-1053-4054-a0cffecd7843.png"
     },
     {
       "id": "P_4c1d4344-9878-ebc9-f105-a007cb3b0521",
@@ -31835,7 +32264,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-02T07:01:44.4067625Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_8835929a-4241-55cf-a422-3b124c5216e5.png"
     },
     {
       "id": "P_f817245f-06e9-315a-54f1-6b22807c2cdf",
@@ -31918,7 +32348,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T17:00:56.8954005Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_71fc7fe7-f198-c4c9-ca0a-e483878c990c.png"
     },
     {
       "id": "P_7b3c5c22-291e-67b3-f886-6d59fc8054d5",
@@ -32922,7 +33353,8 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-16T12:02:37.6754349Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_11c1d5dd-8b3c-ddfe-f4f3-9fdbaaaf89f4.png"
     },
     {
       "id": "P_9726b136-f379-20db-ae6c-1078622991c1",
@@ -33432,6 +33864,70 @@
       "privacyUrl": "https://www.thirdbridge.com/en-us/about-us/compliance/policies/privacy-policy",
       "termsUrl": "https://www.thirdbridge.com/en-us/about-us/compliance/policies/authorized-user-terms-and-conditions",
       "iconUrl": "/data/icons/P_d28e5dcf-2d7d-add7-833c-f0d222aefbbc.png"
+    },
+    {
+      "id": "P_0211715e-c7a8-2685-4516-e2ff034a2d6f",
+      "name": "Thunders",
+      "publisher": "Thunder Code",
+      "publisherType": "partner",
+      "shortDescription": "Create, run and investigate your end-to-end tests from Microsoft 365 Copilot.",
+      "description": "Thunders for Microsoft 365 Copilot helps QA engineers, developers and product teams manage their end-to-end tests without leaving Copilot. You can: Create tests from a specification, a table or a bug report. Run tests and test plans, and follow their status. Investigate failures: see the failed step and its cause, and get a proposed fix when steps are out of date. Try: Find my last failed Thunders run and explain why it failed. Requirements A Thunders account. New to Thunders? Sign up or contact us. Microsoft 365 Copilot. Copilot asks you to confirm before it creates, changes or runs anything. It cannot delete test cases or change settings. AI generates the answers, and they can be wrong…",
+      "tags": [
+        "Collaboration",
+        "IT admin",
+        "Utilities and tools"
+      ],
+      "connectors": [
+        {
+          "id": "thunders",
+          "displayName": "Thunders",
+          "description": "Find, create and run Thunders test cases, test plans and runs.",
+          "mcpServerUrl": "https://api.thunders.ai/v1/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/create-tests",
+          "name": "create-tests",
+          "description": "Create Thunders test cases from a description or from content that the user pastes, uploads or selects: an Excel sheet or table, a Word specification, a user story, manual test steps, or a bug report email. Use when the user asks to create, import, generate or reproduce tests in Thunders.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/f62f1aeb-2ac6-4f81-8c8c-0312903c74e2/9a7cd473-3416-5449-a507-6fb4fcc62d8e/1.0.35",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 4540
+            }
+          ]
+        },
+        {
+          "folder": "skills/run-tests",
+          "name": "run-tests",
+          "description": "Find Thunders test cases, run test plans or test cases, follow the runs and investigate why a run failed. Use when the user says \"run the checkout tests\", \"run the smoke plan\", \"is my run finished\", \"why did it fail\", \"do we test the refund flow\" or \"did it pass\".",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/f62f1aeb-2ac6-4f81-8c8c-0312903c74e2/bc2259ee-53f3-5254-935e-7b037837a516/1.0.35",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5413
+            }
+          ]
+        },
+        {
+          "folder": "skills/update-tests",
+          "name": "update-tests",
+          "description": "Update or fix existing Thunders test cases: change steps, expected results, test data, a broken step after a failed run, or a change that touches several tests, such as a renamed button. Use when the user asks to update, fix, correct, adjust or maintain a Thunders test case.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/f62f1aeb-2ac6-4f81-8c8c-0312903c74e2/fe805fcc-8cc1-5762-9377-d848f54c722b/1.0.35",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 3903
+            }
+          ]
+        }
+      ],
+      "version": "1.0.35",
+      "updated": "2027-01-01T00:01:16.3081212Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_0211715e-c7a8-2685-4516-e2ff034a2d6f.png"
     },
     {
       "id": "P_239f7aa8-4b85-7e2a-9912-95fb0805c3e3",
@@ -34976,17 +35472,17 @@
           "folder": "skills/virto-calendar",
           "name": "virto-calendar",
           "description": "Answer questions about Virto Calendar calendars in Microsoft 365 (events of SharePoint lists, Outlook, group, Google and internet calendars; free time and overlaps; event details; who is out) and how-to questions about Virto Calendar. Use with the Virto Calendar tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.17",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/32635291-A928-44F4-9982-2FD5D8430968/6431fedb-e495-5183-b2b9-5234d8c969c9/1.0.18",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5647
+              "size": 5869
             }
           ]
         }
       ],
-      "version": "1.0.17",
-      "updated": "2026-12-30T10:00:19.9261705Z",
+      "version": "1.0.18",
+      "updated": "2026-12-31T16:00:26.1515975Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_e5fed661-5316-af62-711d-5e5c44d21a64.png"
     },
@@ -35054,17 +35550,17 @@
           "folder": "skills/virto-forms",
           "name": "virto-forms",
           "description": "Make or change SharePoint list form layouts in Virto Forms Designer: new forms from a description, sections, columns, show/hide/required rules, validation, default values and formulas. Use with the Virto Forms Designer tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/19fdcdfa-19e4-4d0c-8ac9-4b35526ad3e5/c14e49ae-352b-5788-a5ff-1adce4ec11ee/2.2.10",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/19fdcdfa-19e4-4d0c-8ac9-4b35526ad3e5/c14e49ae-352b-5788-a5ff-1adce4ec11ee/2.2.12",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 7031
+              "size": 7251
             }
           ]
         }
       ],
-      "version": "2.2.10",
-      "updated": "2026-12-28T15:00:45.5416512Z",
+      "version": "2.2.12",
+      "updated": "2026-12-31T16:00:41.642862Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_f05a1472-3988-fafe-447c-faf290bf440a.png"
     },
@@ -35094,19 +35590,59 @@
           "folder": "skills/virto-kanban",
           "name": "virto-kanban",
           "description": "Answer questions about Virto Kanban Board boards and tasks on SharePoint lists (summaries, overdue, workload, task details) and, after the user agrees, change tasks, add comments and create tasks from meetings, e-mails and documents. Use with the Virto Kanban Board tools.",
-          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/8208C47D-6B4B-4A2E-AC5A-AAB374AE4357/d1d6dd45-f5ff-563f-9e04-1eb3fd5f2213/2.0.13",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/8208C47D-6B4B-4A2E-AC5A-AAB374AE4357/d1d6dd45-f5ff-563f-9e04-1eb3fd5f2213/2.0.14",
           "files": [
             {
               "path": "files/SKILL.md",
-              "size": 5252
+              "size": 6210
             }
           ]
         }
       ],
-      "version": "2.0.13",
-      "updated": "2026-12-28T10:01:49.3198835Z",
+      "version": "2.0.14",
+      "updated": "2026-12-31T16:00:55.7495791Z",
       "source": "graph",
       "iconUrl": "/data/icons/P_a537fff1-184c-43d1-576e-0dcb59c8bbb2.png"
+    },
+    {
+      "id": "P_8173940e-43dc-0a36-1aa8-71555118fdd4",
+      "name": "Virto Resource Manager Plus",
+      "publisher": "VirtoSoftware EU",
+      "publisherType": "partner",
+      "shortDescription": "SharePoint tasks by person or room in a Microsoft Teams tab, overlaps in color",
+      "description": "Plan who works on what, in a Microsoft Teams tab Virto Resource Manager Plus brings resource scheduling on SharePoint lists to Microsoft Teams, Outlook and the Microsoft 365 app, for teams that assign work to people, rooms or equipment and need to see who is booked twice. Key benefits The team's chart in its tab: each tab opens a chosen chart of a SharePoint site, with the team's tasks by person, room or any other field. Overbooking at a glance: where a resource has several tasks at once, the time is colored by how many meet there. Change tasks on the chart: drag to move or resize, draw a new task, double-click to edit it in a form. Each change is saved to the SharePoint list item at once…",
+      "tags": [
+        "Collaboration",
+        "Content management",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "virtoResourceManager",
+          "displayName": "Virto Resource Manager Plus",
+          "description": "Reads the user's Virto Resource Manager charts of SharePoint tasks: who has several tasks at once, who is free, what would happen if a task moved. Creates and changes tasks after the user's confirmation.",
+          "mcpServerUrl": "https://rm.virtosoftware.com/api/mcp",
+          "authType": "OAuthPluginVault"
+        }
+      ],
+      "skills": [
+        {
+          "folder": "skills/virto-resource-manager",
+          "name": "virto-resource-manager",
+          "description": "Answer questions about the user's Virto Resource Manager charts of SharePoint tasks: who has several tasks at once, who is free, what is late, what would happen if a task moved or went to somebody else. Create, move and reassign tasks, show something on the open chart, and explain how Virto Resource Manager works from its documentation. Use with the Virto Resource Manager tools.",
+          "sourceUrl": "https://res.cdn.office.net/s01-tpswwprod/skills/ce3e571e-1243-4aac-aa11-56815f1e0b43/a0a8ccc2-b816-59dd-bdd9-70495c329912/1.1.3",
+          "files": [
+            {
+              "path": "files/SKILL.md",
+              "size": 5993
+            }
+          ]
+        }
+      ],
+      "version": "1.1.3",
+      "updated": "2027-01-01T08:00:24.2330044Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_8173940e-43dc-0a36-1aa8-71555118fdd4.png"
     },
     {
       "id": "P_c8fa9615-0b0a-7cc7-36d4-7c2db1876e20",
@@ -35390,7 +35926,35 @@
       "skills": [],
       "version": "1.0.0",
       "updated": "2026-12-17T12:00:49.4600541Z",
-      "source": "graph"
+      "source": "graph",
+      "iconUrl": "/data/icons/P_4472bd8e-2e16-d959-c0ce-cbd3d7374462.png"
+    },
+    {
+      "id": "P_a16ba94f-2aa6-3ee1-d976-3da97fa73e2a",
+      "name": "VMware to Proxmox",
+      "publisher": "Office Solution AI Labs",
+      "publisherType": "partner",
+      "shortDescription": "Migrate VMware vSphere VMs, VMDK datastores, vSAN, HA & backups to Proxmox VE.",
+      "description": "VMware to Proxmox by Office Solution AI Labs is an enterprise virtualization infrastructure Microsoft Copilot agent designed to assess, size, and plan the migration of VMware vSphere estates (ESXi virtual machines, VMDK disks, vSAN / VMFS datastores, vSwitch and NSX networking, HA/DRS clusters, and snapshot backups) into Proxmox Virtual Environment (KVM/QEMU virtual machines, Ceph or ZFS storage, Linux bridges and SDN, Proxmox HA, and Proxmox Backup Server). Supported In-Agent Capabilities: Migration Scope Inspection: Reviews automated coverage across VM import & conversion, guest drivers & tools, storage & datastores, networking, high availability, and backup & operations. Workload Sizing…",
+      "tags": [
+        "Data analytics",
+        "IT admin",
+        "Productivity"
+      ],
+      "connectors": [
+        {
+          "id": "vmware-to-proxmox-connector",
+          "displayName": "VMware to Proxmox",
+          "description": "Migrate VMware vSphere VMs, VMDK datastores, vSAN, HA & backups to Proxmox VE.",
+          "mcpServerUrl": "https://mcp.innovationalofficesolution.com/vmware-to-proxmox",
+          "authType": "None"
+        }
+      ],
+      "skills": [],
+      "version": "1.0.0",
+      "updated": "2026-12-31T13:01:07.8567118Z",
+      "source": "graph",
+      "iconUrl": "/data/icons/P_a16ba94f-2aa6-3ee1-d976-3da97fa73e2a.png"
     },
     {
       "id": "P_4a805528-3b41-8058-441f-27a583b2fd25",

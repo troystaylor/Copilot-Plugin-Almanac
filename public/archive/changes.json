@@ -1268,5 +1268,119 @@
         "slug": "vista-finance"
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "added": [
+      {
+        "name": "Chui Connector",
+        "publisher": "Generative Chaos",
+        "slug": "chui-connector",
+        "summary": "Ask Microsoft Copilot what was said, decided and promised in the meetings you recorded with Chui."
+      },
+      {
+        "name": "Mainframe to AWS",
+        "publisher": "Office Solution AI Labs",
+        "slug": "mainframe-to-aws",
+        "summary": "Migrate mainframe COBOL, JCL, CICS, Db2 & VSAM workloads to AWS."
+      },
+      {
+        "name": "Meticulate",
+        "publisher": "Meticulate",
+        "slug": "meticulate",
+        "summary": "Find companies, research industrial sites, and build contact lists with Meticulate in Microsoft 365 Copilot."
+      },
+      {
+        "name": "Pikes AI",
+        "publisher": "Pikes AI",
+        "slug": "pikes-ai",
+        "summary": "Turn a product photo into videos, editable ads and campaign variations."
+      },
+      {
+        "name": "Policy Scope",
+        "publisher": "一般社団法人SONOBA",
+        "slug": "policy-scope",
+        "summary": "Search Japanese government council and policy documents with cited sources."
+      },
+      {
+        "name": "Powtoon AI",
+        "publisher": "Powtoon AI",
+        "slug": "powtoon-ai",
+        "summary": "Corporate AI videos, slides, courses and avatars from docs, chats and notebooks."
+      },
+      {
+        "name": "Thunders",
+        "publisher": "Thunder Code",
+        "slug": "thunders",
+        "summary": "Create, run and investigate your end-to-end tests from Microsoft 365 Copilot."
+      },
+      {
+        "name": "Virto Resource Manager Plus",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-resource-manager-plus",
+        "summary": "SharePoint tasks by person or room in a Microsoft Teams tab, overlaps in color"
+      },
+      {
+        "name": "VMware to Proxmox",
+        "publisher": "Office Solution AI Labs",
+        "slug": "vmware-to-proxmox",
+        "summary": "Migrate VMware vSphere VMs, VMDK datastores, vSAN, HA & backups to Proxmox VE."
+      }
+    ],
+    "updated": [
+      {
+        "name": "Box",
+        "publisher": "Box.",
+        "slug": "box",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/24/2026 to 12/31/2026)"
+        ]
+      },
+      {
+        "name": "IRBANK Connect",
+        "publisher": "IRBANK Inc.",
+        "slug": "irbank-connect",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 12/29/2026 to 01/01/2027)"
+        ]
+      },
+      {
+        "name": "Local Falcon AI Visibility",
+        "publisher": "Local Falcon",
+        "slug": "local-falcon-ai-visibility",
+        "reasons": [
+          "version 1.0.2 to 1.2.0",
+          "2 skills added"
+        ]
+      },
+      {
+        "name": "Virto Calendar Pro",
+        "publisher": "Virtosoftware",
+        "slug": "virto-calendar-pro",
+        "reasons": [
+          "version 1.0.17 to 1.0.18",
+          "skill text changed (virto-calendar)"
+        ]
+      },
+      {
+        "name": "Virto Forms",
+        "publisher": "VirtoSoftware EU",
+        "slug": "virto-forms",
+        "reasons": [
+          "version 2.2.10 to 2.2.12",
+          "skill text changed (virto-forms)"
+        ]
+      },
+      {
+        "name": "Virto Kanban",
+        "publisher": "Virtosoftware",
+        "slug": "virto-kanban",
+        "reasons": [
+          "version 2.0.13 to 2.0.14",
+          "skill text changed (virto-kanban)"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]
