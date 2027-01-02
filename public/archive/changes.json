@@ -1382,5 +1382,20 @@
       }
     ],
     "removed": []
+  },
+  {
+    "date": "2027-01-02",
+    "added": [],
+    "updated": [
+      {
+        "name": "Templafy",
+        "publisher": "Templafy",
+        "slug": "templafy",
+        "reasons": [
+          "republished, no change to version, skills or server (updated 11/30/2026 to 01/01/2027)"
+        ]
+      }
+    ],
+    "removed": []
   }
 ]
